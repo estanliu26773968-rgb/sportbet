@@ -13,24 +13,7 @@ ARG BUILD_VERSION=1.0.0-SNAPSHOT
 ENV GIT_COMMIT=${GIT_COMMIT}
 ENV BUILD_VERSION=${BUILD_VERSION}
 
-COPY sportbet-server/pom.xml sportbet-server/pom.xml
-COPY sportbet-server/sportbet-common sportbet-server/sportbet-common
-COPY sportbet-server/sportbet-auth sportbet-server/sportbet-auth
-COPY sportbet-server/sportbet-user sportbet-server/sportbet-user
-COPY sportbet-server/sportbet-wallet sportbet-server/sportbet-wallet
-COPY sportbet-server/sportbet-payment sportbet-server/sportbet-payment
-COPY sportbet-server/sportbet-crypto sportbet-server/sportbet-crypto
-COPY sportbet-server/sportbet-thirdparty sportbet-server/sportbet-thirdparty
-COPY sportbet-server/sportbet-sportsbook sportbet-server/sportbet-sportsbook
-COPY sportbet-server/sportbet-casino sportbet-server/sportbet-casino
-COPY sportbet-server/sportbet-slot sportbet-server/sportbet-slot
-COPY sportbet-server/sportbet-lottery sportbet-server/sportbet-lottery
-COPY sportbet-server/sportbet-activity sportbet-server/sportbet-activity
-COPY sportbet-server/sportbet-agent sportbet-server/sportbet-agent
-COPY sportbet-server/sportbet-report sportbet-server/sportbet-report
-COPY sportbet-server/sportbet-scheduler sportbet-server/sportbet-scheduler
-COPY sportbet-server/sportbet-admin sportbet-server/sportbet-admin
-COPY sportbet-server/sportbet-api sportbet-server/sportbet-api
+COPY sportbet-server sportbet-server
 
 WORKDIR /build/sportbet-server
 RUN mvn -B -DskipTests clean package -pl sportbet-api -am
