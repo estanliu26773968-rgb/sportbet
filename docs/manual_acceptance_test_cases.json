@@ -1,0 +1,1064 @@
+{
+  "meta": {
+    "title": "SportBet 系统验收测试用例（手工执行）",
+    "version": "1.0.0",
+    "basedOn": [
+      "docs/01-PRD.md",
+      "docs/openapi.json"
+    ],
+    "type": "manual",
+    "automation": false,
+    "generatedAt": "2026-06-08",
+    "backendUrl": "http://localhost:8080",
+    "frontendUrl": "http://localhost:5173",
+    "swaggerUrl": "http://localhost:8080/swagger-ui/index.html",
+    "websocketUrl": "ws://localhost:8080/ws/odds"
+  },
+  "environment": {
+    "prerequisites": [
+      "MySQL、Redis、RabbitMQ 已启动",
+      "后端 sportbet-server 运行于 http://localhost:8080",
+      "前端 sportbet-web 运行于 http://localhost:5173",
+      "已执行种子数据 sportbet-test/db/seeds/seed-smoke-data.sql",
+      "Swagger 鉴权：POST /api/auth/login 获取 Token，Authorize 填入 Bearer {accessToken}"
+    ],
+    "recommendedOrder": [
+      "TC-AUTH-001",
+      "TC-AUTH-002",
+      "TC-PAY-001",
+      "TC-PAY-002",
+      "TC-PAY-003",
+      "TC-WALLET-001",
+      "TC-WALLET-003",
+      "TC-SB-001",
+      "TC-SB-003",
+      "TC-WS-001",
+      "TC-WS-002",
+      "TC-SB-004",
+      "TC-SB-005",
+      "TC-WALLET-004",
+      "TC-ORDER-001",
+      "TC-ORDER-002",
+      "TC-EX-001",
+      "TC-EX-002",
+      "TC-EX-003",
+      "TC-WS-004"
+    ]
+  },
+  "columns": {
+    "id": "用例ID",
+    "module": "模块",
+    "name": "用例名称",
+    "priority": "优先级",
+    "apis": "关联接口",
+    "preconditions": "前置条件",
+    "steps": "操作步骤",
+    "expectedResults": "预期结果",
+    "actualResult": "实际结果",
+    "conclusion": "测试结论(PASS/FAIL/阻塞)",
+    "executor": "执行人",
+    "executedAt": "执行日期",
+    "defectId": "缺陷ID",
+    "remark": "备注"
+  },
+  "testCases": [
+    {
+      "id": "TC-AUTH-001",
+      "module": "认证",
+      "moduleCode": "AUTH",
+      "name": "用户注册成功",
+      "priority": "P0",
+      "apis": ["POST /api/auth/register"],
+      "preconditions": "后端与数据库正常运行；用户名 qa_player_{日期} 尚未注册",
+      "steps": [
+        "浏览器打开 http://localhost:5173/register",
+        "填写用户名 qa_player_0608（4-20位字母/数字/下划线）",
+        "填写密码 Abc12345，确认密码 Abc12345",
+        "手机号、邀请码可留空",
+        "点击【注册】",
+        "（可选）Swagger 调用 POST /api/auth/register 校验"
+      ],
+      "expectedResults": [
+        "页面提示注册成功并跳转登录页或进入首页",
+        "Swagger 返回 code=0，data.userId 非空",
+        "注册后自动创建法币钱包"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "auth"]
+    },
+    {
+      "id": "TC-AUTH-002",
+      "module": "认证",
+      "moduleCode": "AUTH",
+      "name": "用户登录成功",
+      "priority": "P0",
+      "apis": ["POST /api/auth/login"],
+      "preconditions": "TC-AUTH-001 已注册账号可用",
+      "steps": [
+        "打开 http://localhost:5173/login",
+        "账号输入 qa_player_0608，密码 Abc12345",
+        "点击【登录】",
+        "Swagger 调用 POST /api/auth/login 校验"
+      ],
+      "expectedResults": [
+        "进入首页，显示已登录状态",
+        "返回 accessToken、refreshToken 非空",
+        "data.userInfo.username 与输入一致"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "auth"]
+    },
+    {
+      "id": "TC-AUTH-003",
+      "module": "认证",
+      "moduleCode": "AUTH",
+      "name": "登录失败-密码错误",
+      "priority": "P1",
+      "apis": ["POST /api/auth/login"],
+      "preconditions": "账号已存在",
+      "steps": [
+        "登录页输入正确账号、错误密码 WrongPass1",
+        "点击【登录】",
+        "Swagger 同样请求校验"
+      ],
+      "expectedResults": [
+        "页面提示密码错误，不进入首页",
+        "返回 code=2006（PASSWORD_ERROR），无 Token"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "auth", "negative"]
+    },
+    {
+      "id": "TC-AUTH-004",
+      "module": "认证",
+      "moduleCode": "AUTH",
+      "name": "注册失败-用户名重复",
+      "priority": "P1",
+      "apis": ["POST /api/auth/register"],
+      "preconditions": "qa_player_0608 已注册",
+      "steps": [
+        "打开注册页，使用相同用户名再次注册",
+        "点击【注册】"
+      ],
+      "expectedResults": [
+        "提示用户名已存在",
+        "返回 code=2005（USERNAME_EXISTS）"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "auth", "negative"]
+    },
+    {
+      "id": "TC-AUTH-005",
+      "module": "认证",
+      "moduleCode": "AUTH",
+      "name": "退出登录",
+      "priority": "P1",
+      "apis": ["POST /api/auth/logout"],
+      "preconditions": "已登录",
+      "steps": [
+        "点击页面【退出登录】",
+        "Swagger 带 Token 调用 POST /api/auth/logout",
+        "未登录访问 http://localhost:5173/wallet"
+      ],
+      "expectedResults": [
+        "退出后跳转登录页",
+        "未登录访问 /wallet 被重定向到 /login",
+        "logout 返回 code=0"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "auth"]
+    },
+    {
+      "id": "TC-AUTH-006",
+      "module": "认证",
+      "moduleCode": "AUTH",
+      "name": "未登录访问受保护接口",
+      "priority": "P1",
+      "apis": ["GET /api/user/info"],
+      "preconditions": "未登录或已清除 Token",
+      "steps": [
+        "Swagger 取消 Authorize",
+        "调用 GET /api/user/info"
+      ],
+      "expectedResults": [
+        "返回 code=2001（UNAUTHORIZED）或 HTTP 401"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "auth", "negative"]
+    },
+    {
+      "id": "TC-WALLET-001",
+      "module": "钱包",
+      "moduleCode": "WALLET",
+      "name": "查询钱包余额",
+      "priority": "P0",
+      "apis": ["POST /api/wallet/balance"],
+      "preconditions": "已登录（TC-AUTH-002）",
+      "steps": [
+        "进入 /wallet 钱包页",
+        "记录可用余额、冻结余额、总余额",
+        "Swagger 调用 POST /api/wallet/balance，Body: {\"userId\":{userId},\"accountType\":\"FIAT\"}",
+        "点击页面【刷新】再次查看"
+      ],
+      "expectedResults": [
+        "页面与 Swagger 三项余额一致",
+        "新用户可用余额一般为 0.00",
+        "accountType=FIAT，currency=CNY"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "wallet"]
+    },
+    {
+      "id": "TC-WALLET-002",
+      "module": "钱包",
+      "moduleCode": "WALLET",
+      "name": "查询账变流水（空数据）",
+      "priority": "P1",
+      "apis": ["GET /api/wallet/ledger"],
+      "preconditions": "新注册用户，尚未充值/下注",
+      "steps": [
+        "在 /wallet 查看账变流水表格",
+        "Swagger 调用 GET /api/wallet/ledger?query.userId={userId}&query.page=1&query.size=10"
+      ],
+      "expectedResults": [
+        "流水为空或仅初始化记录",
+        "Swagger data.total=0 或 records 为空"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "wallet"]
+    },
+    {
+      "id": "TC-WALLET-003",
+      "module": "钱包",
+      "moduleCode": "WALLET",
+      "name": "充值后余额增加",
+      "priority": "P0",
+      "apis": ["POST /api/wallet/balance", "GET /api/wallet/ledger"],
+      "preconditions": "TC-PAY-003 充值 100 元已成功入账",
+      "steps": [
+        "记录充值前可用余额 B0",
+        "完成充值回调后在钱包页点击【刷新】",
+        "筛选账变类型 RECHARGE",
+        "Swagger 再次查询余额与流水"
+      ],
+      "expectedResults": [
+        "可用余额 ≈ B0 + 实际到账金额",
+        "流水新增 RECHARGE、direction=IN 记录",
+        "bizOrderNo 与充值订单号一致"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "wallet"]
+    },
+    {
+      "id": "TC-WALLET-004",
+      "module": "钱包",
+      "moduleCode": "WALLET",
+      "name": "下注后余额扣减一致性",
+      "priority": "P0",
+      "apis": ["POST /api/wallet/balance", "GET /api/wallet/ledger"],
+      "preconditions": "已成功下注 10 元（TC-SB-005）",
+      "steps": [
+        "记录下注前可用余额 B1",
+        "完成下注后刷新钱包页",
+        "筛选 SPORT_BET 或 OUT/FREEZE 方向流水",
+        "Swagger 核对余额"
+      ],
+      "expectedResults": [
+        "可用余额减少 10 元（或与冻结变动一致）",
+        "流水存在与体育订单号关联的 SPORT_BET 记录",
+        "余额变化量=投注额，无重复扣款"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "wallet"]
+    },
+    {
+      "id": "TC-WALLET-005",
+      "module": "钱包",
+      "moduleCode": "WALLET",
+      "name": "流水详情查询",
+      "priority": "P2",
+      "apis": ["GET /api/wallet/detail?ledgerNo={ledgerNo}"],
+      "preconditions": "账变流水中至少有一条记录",
+      "steps": [
+        "从 Swagger ledger 列表获取 ledgerNo",
+        "Swagger 调用 GET /api/wallet/detail?ledgerNo={ledgerNo}"
+      ],
+      "expectedResults": [
+        "返回完整流水信息，与列表一致"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "wallet"]
+    },
+    {
+      "id": "TC-PAY-001",
+      "module": "充值",
+      "moduleCode": "PAY",
+      "name": "查询可用支付渠道",
+      "priority": "P0",
+      "apis": ["GET /api/payment/channel/list"],
+      "preconditions": "已登录",
+      "steps": [
+        "进入 /wallet 法币充值面板",
+        "观察支付渠道下拉列表",
+        "Swagger 调用 GET /api/payment/channel/list"
+      ],
+      "expectedResults": [
+        "页面含支付宝 ALIPAY 等渠道",
+        "Swagger 返回 channelCode、minAmount、maxAmount",
+        "ALIPAY 最低充值一般为 10 元"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "payment"]
+    },
+    {
+      "id": "TC-PAY-002",
+      "module": "充值",
+      "moduleCode": "PAY",
+      "name": "创建充值订单",
+      "priority": "P0",
+      "apis": ["POST /api/payment/recharge"],
+      "preconditions": "已登录，已知可用渠道",
+      "steps": [
+        "充值面板选择支付宝，金额 100",
+        "点击【创建充值订单】",
+        "记录弹窗订单号、过期时间",
+        "Swagger 校验 POST /api/payment/recharge"
+      ],
+      "expectedResults": [
+        "弹窗提示充值订单已创建",
+        "返回 orderNo 非空，payUrl 为模拟链接",
+        "此时余额尚未增加"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "payment"]
+    },
+    {
+      "id": "TC-PAY-003",
+      "module": "充值",
+      "moduleCode": "PAY",
+      "name": "模拟支付成功并入账",
+      "priority": "P0",
+      "apis": [
+        "GET /api/payment/order/{orderNo}",
+        "POST /third/payment/callback",
+        "POST /api/admin/payment/resend-callback?orderNo={orderNo}"
+      ],
+      "preconditions": "TC-PAY-002 已创建待支付订单",
+      "steps": [
+        "（推荐）ADMIN Token 调用 POST /api/admin/payment/resend-callback?orderNo={订单号}",
+        "或 Swagger 调用 POST /third/payment/callback 模拟第三方回调（需 HMAC 签名）",
+        "前端充值弹窗点击【查询订单状态】",
+        "钱包页点击【刷新】",
+        "Swagger 调用 GET /api/payment/order/{orderNo}"
+      ],
+      "expectedResults": [
+        "订单状态变为成功",
+        "可用余额增加（扣除手续费后 actualAmount）",
+        "流水出现 RECHARGE 记录",
+        "重复回调不重复入账"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": "无 ADMIN 账号时使用 third/payment/callback，apiKey=sportbet-alipay-secret-key"
+      },
+      "tags": ["smoke", "manual", "payment"]
+    },
+    {
+      "id": "TC-PAY-004",
+      "module": "充值",
+      "moduleCode": "PAY",
+      "name": "查询充值订单详情",
+      "priority": "P1",
+      "apis": ["GET /api/payment/order/{orderNo}"],
+      "preconditions": "已有充值订单",
+      "steps": [
+        "Swagger 调用 GET /api/payment/order/{orderNo}",
+        "与前端弹窗信息对比"
+      ],
+      "expectedResults": [
+        "返回 orderNo、amount、status、paidAt、ledgerId 等完整信息"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "payment"]
+    },
+    {
+      "id": "TC-SB-001",
+      "module": "体育",
+      "moduleCode": "SB",
+      "name": "查询体育赛事列表",
+      "priority": "P0",
+      "apis": ["GET /api/sportsbook/match/list"],
+      "preconditions": "已执行种子数据；已登录",
+      "steps": [
+        "进入 /sports 体育赛事页",
+        "观察左侧赛事列表",
+        "Swagger: GET /api/sportsbook/match/list?query.sportType=FOOTBALL&query.matchStatus=NOT_STARTED&query.pageNum=1&query.pageSize=20"
+      ],
+      "expectedResults": [
+        "列表含曼联 vs 利物浦（matchId=50001）",
+        "赛事状态未开始",
+        "页面 WS 状态显示【实时已连接】"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "sportsbook"]
+    },
+    {
+      "id": "TC-SB-002",
+      "module": "体育",
+      "moduleCode": "SB",
+      "name": "查询赛事详情",
+      "priority": "P1",
+      "apis": ["GET /api/sportsbook/match/detail/{matchId}"],
+      "preconditions": "已知 matchId=50001",
+      "steps": [
+        "点击赛事列表【曼联 vs 利物浦】",
+        "Swagger: GET /api/sportsbook/match/detail/50001"
+      ],
+      "expectedResults": [
+        "中间盘口区加载该场赛事",
+        "Swagger 返回主客队、联赛、betStatus 可投注"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "sportsbook"]
+    },
+    {
+      "id": "TC-SB-003",
+      "module": "体育",
+      "moduleCode": "SB",
+      "name": "查询赛事赔率（REST）",
+      "priority": "P0",
+      "apis": ["GET /api/sportsbook/odds/{matchId}"],
+      "preconditions": "已选中 matchId=50001",
+      "steps": [
+        "观察中间赔率面板",
+        "Swagger: GET /api/sportsbook/odds/50001",
+        "记录 oddsId、odds、version、status"
+      ],
+      "expectedResults": [
+        "至少一条 status=0 的开放盘口",
+        "页面赔率与 Swagger 基本一致"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "sportsbook"]
+    },
+    {
+      "id": "TC-SB-004",
+      "module": "体育",
+      "moduleCode": "SB",
+      "name": "选择赔率加入投注单",
+      "priority": "P0",
+      "apis": ["POST /api/sportsbook/bet（提交时）"],
+      "preconditions": "TC-SB-003 完成；余额≥10",
+      "steps": [
+        "点击开放盘口（如主胜 @ 2.xx）",
+        "确认右侧投注单展示对阵、玩法、赔率",
+        "投注金额设为 10"
+      ],
+      "expectedResults": [
+        "投注单展示所选盘口",
+        "预计可赢=投注额×赔率",
+        "未选盘口时显示【请选择盘口】"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "sportsbook"]
+    },
+    {
+      "id": "TC-SB-005",
+      "module": "体育",
+      "moduleCode": "SB",
+      "name": "提交体育下注（核心链路）",
+      "priority": "P0",
+      "apis": ["POST /api/sportsbook/bet"],
+      "preconditions": "已充值余额≥10；已选开放盘口",
+      "steps": [
+        "记录当前可用余额 B2",
+        "点击【确认下注】",
+        "记录成功提示中的订单号",
+        "Swagger 校验 POST /api/sportsbook/bet",
+        "刷新 /wallet 余额",
+        "进入 /orders 体育注单页签"
+      ],
+      "expectedResults": [
+        "提示下注成功，返回 orderNo",
+        "可用余额减少 10",
+        "注单列表出现新订单，totalStake=10，betType=PRE_MATCH"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "sportsbook"]
+    },
+    {
+      "id": "TC-SB-006",
+      "module": "体育",
+      "moduleCode": "SB",
+      "name": "下注后订单一致性",
+      "priority": "P1",
+      "apis": ["GET /api/sportsbook/order/detail/{orderNo}"],
+      "preconditions": "TC-SB-005 已成功",
+      "steps": [
+        "在 /orders 点击【查看详情】",
+        "Swagger: GET /api/sportsbook/order/detail/{orderNo}"
+      ],
+      "expectedResults": [
+        "详情含对阵、玩法、赔率、投注额、预计可赢",
+        "details[].oddsValue 与下注时一致"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "sportsbook"]
+    },
+    {
+      "id": "TC-SB-007",
+      "module": "体育",
+      "moduleCode": "SB",
+      "name": "滚球投注类型判定",
+      "priority": "P2",
+      "apis": ["POST /api/sportsbook/bet（betType=LIVE）"],
+      "preconditions": "存在 matchStatus=LIVE 的赛事",
+      "steps": [
+        "筛选或等待进行中赛事",
+        "选择滚球盘口并下注",
+        "查看订单 betType"
+      ],
+      "expectedResults": [
+        "提交时 betType=LIVE",
+        "注单显示 LIVE"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "sportsbook"]
+    },
+    {
+      "id": "TC-SB-008",
+      "module": "体育",
+      "moduleCode": "SB",
+      "name": "端到端冒烟（一条龙）",
+      "priority": "P0",
+      "apis": ["见 TC-AUTH/PAY/WALLET/SB/ORDER 系列"],
+      "preconditions": "环境就绪，新建账号",
+      "steps": [
+        "注册→登录",
+        "/wallet 查余额（应为0）",
+        "充值100→模拟回调入账",
+        "余额确认≥100",
+        "/sports 选曼联vs利物浦→选主胜→下注10",
+        "余额减少10",
+        "/orders 查到新注单",
+        "/wallet 流水有 RECHARGE + SPORT_BET"
+      ],
+      "expectedResults": [
+        "全链路无报错，资金与注单数据一致"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "e2e"]
+    },
+    {
+      "id": "TC-WS-001",
+      "module": "WebSocket",
+      "moduleCode": "WS",
+      "name": "WebSocket 连接建立",
+      "priority": "P0",
+      "apis": ["WS /ws/odds"],
+      "preconditions": "后端运行；已登录进入 /sports",
+      "steps": [
+        "DevTools → Network → WS",
+        "刷新 /sports 页面",
+        "观察页面右上角 WS 状态标签"
+      ],
+      "expectedResults": [
+        "出现 /ws/odds 连接，状态 101",
+        "页面显示【实时已连接】",
+        "收到 MATCH_UPDATE、ODDS_UPDATE 快照"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "websocket"]
+    },
+    {
+      "id": "TC-WS-002",
+      "module": "WebSocket",
+      "moduleCode": "WS",
+      "name": "观察赔率实时变化",
+      "priority": "P0",
+      "apis": ["WS /ws/odds", "GET /api/sportsbook/odds/{matchId}"],
+      "preconditions": "TC-WS-001 已连接；已选中赛事",
+      "steps": [
+        "在 WS 面板查看 ODDS_UPDATE 消息",
+        "持续观察 30-60 秒：WS 赔率、页面盘口、投注单赔率",
+        "Swagger 调用 GET /api/sportsbook/odds/{matchId} 对比"
+      ],
+      "expectedResults": [
+        "约每2秒可能收到 ODDS_UPDATE",
+        "消息含 matchId、oddsId、odds、version、status",
+        "前端与 WS 基本一致，REST 为下注权威源"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "websocket"]
+    },
+    {
+      "id": "TC-WS-003",
+      "module": "WebSocket",
+      "moduleCode": "WS",
+      "name": "赛事状态实时推送",
+      "priority": "P1",
+      "apis": ["WS /ws/odds"],
+      "preconditions": "WS 已连接",
+      "steps": [
+        "筛选 WS 消息 MATCH_UPDATE",
+        "观察 homeScore、awayScore、matchStatus 变化",
+        "对比左侧赛事列表"
+      ],
+      "expectedResults": [
+        "收到 MATCH_UPDATE 后列表比分/状态更新"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "websocket"]
+    },
+    {
+      "id": "TC-WS-004",
+      "module": "WebSocket",
+      "moduleCode": "WS",
+      "name": "WebSocket 断线重连",
+      "priority": "P0",
+      "apis": ["WS /ws/odds"],
+      "preconditions": "/sports 页 WS 已连接",
+      "steps": [
+        "DevTools Network conditions 勾选 Offline（或停后端10秒）",
+        "观察 WS 状态变为重连中/已断开",
+        "恢复网络，等待 5-15 秒"
+      ],
+      "expectedResults": [
+        "断线后状态 reconnecting/disconnected",
+        "恢复后自动重连为【实时已连接】",
+        "继续收到 ODDS_UPDATE"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "websocket", "negative"]
+    },
+    {
+      "id": "TC-ORDER-001",
+      "module": "注单",
+      "moduleCode": "ORDER",
+      "name": "体育注单列表查询",
+      "priority": "P0",
+      "apis": ["GET /api/sportsbook/order/list"],
+      "preconditions": "至少有一笔下注（TC-SB-005）",
+      "steps": [
+        "进入 /orders 体育注单页签",
+        "Swagger: GET /api/sportsbook/order/list?query.pageNum=1&query.pageSize=10",
+        "对比订单号、时间、投注额、状态"
+      ],
+      "expectedResults": [
+        "页面与 Swagger 均返回刚下的订单",
+        "totalStake=10，betType=PRE_MATCH"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "order"]
+    },
+    {
+      "id": "TC-ORDER-002",
+      "module": "注单",
+      "moduleCode": "ORDER",
+      "name": "体育注单详情",
+      "priority": "P0",
+      "apis": ["GET /api/sportsbook/order/detail/{orderNo}"],
+      "preconditions": "已知 orderNo",
+      "steps": [
+        "列表点击【查看详情】",
+        "Swagger: GET /api/sportsbook/order/detail/{orderNo}"
+      ],
+      "expectedResults": [
+        "展示完整 details[]",
+        "potentialWin = totalStake × totalOdds"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "order"]
+    },
+    {
+      "id": "TC-ORDER-003",
+      "module": "注单",
+      "moduleCode": "ORDER",
+      "name": "注单筛选",
+      "priority": "P1",
+      "apis": ["GET /api/sportsbook/order/list"],
+      "preconditions": "存在 PRE_MATCH 注单",
+      "steps": [
+        "筛选投注类型=赛前盘",
+        "筛选订单状态",
+        "Swagger 带 query.betType=PRE_MATCH 查询"
+      ],
+      "expectedResults": [
+        "筛选结果仅含符合条件订单",
+        "清空筛选恢复全量"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "order"]
+    },
+    {
+      "id": "TC-EX-001",
+      "module": "异常",
+      "moduleCode": "EX",
+      "name": "余额不足下注",
+      "priority": "P0",
+      "apis": ["POST /api/sportsbook/bet"],
+      "preconditions": "未充值账号或余额<投注额",
+      "steps": [
+        "登录未充值账号，进入 /sports",
+        "选开放盘口，投注金额 100",
+        "点击【确认下注】",
+        "（可选）Swagger 直接调用 bet"
+      ],
+      "expectedResults": [
+        "提示余额不足 code=3001",
+        "不产生新注单，余额不变"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "negative"]
+    },
+    {
+      "id": "TC-EX-002",
+      "module": "异常",
+      "moduleCode": "EX",
+      "name": "盘口关闭拒绝下注",
+      "priority": "P0",
+      "apis": ["POST /api/sportsbook/bet"],
+      "preconditions": "某盘口 status≠0（CLOSED/SUSPENDED）",
+      "steps": [
+        "在 WS 或赔率面板找到 status=CLOSED 的盘口（模拟器约15%概率）",
+        "尝试点击并下注",
+        "若前端拦截，Swagger 强行提交 bet"
+      ],
+      "expectedResults": [
+        "前端提示盘口不可投注",
+        "Swagger 返回 code=4002（MATCH_CLOSED）",
+        "无新订单、无扣款"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "negative"]
+    },
+    {
+      "id": "TC-EX-003",
+      "module": "异常",
+      "moduleCode": "EX",
+      "name": "赔率变化导致下注失败",
+      "priority": "P0",
+      "apis": ["POST /api/sportsbook/bet"],
+      "preconditions": "余额充足；掌握当前 oddsId 与 version",
+      "steps": [
+        "GET /api/sportsbook/odds/50001 记录 version=V",
+        "等待 WS 推送 version 变为 V+1",
+        "故意用旧 oddsVersion 提交 bet"
+      ],
+      "expectedResults": [
+        "返回 code=4001（ODDS_CHANGED）",
+        "不产生订单"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["smoke", "manual", "negative"]
+    },
+    {
+      "id": "TC-EX-004",
+      "module": "异常",
+      "moduleCode": "EX",
+      "name": "WebSocket 断线期间下注",
+      "priority": "P1",
+      "apis": ["POST /api/sportsbook/bet", "GET /api/sportsbook/odds/{matchId}"],
+      "preconditions": "已选盘口；WS disconnected；余额充足",
+      "steps": [
+        "断网使 WS 断开",
+        "仍尝试【确认下注】",
+        "恢复网络"
+      ],
+      "expectedResults": [
+        "下注以 REST 权威赔率为准",
+        "REST 盘口开放时可成功",
+        "WS 断线不单独阻止合法下注"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "negative", "websocket"]
+    },
+    {
+      "id": "TC-EX-005",
+      "module": "异常",
+      "moduleCode": "EX",
+      "name": "重复提交幂等",
+      "priority": "P1",
+      "apis": ["POST /api/sportsbook/bet"],
+      "preconditions": "余额充足",
+      "steps": [
+        "Swagger 用固定 idempotentKey 连续提交两次相同 bet",
+        "查询余额与注单列表"
+      ],
+      "expectedResults": [
+        "仅生成一笔订单",
+        "余额仅扣款一次"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "negative"]
+    },
+    {
+      "id": "TC-EX-006",
+      "module": "异常",
+      "moduleCode": "EX",
+      "name": "未登录下注",
+      "priority": "P1",
+      "apis": ["POST /api/sportsbook/bet"],
+      "preconditions": "已退出登录",
+      "steps": [
+        "Swagger 不带 Token 调用 bet",
+        "尝试访问 /sports"
+      ],
+      "expectedResults": [
+        "返回 code=2001（UNAUTHORIZED）",
+        "前端跳转登录页"
+      ],
+      "execution": {
+        "actualResult": "",
+        "conclusion": "",
+        "executor": "",
+        "executedAt": "",
+        "defectId": "",
+        "remark": ""
+      },
+      "tags": ["manual", "negative", "auth"]
+    }
+  ]
+}

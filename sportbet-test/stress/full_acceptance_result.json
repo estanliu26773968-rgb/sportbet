@@ -1,0 +1,271 @@
+﻿{
+  "concurrent_10": {
+    "user": "acc_78d69f20",
+    "matchId": "10001",
+    "concurrent": 10,
+    "balance": 100,
+    "stake": 20,
+    "api_success": 1,
+    "max_allowed": 5,
+    "wallet": {
+      "available_balance": "80.0000",
+      "frozen_balance": "20.0000"
+    },
+    "orders": {
+      "c": 1,
+      "stake": "20.0000"
+    },
+    "dup_idempotent": [],
+    "pass": true,
+    "codes": {
+      "9999": 9,
+      "0": 1
+    }
+  },
+  "concurrent_50": {
+    "user": "acc_bc6df438",
+    "matchId": "10001",
+    "concurrent": 50,
+    "balance": 100,
+    "stake": 20,
+    "api_success": 2,
+    "max_allowed": 5,
+    "wallet": {
+      "available_balance": "60.0000",
+      "frozen_balance": "40.0000"
+    },
+    "orders": {
+      "c": 2,
+      "stake": "40.0000"
+    },
+    "dup_idempotent": [],
+    "pass": true,
+    "codes": {
+      "9999": 20,
+      "0": 2,
+      "4003": 28
+    }
+  },
+  "idempotency": {
+    "user": "acc_71ea8314",
+    "idem_key": "fix-idem-ed553cfb",
+    "orders": 1,
+    "api_success": 1,
+    "pass": true
+  },
+  "settlement": {
+    "user": "acc_736c0f4f",
+    "orderNo": "BO1781874954435",
+    "matchId": "10001",
+    "oddsId": "100012",
+    "finish": 0,
+    "order": {
+      "status": 2,
+      "settle_result": "LOSE"
+    },
+    "exp_before": {
+      "state": "COMMITTED",
+      "total_liability": "57.5000"
+    },
+    "exp_after": {
+      "state": "SETTLED"
+    },
+    "mkt_before": {
+      "current_exposure": "0.0000",
+      "reserved_exposure": "437.0000"
+    },
+    "mkt_after": {
+      "current_exposure": "0.0000",
+      "reserved_exposure": "437.0000"
+    },
+    "pass": true
+  },
+  "risk_case": {
+    "deviceId": "shared-dev-98eccf",
+    "bets": [
+      {
+        "user": "acc_52ce735e",
+        "code": 4003,
+        "decision": "订单需人工审核，请稍后再试"
+      },
+      {
+        "user": "acc_0ce9eb47",
+        "code": 4003,
+        "decision": "订单需人工审核，请稍后再试"
+      },
+      {
+        "user": "acc_2da555e2",
+        "code": 4003,
+        "decision": "订单需人工审核，请稍后再试"
+      },
+      {
+        "user": "acc_18ed8ac8",
+        "code": 4003,
+        "decision": "订单需人工审核，请稍后再试"
+      }
+    ],
+    "risk_case_new_5min": 21,
+    "decision_logs_5min": 21,
+    "latest_cases": [
+      {
+        "case_no": "RC1781874954441",
+        "hit_rules_json": "[\"IP_MULTI_ACCOUNT\"]",
+        "status": "PENDING"
+      },
+      {
+        "case_no": "RC1781874954403",
+        "hit_rules_json": "[\"IP_MULTI_ACCOUNT\"]",
+        "status": "PENDING"
+      },
+      {
+        "case_no": "RC1781874954010",
+        "hit_rules_json": "[\"IP_MULTI_ACCOUNT\"]",
+        "status": "PENDING"
+      }
+    ],
+    "pass": true
+  },
+  "limit_4003": {
+    "user": "acc_813616da",
+    "code": 4003,
+    "message": "超过单注限额",
+    "pass": true
+  },
+  "reconcile": {
+    "marketKey": "market:exposure:1:100012",
+    "admin_reconcile": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "autoFixed": 1
+      }
+    },
+    "new_logs": 1,
+    "last_log": {
+      "auto_fixed": 1,
+      "fix_action": "SYNC_REDIS_FROM_MYSQL",
+      "diff_amount": "188450.0000"
+    },
+    "redis_after": {
+      "current": "0.0000",
+      "reserved": "437.0000",
+      "max": "500000.0000",
+      "version": "16"
+    },
+    "redis_restored": true,
+    "pass": true
+  },
+  "wallet_exposure_sql": {
+    "wallet_vs_orders": [
+      {
+        "user_id": 2067952254027038721,
+        "available_balance": "4800.0000",
+        "frozen_balance": "200.0000",
+        "order_stake_sum": "200.0000"
+      },
+      {
+        "user_id": 2067952442875576322,
+        "available_balance": "4800.0000",
+        "frozen_balance": "200.0000",
+        "order_stake_sum": "200.0000"
+      },
+      {
+        "user_id": 2066785885692751874,
+        "available_balance": "0.0000",
+        "frozen_balance": "100.0000",
+        "order_stake_sum": "4060.0000"
+      },
+      {
+        "user_id": 2067947677911474177,
+        "available_balance": "0.0000",
+        "frozen_balance": "100.0000",
+        "order_stake_sum": "1290.0000"
+      },
+      {
+        "user_id": 2067952240500408322,
+        "available_balance": "0.0000",
+        "frozen_balance": "100.0000",
+        "order_stake_sum": "660.0000"
+      },
+      {
+        "user_id": 2067952430972141569,
+        "available_balance": "0.0000",
+        "frozen_balance": "100.0000",
+        "order_stake_sum": "620.0000"
+      },
+      {
+        "user_id": 2067953016262098945,
+        "available_balance": "4950.0000",
+        "frozen_balance": "50.0000",
+        "order_stake_sum": "50.0000"
+      },
+      {
+        "user_id": 2067953077339553793,
+        "available_balance": "4950.0000",
+        "frozen_balance": "50.0000",
+        "order_stake_sum": "50.0000"
+      },
+      {
+        "user_id": 2067953049736839170,
+        "available_balance": "4950.0000",
+        "frozen_balance": "50.0000",
+        "order_stake_sum": "50.0000"
+      },
+      {
+        "user_id": 2067957284197109762,
+        "available_balance": "60.0000",
+        "frozen_balance": "40.0000",
+        "order_stake_sum": "40.0000"
+      }
+    ],
+    "exposure_reservations": [
+      {
+        "biz_order_no": "BO1781874954435",
+        "state": "SETTLED",
+        "total_liability": "57.5000",
+        "total_stake": "50.0000",
+        "status": 2
+      },
+      {
+        "biz_order_no": "BO1781874954392",
+        "state": "SETTLED",
+        "total_liability": "11.5000",
+        "total_stake": "10.0000",
+        "status": 2
+      },
+      {
+        "biz_order_no": "BO1781874954001",
+        "state": "SETTLED",
+        "total_liability": "23.0000",
+        "total_stake": "20.0000",
+        "status": 2
+      },
+      {
+        "biz_order_no": "BO1781874953698",
+        "state": "SETTLED",
+        "total_liability": "23.0000",
+        "total_stake": "20.0000",
+        "status": 2
+      },
+      {
+        "biz_order_no": "BO1781874953533",
+        "state": "SETTLED",
+        "total_liability": "23.0000",
+        "total_stake": "20.0000",
+        "status": 2
+      }
+    ],
+    "pass": false
+  },
+  "prometheus": {
+    "status": 200,
+    "is_prometheus_text": true,
+    "metrics": {
+      "market_exposure_current": true,
+      "risk_block_count": true,
+      "exposure_reserved_total": true
+    },
+    "pass": true
+  },
+  "all_pass": false
+}

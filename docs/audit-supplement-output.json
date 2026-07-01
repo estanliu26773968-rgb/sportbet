@@ -1,0 +1,106 @@
+﻿S4 waiting 70s for scheduler...
+{
+  "s1": {
+    "api_success": 31,
+    "accepted_stake": 620,
+    "wallet": {
+      "available_balance": "0.0000",
+      "frozen_balance": "100.0000"
+    },
+    "orders": 31,
+    "pass": false,
+    "sample": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "orderNo": "BO1781873194276",
+        "betType": "PRE_MATCH",
+        "totalStake": 20.0,
+        "totalOdds": 3.5,
+        "potentialWin": 70.0,
+        "status": 0,
+        "statusDesc": "待确认"
+      }
+    }
+  },
+  "s2": {
+    "reservations": 1,
+    "orders": 20,
+    "codes": [
+      0
+    ],
+    "pass": false
+  },
+  "s4": {
+    "reservation_id": 1781873194889,
+    "before": {
+      "state": "RESERVED",
+      "release_reason": null
+    },
+    "after": {
+      "state": "COMMITTED",
+      "release_reason": null
+    },
+    "pass": false
+  },
+  "s7": {
+    "device_id": "dev-audit-684a7c",
+    "device_user_count": 3,
+    "risk_case_count": 0,
+    "latest_cases": [],
+    "bet_results": [
+      {
+        "user": "dev0_112fa9b4",
+        "code": 0
+      },
+      {
+        "user": "dev1_7d7d0cca",
+        "code": 0
+      },
+      {
+        "user": "dev2_d9bda914",
+        "code": 0
+      },
+      {
+        "user": "dev3_01263cea",
+        "code": 4003
+      }
+    ],
+    "pass": true
+  },
+  "s8": {
+    "bet1": {
+      "code": 4002,
+      "message": "赔率已关闭",
+      "data": null
+    },
+    "bet2": {
+      "code": 4002,
+      "message": "赔率已关闭",
+      "data": null
+    },
+    "risk_logs": [],
+    "pass": false
+  },
+  "p1": {
+    "bet_response_code": 0,
+    "reservation": {
+      "reservation_no": "EXP1781873195777",
+      "state": "RESERVED"
+    },
+    "redis_sample": {
+      "market:exposure:1:500022": {
+        "reserved": "183",
+        "current": "0",
+        "version": "0",
+        "max": "500000.0000"
+      },
+      "market:exposure:1:50003": {
+        "reserved": "6558",
+        "current": "0",
+        "version": "0",
+        "max": "500000.0000"
+      }
+    }
+  }
+}

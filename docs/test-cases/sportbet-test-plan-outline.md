@@ -1,0 +1,250 @@
+# SportBet 测试计划 思维导图大纲
+
+- SportBet 测试计划
+  - 1. 测试范围 Test Scope
+    - 体育盘业务
+      - 胜平负 1X2
+      - 让分盘 Handicap
+      - 总分盘 Over/Under
+      - 滚球 Live Betting
+      - 赔率展示与校验
+      - 赛事生命周期
+    - 用户与账户
+      - 注册登录 JWT
+      - 多租户隔离
+      - RBAC权限
+    - 钱包与资金
+      - 充值提现
+      - 冻结解冻
+      - 账变 ledger
+    - 下注与订单
+      - 单关下注
+      - 幂等
+      - 订单状态机
+    - 结算引擎
+      - 三玩法判定
+      - 走水VOID
+      - 批量结算
+    - 运营活动
+      - 首充签到
+      - 邀请奖励
+      - 流水返水
+    - 代理与VIP
+      - 佣金计算
+      - 等级权益
+    - 管理后台
+      - 驾驶舱
+      - 资金审计
+      - 赛事管理
+    - 基础设施
+      - MQ + Outbox
+      - 风控系统
+      - 消息中心
+  - 2. 功能测试点
+    - 用户认证 AUTH
+      - AUTH-01 注册
+      - AUTH-02 登录
+      - AUTH-04 多租户
+      - AUTH-05 RBAC
+    - 钱包 WAL
+      - WAL-01 余额查询
+      - WAL-02 充值
+      - WAL-04 冻结解冻
+      - WAL-05 ledger
+      - WAL-06 并发扣款
+    - 下注 BET
+      - BET-01 单关成功
+      - BET-03 赔率版本
+      - BET-04 betType校验
+      - BET-05 幂等
+      - BET-07 封盘拒绝
+    - 结算 SET
+      - SET-01 1X2
+      - SET-02 让分
+      - SET-03 总分
+      - SET-05 赢单派彩
+      - SET-07 批量结算
+    - MQ Outbox
+      - MQ-01 Outbox写入
+      - MQ-03 消费幂等
+      - MQ-04 失败重试
+  - 3. 业务流程
+    - 下注资金链路
+      - 选盘 → 权威赔率
+      - 风控评分
+      - 创建 bet_order PENDING
+      - Outbox WALLET_FREEZE
+      - MQ冻结 → FROZEN
+      - ledger + audit trace
+      - CONFIRMED
+    - 结算链路
+      - 赛事结束录入比分
+      - 遍历未结算订单
+      - 1X2 / 让分 / 总分判定
+      - WIN → SETTLE派彩
+      - LOSE → 释放冻结
+      - VOID → 退回
+      - bet_order SETTLED
+    - 滚球生命周期
+      - NOT_STARTED 赛前盘
+      - LIVE 滚球盘
+      - 赔率变动/封盘/解盘
+      - FINISHED 结束
+      - SETTLED 结算完成
+  - 4. 风险分析
+    - R-01 赔率变动窗口 [高]
+    - R-02 滚球封盘竞态 [高]
+    - R-03 MQ半成功 [极高]
+    - R-04 重复消费 [极高]
+    - R-05 让分走水错误 [高]
+    - R-06 跨租户泄露 [极高]
+    - R-07 风控绕过 [高]
+    - R-13 并发超扣 [极高]
+  - 5. 测试策略
+    - 分层测试
+      - 单元→接口→E2E→非功能
+    - 左移
+      - 结算公式CI
+      - 幂等逻辑CI
+    - 右移
+      - 对账告警
+      - MQ积压监控
+    - 数据驱动
+      - 比分×玩法矩阵
+    - 环境策略
+      - DEV→STAGING→PRE-PROD
+    - 三端一致
+      - Web / App / Admin API契约
+  - 6. 模块优先级
+    - P0 发布阻断
+      - 登录鉴权
+      - 钱包冻结扣款
+      - 下注全玩法
+      - 结算三玩法
+      - MQ Outbox
+      - 五表对账
+      - 风控拦截
+      - 多租户
+      - 滚球betType一致
+    - P1 重要业务
+      - 滚球赔率封盘
+      - 赛事生命周期
+      - 充值提现
+      - 运营活动
+      - Admin审计
+      - WebSocket推送
+    - P2 增强辅助
+      - 代理佣金
+      - 驾驶舱
+      - 报表导出
+      - 性能压测
+  - 7. 覆盖矩阵
+    - 维度
+      - 功能
+      - 异常
+      - 边界值
+      - 数据一致性
+      - 权限
+      - 风控
+      - 性能
+      - 并发
+      - 安全性
+    - P0必测模块
+      - 钱包
+      - 下注
+      - 结算
+      - 滚球
+      - MQ
+  - 8. 体育盘专项
+    - 胜平负 1X2
+      - 赛前主/平/客下注
+      - 结算判定
+      - 赛事取消VOID
+      - 赔率版本拒绝
+      - 封盘拒绝
+    - 让分盘 Handicap
+      - 足球 -0.5
+      - 篮球 -5.5
+      - 走水VOID
+      - handicap持久化
+      - 滚球让分
+    - 总分盘 Over/Under
+      - 足球 2.5球
+      - 篮球 220.5分
+      - 整数盘走水
+      - 大/小下注
+      - 滚球总分
+    - 滚球 Live [重点]
+      - 开球状态切换
+      - 赔率变动 + version拒绝
+      - 封盘 SUSPENDED/CLOSED
+      - 解盘恢复 OPEN
+      - WS断连/重连
+      - 延迟封盘竞态
+      - 数据源异常
+      - 实时结算 3-5s
+      - 三玩法LIVE盘
+  - 9. 资金链路
+    - 五表一致性
+      - bet_order
+      - wallet_account
+      - wallet_ledger
+      - account_change_log
+      - fund_audit_trace
+    - 关键验证
+      - FIN-01 下注冻结快照
+      - FIN-03 赢单派彩
+      - FIN-04 输单处理
+      - FIN-05 走水退回
+      - FIN-06 余额恒等式
+      - FIN-10 MQ重复不重复扣
+      - FIN-14 对账脚本GO
+    - 状态转换
+      - PENDING→FROZEN→CONFIRMED
+      - SETTLED WIN/LOSE
+      - VOID UNFREEZE
+  - 10. 自动化规划
+    - 冒烟 Smoke
+      - smoke-test-phase1-9.mjs
+      - 29/29 核心链路
+      - 待扩展: 让分/总分/滚球/结算
+    - 回归 Regression
+      - REG-SPORT ~80点
+      - REG-WALLET ~40点
+      - REG-SETTLE ~60组合
+      - REG-FINANCE ~35点
+    - 接口自动化
+      - Auth P0
+      - Sportsbook P0
+      - Wallet P0
+      - Simulator P0
+      - Activity P1
+    - UI自动化
+      - Playwright Web
+      - App H5
+      - Admin后台
+    - 压力测试
+      - 并发下注 100VU
+      - WS推送 1000连接
+      - MQ吞吐
+      - 批量结算10000注
+    - 财务审计
+      - financial-audit.mjs 14/14
+      - mq-idempotency 8/8
+  - 11. 测试用例库
+    - 总计 339 条
+      - 体育盘 109
+      - 结算 80
+      - 钱包 66
+      - 下注 66
+      - 其他 18
+    - 优先级
+      - P0: 152
+      - P1: 176
+      - P2: 11
+    - 自动化
+      - Y: 316
+      - N: 23
+    - 输出文件
+      - sportbet-test-cases.json
+      - sportbet-test-cases.csv

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.sportsbook.mapper.BetOrderMapper">
+
+    <select id="selectByOrderNo" resultType="com.sportbet.sportsbook.domain.entity.BetOrder">
+        SELECT * FROM bet_order WHERE order_no = #{orderNo}
+    </select>
+
+    <select id="selectByOrderNoForUpdate" resultType="com.sportbet.sportsbook.domain.entity.BetOrder">
+        SELECT * FROM bet_order WHERE order_no = #{orderNo} FOR UPDATE
+    </select>
+
+    <select id="selectUnsettledByMatchId" resultType="com.sportbet.sportsbook.domain.entity.BetOrder">
+        SELECT DISTINCT bo.*
+        FROM bet_order bo
+        INNER JOIN bet_detail bd ON bo.id = bd.bet_order_id
+        WHERE bd.match_id = #{matchId}
+          AND bo.status = 1
+        ORDER BY bo.created_at ASC
+    </select>
+
+    <select id="selectByUserAndIdempotent" resultType="com.sportbet.sportsbook.domain.entity.BetOrder">
+        SELECT * FROM bet_order
+        WHERE user_id = #{userId} AND idempotent_key = #{idempotentKey}
+        LIMIT 1
+    </select>
+
+    <update id="transitionToSettled">
+        UPDATE bet_order
+        SET status = #{toStatus},
+            settle_result = #{settleResult},
+            settled_at = NOW(),
+            actual_win = #{actualWin},
+            updated_at = NOW()
+        WHERE order_no = #{orderNo} AND status = #{fromStatus}
+    </update>
+
+</mapper>

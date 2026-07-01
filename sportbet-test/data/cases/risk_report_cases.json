@@ -1,0 +1,17 @@
+[
+  {
+    "name": "exposure_report_today",
+    "period": "TODAY",
+    "dimension": "MARKET"
+  },
+  {
+    "name": "exposure_report_7d",
+    "period": "W7",
+    "dimension": "MARKET"
+  },
+  {
+    "name": "exposure_report_30d",
+    "period": "M30",
+    "dimension": "MARKET"
+  }
+]

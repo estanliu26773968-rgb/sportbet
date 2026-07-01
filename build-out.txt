@@ -1,0 +1,435 @@
+[INFO] Scanning for projects...
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Build Order:
+[INFO] 
+[INFO] SportBet Server                                                    [pom]
+[INFO] sportbet-common                                                    [jar]
+[INFO] sportbet-config                                                    [jar]
+[INFO] sportbet-risk                                                      [jar]
+[INFO] sportbet-wallet                                                    [jar]
+[INFO] sportbet-user                                                      [jar]
+[INFO] sportbet-rbac                                                      [jar]
+[INFO] sportbet-auth                                                      [jar]
+[INFO] sportbet-outbox                                                    [jar]
+[INFO] sportbet-payment                                                   [jar]
+[INFO] sportbet-crypto                                                    [jar]
+[INFO] sportbet-thirdparty                                                [jar]
+[INFO] sportbet-sportsbook                                                [jar]
+[INFO] sportbet-casino                                                    [jar]
+[INFO] sportbet-slot                                                      [jar]
+[INFO] sportbet-lottery                                                   [jar]
+[INFO] sportbet-activity                                                  [jar]
+[INFO] sportbet-agent                                                     [jar]
+[INFO] sportbet-vip                                                       [jar]
+[INFO] sportbet-finance                                                   [jar]
+[INFO] sportbet-dashboard                                                 [jar]
+[INFO] sportbet-message                                                   [jar]
+[INFO] sportbet-gateway                                                   [jar]
+[INFO] sportbet-platform                                                  [jar]
+[INFO] sportbet-report                                                    [jar]
+[INFO] sportbet-lobby                                                     [jar]
+[INFO] sportbet-operation                                                 [jar]
+[INFO] sportbet-scheduler                                                 [jar]
+[INFO] sportbet-admin                                                     [jar]
+[INFO] sportbet-api                                                       [jar]
+[INFO] 
+[INFO] --------------------< com.sportbet:sportbet-server >--------------------
+[INFO] Building SportBet Server 1.0.0-SNAPSHOT                           [1/30]
+[INFO]   from pom.xml
+[INFO] --------------------------------[ pom ]---------------------------------
+[INFO] 
+[INFO] --------------------< com.sportbet:sportbet-common >--------------------
+[INFO] Building sportbet-common 1.0.0-SNAPSHOT                           [2/30]
+[INFO]   from sportbet-common\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-common ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-common\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-common ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --------------------< com.sportbet:sportbet-config >--------------------
+[INFO] Building sportbet-config 1.0.0-SNAPSHOT                           [3/30]
+[INFO]   from sportbet-config\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-config ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-config\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-config ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] ---------------------< com.sportbet:sportbet-risk >---------------------
+[INFO] Building sportbet-risk 1.0.0-SNAPSHOT                             [4/30]
+[INFO]   from sportbet-risk\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-risk ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-risk\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-risk ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --------------------< com.sportbet:sportbet-wallet >--------------------
+[INFO] Building sportbet-wallet 1.0.0-SNAPSHOT                           [5/30]
+[INFO]   from sportbet-wallet\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ sportbet-wallet ---
+[INFO] argLine set to -javaagent:C:\\Users\\estan\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\sport\\sportbet-server\\sportbet-wallet\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-wallet ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-wallet ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] ---------------------< com.sportbet:sportbet-user >---------------------
+[INFO] Building sportbet-user 1.0.0-SNAPSHOT                             [6/30]
+[INFO]   from sportbet-user\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ sportbet-user ---
+[INFO] argLine set to -javaagent:C:\\Users\\estan\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\sport\\sportbet-server\\sportbet-user\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-user ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-user ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] ---------------------< com.sportbet:sportbet-rbac >---------------------
+[INFO] Building sportbet-rbac 1.0.0-SNAPSHOT                             [7/30]
+[INFO]   from sportbet-rbac\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-rbac ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-rbac\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-rbac ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] ---------------------< com.sportbet:sportbet-auth >---------------------
+[INFO] Building sportbet-auth 1.0.0-SNAPSHOT                             [8/30]
+[INFO]   from sportbet-auth\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ sportbet-auth ---
+[INFO] argLine set to -javaagent:C:\\Users\\estan\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\sport\\sportbet-server\\sportbet-auth\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-auth ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-auth\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-auth ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --------------------< com.sportbet:sportbet-outbox >--------------------
+[INFO] Building sportbet-outbox 1.0.0-SNAPSHOT                           [9/30]
+[INFO]   from sportbet-outbox\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-outbox ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-outbox\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-outbox ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] -------------------< com.sportbet:sportbet-payment >--------------------
+[INFO] Building sportbet-payment 1.0.0-SNAPSHOT                         [10/30]
+[INFO]   from sportbet-payment\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ sportbet-payment ---
+[INFO] argLine set to -javaagent:C:\\Users\\estan\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\sport\\sportbet-server\\sportbet-payment\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-payment ---
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-payment ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --------------------< com.sportbet:sportbet-crypto >--------------------
+[INFO] Building sportbet-crypto 1.0.0-SNAPSHOT                          [11/30]
+[INFO]   from sportbet-crypto\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ sportbet-crypto ---
+[INFO] argLine set to -javaagent:C:\\Users\\estan\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\sport\\sportbet-server\\sportbet-crypto\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-crypto ---
+[INFO] Copying 4 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-crypto ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] ------------------< com.sportbet:sportbet-thirdparty >------------------
+[INFO] Building sportbet-thirdparty 1.0.0-SNAPSHOT                      [12/30]
+[INFO]   from sportbet-thirdparty\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-thirdparty ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-thirdparty\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-thirdparty ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] ------------------< com.sportbet:sportbet-sportsbook >------------------
+[INFO] Building sportbet-sportsbook 1.0.0-SNAPSHOT                      [13/30]
+[INFO]   from sportbet-sportsbook\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ sportbet-sportsbook ---
+[INFO] argLine set to -javaagent:C:\\Users\\estan\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\sport\\sportbet-server\\sportbet-sportsbook\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-sportsbook ---
+[INFO] Copying 7 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-sportsbook ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --------------------< com.sportbet:sportbet-casino >--------------------
+[INFO] Building sportbet-casino 1.0.0-SNAPSHOT                          [14/30]
+[INFO]   from sportbet-casino\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ sportbet-casino ---
+[INFO] argLine set to -javaagent:C:\\Users\\estan\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\sport\\sportbet-server\\sportbet-casino\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-casino ---
+[INFO] Copying 18 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-casino ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] ---------------------< com.sportbet:sportbet-slot >---------------------
+[INFO] Building sportbet-slot 1.0.0-SNAPSHOT                            [15/30]
+[INFO]   from sportbet-slot\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ sportbet-slot ---
+[INFO] argLine set to -javaagent:C:\\Users\\estan\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\sport\\sportbet-server\\sportbet-slot\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-slot ---
+[INFO] Copying 8 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-slot ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] -------------------< com.sportbet:sportbet-lottery >--------------------
+[INFO] Building sportbet-lottery 1.0.0-SNAPSHOT                         [16/30]
+[INFO]   from sportbet-lottery\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ sportbet-lottery ---
+[INFO] argLine set to -javaagent:C:\\Users\\estan\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\sport\\sportbet-server\\sportbet-lottery\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-lottery ---
+[INFO] Copying 6 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-lottery ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] -------------------< com.sportbet:sportbet-activity >-------------------
+[INFO] Building sportbet-activity 1.0.0-SNAPSHOT                        [17/30]
+[INFO]   from sportbet-activity\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ sportbet-activity ---
+[INFO] argLine set to -javaagent:C:\\Users\\estan\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\sport\\sportbet-server\\sportbet-activity\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-activity ---
+[INFO] Copying 6 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-activity ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --------------------< com.sportbet:sportbet-agent >---------------------
+[INFO] Building sportbet-agent 1.0.0-SNAPSHOT                           [18/30]
+[INFO]   from sportbet-agent\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ sportbet-agent ---
+[INFO] argLine set to -javaagent:C:\\Users\\estan\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\sport\\sportbet-server\\sportbet-agent\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-agent ---
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-agent ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] ---------------------< com.sportbet:sportbet-vip >----------------------
+[INFO] Building sportbet-vip 1.0.0-SNAPSHOT                             [19/30]
+[INFO]   from sportbet-vip\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-vip ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-vip\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-vip ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] -------------------< com.sportbet:sportbet-finance >--------------------
+[INFO] Building sportbet-finance 1.0.0-SNAPSHOT                         [20/30]
+[INFO]   from sportbet-finance\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-finance ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-finance\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-finance ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] ------------------< com.sportbet:sportbet-dashboard >-------------------
+[INFO] Building sportbet-dashboard 1.0.0-SNAPSHOT                       [21/30]
+[INFO]   from sportbet-dashboard\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-dashboard ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-dashboard\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-dashboard ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] -------------------< com.sportbet:sportbet-message >--------------------
+[INFO] Building sportbet-message 1.0.0-SNAPSHOT                         [22/30]
+[INFO]   from sportbet-message\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-message ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-message\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-message ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] -------------------< com.sportbet:sportbet-gateway >--------------------
+[INFO] Building sportbet-gateway 1.0.0-SNAPSHOT                         [23/30]
+[INFO]   from sportbet-gateway\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-gateway ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-gateway\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-gateway ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] -------------------< com.sportbet:sportbet-platform >-------------------
+[INFO] Building sportbet-platform 1.0.0-SNAPSHOT                        [24/30]
+[INFO]   from sportbet-platform\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-platform ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-platform\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-platform ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --------------------< com.sportbet:sportbet-report >--------------------
+[INFO] Building sportbet-report 1.0.0-SNAPSHOT                          [25/30]
+[INFO]   from sportbet-report\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-report ---
+[INFO] Copying 3 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-report ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --------------------< com.sportbet:sportbet-lobby >---------------------
+[INFO] Building sportbet-lobby 1.0.0-SNAPSHOT                           [26/30]
+[INFO]   from sportbet-lobby\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-lobby ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-lobby ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] ------------------< com.sportbet:sportbet-operation >-------------------
+[INFO] Building sportbet-operation 1.0.0-SNAPSHOT                       [27/30]
+[INFO]   from sportbet-operation\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-operation ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-operation ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] ------------------< com.sportbet:sportbet-scheduler >-------------------
+[INFO] Building sportbet-scheduler 1.0.0-SNAPSHOT                       [28/30]
+[INFO]   from sportbet-scheduler\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-scheduler ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-scheduler\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-scheduler ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] --------------------< com.sportbet:sportbet-admin >---------------------
+[INFO] Building sportbet-admin 1.0.0-SNAPSHOT                           [29/30]
+[INFO]   from sportbet-admin\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- jacoco:0.8.12:prepare-agent (default) @ sportbet-admin ---
+[INFO] argLine set to -javaagent:C:\\Users\\estan\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.12\\org.jacoco.agent-0.8.12-runtime.jar=destfile=D:\\sport\\sportbet-server\\sportbet-admin\\target\\jacoco.exec
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-admin ---
+[INFO] skip non existing resourceDirectory D:\sport\sportbet-server\sportbet-admin\src\main\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-admin ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] 
+[INFO] ---------------------< com.sportbet:sportbet-api >----------------------
+[INFO] Building sportbet-api 1.0.0-SNAPSHOT                             [30/30]
+[INFO]   from sportbet-api\pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- spring-boot:3.2.5:build-info (default) @ sportbet-api ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ sportbet-api ---
+[INFO] Copying 5 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ sportbet-api ---
+[INFO] Nothing to compile - all classes are up to date
+[INFO] ------------------------------------------------------------------------
+[INFO] Reactor Summary for SportBet Server 1.0.0-SNAPSHOT:
+[INFO] 
+[INFO] SportBet Server .................................... SUCCESS [  0.006 s]
+[INFO] sportbet-common .................................... SUCCESS [  0.976 s]
+[INFO] sportbet-config .................................... SUCCESS [  0.101 s]
+[INFO] sportbet-risk ...................................... SUCCESS [  0.088 s]
+[INFO] sportbet-wallet .................................... SUCCESS [  0.218 s]
+[INFO] sportbet-user ...................................... SUCCESS [  0.097 s]
+[INFO] sportbet-rbac ...................................... SUCCESS [  0.090 s]
+[INFO] sportbet-auth ...................................... SUCCESS [  0.096 s]
+[INFO] sportbet-outbox .................................... SUCCESS [  0.071 s]
+[INFO] sportbet-payment ................................... SUCCESS [  0.097 s]
+[INFO] sportbet-crypto .................................... SUCCESS [  0.085 s]
+[INFO] sportbet-thirdparty ................................ SUCCESS [  0.056 s]
+[INFO] sportbet-sportsbook ................................ SUCCESS [  0.118 s]
+[INFO] sportbet-casino .................................... SUCCESS [  0.138 s]
+[INFO] sportbet-slot ...................................... SUCCESS [  0.104 s]
+[INFO] sportbet-lottery ................................... SUCCESS [  0.103 s]
+[INFO] sportbet-activity .................................. SUCCESS [  0.203 s]
+[INFO] sportbet-agent ..................................... SUCCESS [  0.153 s]
+[INFO] sportbet-vip ....................................... SUCCESS [  0.096 s]
+[INFO] sportbet-finance ................................... SUCCESS [  0.093 s]
+[INFO] sportbet-dashboard ................................. SUCCESS [  0.079 s]
+[INFO] sportbet-message ................................... SUCCESS [  0.082 s]
+[INFO] sportbet-gateway ................................... SUCCESS [  0.046 s]
+[INFO] sportbet-platform .................................. SUCCESS [  0.077 s]
+[INFO] sportbet-report .................................... SUCCESS [  0.112 s]
+[INFO] sportbet-lobby ..................................... SUCCESS [  0.051 s]
+[INFO] sportbet-operation ................................. SUCCESS [  0.123 s]
+[INFO] sportbet-scheduler ................................. SUCCESS [  0.041 s]
+[INFO] sportbet-admin ..................................... SUCCESS [  0.191 s]
+[INFO] sportbet-api ....................................... SUCCESS [  0.344 s]
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  4.457 s
+[INFO] Finished at: 2026-06-19T20:40:12+08:00
+[INFO] ------------------------------------------------------------------------

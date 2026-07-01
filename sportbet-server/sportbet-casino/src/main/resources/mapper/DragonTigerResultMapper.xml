@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.casino.dragontiger.mapper.DragonTigerResultMapper">
+
+    <select id="selectRecentByTable" resultType="com.sportbet.casino.dragontiger.domain.vo.DtHistoryItemVO">
+        SELECT order_no AS orderNo,
+               table_id AS tableId,
+               winner,
+               dragon_card AS dragonCard,
+               tiger_card AS tigerCard,
+               dragon_rank AS dragonRank,
+               tiger_rank AS tigerRank,
+               created_at AS createdAt
+        FROM dragontiger_result
+        WHERE table_id = #{tableId}
+        ORDER BY created_at DESC
+        LIMIT #{limit}
+    </select>
+
+</mapper>

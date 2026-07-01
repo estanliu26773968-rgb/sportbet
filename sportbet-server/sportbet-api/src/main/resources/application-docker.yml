@@ -1,0 +1,126 @@
+spring:
+  main:
+    allow-circular-references: true
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${SPORTBET_MYSQL_HOST:mysql}:${SPORTBET_MYSQL_PORT:3306}/sportbet?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${SPORTBET_MYSQL_USER:sportbet}
+    password: ${SPORTBET_MYSQL_PASSWORD:sportbet123}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 30
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      pool-name: SportBetDockerHikariCP
+
+  data:
+    redis:
+      host: ${SPORTBET_REDIS_HOST:redis}
+      port: ${SPORTBET_REDIS_PORT:6379}
+      database: 0
+      timeout: 5000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+
+  rabbitmq:
+    host: ${SPORTBET_RABBITMQ_HOST:rabbitmq}
+    port: ${SPORTBET_RABBITMQ_PORT:5672}
+    username: ${SPORTBET_RABBITMQ_USER:admin}
+    password: ${SPORTBET_RABBITMQ_PASSWORD:admin}
+    virtual-host: /
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 10
+        retry:
+          enabled: true
+          initial-interval: 1000ms
+          max-attempts: 3
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: always
+      probes:
+        enabled: true
+    prometheus:
+      enabled: true
+  health:
+    livenessState:
+      enabled: true
+    readinessState:
+      enabled: true
+
+sportbet:
+  jwt:
+    secret: sportbet-docker-secret-key-change-in-production-256bits
+    access-token-expire: 900
+    refresh-token-expire: 604800
+    issuer: sportbet
+  minio:
+    enabled: false
+  crypto:
+    api-key: sportbet-crypto-callback-secret
+    hot-wallet-balance: 1000000.0000
+    trc20-confirmations: 20
+    erc20-confirmations: 12
+    bep20-confirmations: 15
+    withdraw-fee-trc20: 1.0000
+    withdraw-fee-erc20: 5.0000
+    withdraw-fee-bep20: 0.5000
+  sportsbook:
+    api-key: sportbet-sportsbook-result-secret
+    min-stake: 10.0000
+    max-stake: 50000.0000
+    max-parlay-count: 10
+    simulator-enabled: true
+    scheduler:
+      enable-auto-scheduler: false
+      tick-interval-seconds: 5
+      match-duration-minutes: 2
+  casino:
+    api-key: sportbet-casino-result-secret
+    session-expire-minutes: 120
+  baccarat:
+    enabled: true
+    bet-seconds: 25
+    speed-bet-seconds: 15
+    closing-seconds: 2
+    complete-seconds: 3
+  slot:
+    api-key: sportbet-slot-result-secret
+    session-expire-minutes: 120
+    default-provider-id: 30001
+    reel-debug-mode: true
+    reel-min-bet: 1.0000
+    reel-max-bet: 10000.0000
+  lottery:
+    api-key: sportbet-lottery-result-secret
+    stop-on-win: true
+    price-per-bet: 2.0000
+    max-multiple: 99
+    max-chase-periods: 50
+  agent:
+    default-l1-rate: 0.0500
+    default-l2-rate: 0.0200
+    commission-settle-immediate: true
+  activity:
+    reward-settle-immediate: true
+    turnover-cache-ttl-minutes: 30
+    default-turnover-multiple: 1
+  payment:
+    mock-pay-base-url: ${SPORTBET_MOCK_PAY_BASE_URL:http://127.0.0.1:3000/pay/mock}
+
+logging:
+  level:
+    root: INFO
+    com.sportbet: INFO
+    com.baomidou.mybatisplus: WARN

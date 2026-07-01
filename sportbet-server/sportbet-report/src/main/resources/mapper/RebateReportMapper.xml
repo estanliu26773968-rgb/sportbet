@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.report.mapper.RebateReportMapper">
+
+    <sql id="rebateWhere">
+        WHERE user_id = #{userId}
+        <if test="q.startTime != null">
+            AND stat_date &gt;= DATE(#{q.startTime})
+        </if>
+        <if test="q.endTime != null">
+            AND stat_date &lt;= DATE(#{q.endTime})
+        </if>
+        <if test="q.productType != null and q.productType != ''">
+            AND product_type = #{q.productType}
+        </if>
+    </sql>
+
+    <select id="countByUser" resultType="long">
+        SELECT COUNT(1) FROM rebate_report
+        <include refid="rebateWhere"/>
+    </select>
+
+    <select id="selectPageByUser" resultType="com.sportbet.report.domain.vo.RebateReportVO">
+        SELECT
+            product_type AS productType,
+            stat_date AS statDate,
+            bet_amount AS betAmount,
+            valid_bet_amount AS validBetAmount,
+            rebate_rate AS rebateRate,
+            rebate_amount AS rebateAmount,
+            paid_rebate AS paidRebate,
+            pending_rebate AS pendingRebate
+        FROM rebate_report
+        <include refid="rebateWhere"/>
+        ORDER BY stat_date DESC, product_type ASC
+        LIMIT #{q.offset}, #{q.size}
+    </select>
+
+    <select id="summarizeByUser" resultType="com.sportbet.report.domain.vo.RebateReportSummaryVO">
+        SELECT
+            COALESCE(SUM(bet_amount), 0) AS totalBetAmount,
+            COALESCE(SUM(valid_bet_amount), 0) AS totalValidBet,
+            COALESCE(SUM(rebate_amount), 0) AS totalRebateAmount,
+            COALESCE(SUM(paid_rebate), 0) AS totalPaidRebate,
+            COALESCE(SUM(pending_rebate), 0) AS totalPendingRebate
+        FROM rebate_report
+        <include refid="rebateWhere"/>
+    </select>
+</mapper>

@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SportBet</string>
+    <!-- Change to your PC LAN IP when WiFi changes -->
+    <string name="start_url">http://192.168.18.4:3000/login</string>
+    <string name="load_error_hint">无法连接服务器。\n\n请确认：\n1. 手机和电脑同一 WiFi\n2. 电脑已启动 Web 前端 (端口 3000)\n3. 地址正确：\n%1$s\n\n修改地址：sportbet-android-shell/app/src/main/res/values/strings.xml 后重新打包</string>
+</resources>

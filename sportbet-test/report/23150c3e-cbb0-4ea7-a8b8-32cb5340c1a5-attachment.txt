@@ -1,0 +1,65 @@
+[32mINFO    [0m sportbet-test.api:api_client.py:70 API POST /api/auth/register attempt=1 body={'username': 'py889188408', 'password': 'Abc12345', 'phone': '13889188408'}
+[32mINFO    [0m sportbet-test.api:api_client.py:86 API POST /api/auth/register -> status=200 body={"code":0,"message":"success","data":{"userId":2063824957363843074,"username":"py889188408"}}
+[32mINFO    [0m sportbet-test.cleaner:cleaner.py:101 Clearing test data for user_id=2063824957363843074
+[32mINFO    [0m sportbet-test.db:db_client.py:64 DB fetch_all trace=ae12dee9a1a84e47964ef028cef2b5dc sql=SELECT id FROM bet_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM bet_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:64 DB fetch_all trace=ae12dee9a1a84e47964ef028cef2b5dc sql=SELECT id, order_no FROM casino_bet_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM casino_bet_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM casino_game_session WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:64 DB fetch_all trace=ae12dee9a1a84e47964ef028cef2b5dc sql=SELECT chase_id FROM lottery_order WHERE user_id = %s AND chase_id IS NOT NULL params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM lottery_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:64 DB fetch_all trace=ae12dee9a1a84e47964ef028cef2b5dc sql=SELECT id FROM slot_session WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM slot_session WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:64 DB fetch_all trace=ae12dee9a1a84e47964ef028cef2b5dc sql=SELECT order_no FROM recharge_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM recharge_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM usdt_withdraw WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM usdt_recharge WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM activity_record WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM reward_record WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM check_in_record WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM turnover_statistics WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM commission_record WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM agent_relation WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM wallet_ledger WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM wallet_freeze WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=
+            UPDATE wallet_account
+            SET available_balance = 0, frozen_balance = 0, version = 0
+            WHERE user_id = %s
+             params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.cleaner:cleaner.py:111 Cleared test data for user_id=2063824957363843074
+[32mINFO    [0m sportbet-test.api:api_client.py:70 API POST /api/auth/login attempt=1 body={'account': 'py889188408', 'password': 'Abc12345'}
+[32mINFO    [0m sportbet-test.api:api_client.py:86 API POST /api/auth/login -> status=200 body={"code":0,"message":"success","data":{"accessToken":"eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiJkMWFjZWIzMy1jNmUzLTRlMTEtODMyYy1mZTVlNjJlOTAxODQiLCJpc3MiOiJzcG9ydGJldCIsInN1YiI6IjIwNjM4MjQ5NTczNjM4NDMwNzQiLCJ1c2VybmFtZSI6InB5ODg5MTg4NDA4Iiwicm9sZSI6IlVTRVIiLCJpYXQiOjE3ODA4ODkxODksImV4cCI6MTc4MDg5MDA4OX0.kT4s7oBAQbjaiI_o73_bDlmytJu6yHG2kVwLWvt8S4PtgQU3d1Dxx7VqhIV7qSnz","refreshToken":"eyJhbGciOiJIUzM4NCJ9.eyJqdGkiOiIxZTU0NDYxYS1kNjk3LTRlMzctYWE3MS0zODBjOTAxNmQ1YmEiLCJpc3MiOiJzcG9ydGJldCIsInN1YiI6IjIwNjM4MjQ
+[32mINFO    [0m sportbet-test.flow:flow_engine.py:52 Flow step 1/1: TC-WALLET-001
+[32mINFO    [0m sportbet-test.api:api_client.py:70 API POST /api/wallet/balance attempt=1 body={'userId': '2063824957363843074', 'accountType': 'FIAT', 'currency': 'CNY'}
+[32mINFO    [0m sportbet-test.api:api_client.py:86 API POST /api/wallet/balance -> status=200 body={"code":0,"message":"success","data":{"accountId":2063824957363843076,"userId":2063824957363843074,"accountType":"FIAT","currency":"CNY","chainType":null,"availableBalance":0.0000,"frozenBalance":0.0000,"totalBalance":0.0000}}
+[32mINFO    [0m sportbet-test.api:api_client.py:70 API POST /api/wallet/balance attempt=1 body={'userId': 2063824957363843074, 'accountType': 'FIAT', 'currency': 'CNY'}
+[32mINFO    [0m sportbet-test.api:api_client.py:86 API POST /api/wallet/balance -> status=200 body={"code":0,"message":"success","data":{"accountId":2063824957363843076,"userId":2063824957363843074,"accountType":"FIAT","currency":"CNY","chainType":null,"availableBalance":0.0000,"frozenBalance":0.0000,"totalBalance":0.0000}}
+[32mINFO    [0m sportbet-test.cleaner:cleaner.py:101 Clearing test data for user_id=2063824957363843074
+[32mINFO    [0m sportbet-test.db:db_client.py:64 DB fetch_all trace=ae12dee9a1a84e47964ef028cef2b5dc sql=SELECT id FROM bet_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM bet_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:64 DB fetch_all trace=ae12dee9a1a84e47964ef028cef2b5dc sql=SELECT id, order_no FROM casino_bet_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM casino_bet_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM casino_game_session WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:64 DB fetch_all trace=ae12dee9a1a84e47964ef028cef2b5dc sql=SELECT chase_id FROM lottery_order WHERE user_id = %s AND chase_id IS NOT NULL params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM lottery_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:64 DB fetch_all trace=ae12dee9a1a84e47964ef028cef2b5dc sql=SELECT id FROM slot_session WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM slot_session WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:64 DB fetch_all trace=ae12dee9a1a84e47964ef028cef2b5dc sql=SELECT order_no FROM recharge_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM recharge_order WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM usdt_withdraw WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM usdt_recharge WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM activity_record WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM reward_record WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM check_in_record WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM turnover_statistics WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM commission_record WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM agent_relation WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM wallet_ledger WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=DELETE FROM wallet_freeze WHERE user_id = %s params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.db:db_client.py:50 DB execute trace=ae12dee9a1a84e47964ef028cef2b5dc sql=
+            UPDATE wallet_account
+            SET available_balance = 0, frozen_balance = 0, version = 0
+            WHERE user_id = %s
+             params=(2063824957363843074,)
+[32mINFO    [0m sportbet-test.cleaner:cleaner.py:111 Cleared test data for user_id=2063824957363843074

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{NAME}} — 简历</title>
+<style>
+  @page { size: A4; margin: 16mm 20mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    color: #1a1a1a;
+    line-height: 1.45;
+    background: #fff;
+  }
+
+  /* 页眉：左对齐宋体层级（与 简历.pdf 一致） */
+  .header {
+    text-align: left;
+    margin-bottom: 9mm;
+  }
+  .header .name {
+    font-family: "SimSun", "STSong", "Times New Roman", Georgia, serif;
+    font-size: 20pt;
+    font-weight: bold;
+    color: #111;
+    letter-spacing: 1px;
+    margin-bottom: 2.5mm;
+  }
+  .header .contact {
+    font-family: "SimSun", "STSong", "Times New Roman", Georgia, serif;
+    font-size: 10pt;
+    color: #333;
+    margin-bottom: 1.5mm;
+  }
+  .header .meta {
+    font-family: "SimSun", "STSong", "Times New Roman", Georgia, serif;
+    font-size: 10pt;
+    color: #444;
+  }
+  .header .sep { margin: 0 3mm; color: #999; }
+
+  /* 章节标题 + 分隔线 */
+  .section { margin-bottom: 7mm; }
+  .section-title {
+    font-size: 9.5pt;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #111;
+    margin-bottom: 2mm;
+  }
+  .section-line {
+    border: none;
+    border-top: 0.6pt solid #111;
+    margin-bottom: 4mm;
+  }
+
+  /* 个人优势/能力 */
+  .skills ul {
+    padding-left: 4.5mm;
+    list-style-type: disc;
+  }
+  .skills li {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 1.5mm;
+    line-height: 1.45;
+    text-align: justify;
+  }
+  .skills li::marker { font-size: 7pt; }
+
+  /* 工作经历 */
+  .job { margin-bottom: 6mm; }
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1mm;
+  }
+  .job-header .company {
+    font-weight: bold;
+    font-size: 10.5pt;
+    color: #111;
+  }
+  .job-header .period {
+    font-size: 10pt;
+    color: #333;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 4mm;
+  }
+  .job-role {
+    font-style: italic;
+    font-size: 10pt;
+    color: #444;
+    margin-bottom: 2.5mm;
+  }
+  .job-intro {
+    font-size: 10.5pt;
+    color: #333;
+    text-align: justify;
+    line-height: 1.45;
+    margin-bottom: 2.5mm;
+  }
+  .job-label {
+    font-weight: bold;
+    font-size: 10pt;
+    color: #111;
+    margin: 2mm 0 1.5mm 0;
+  }
+  .job ul {
+    padding-left: 4.5mm;
+    list-style-type: disc;
+  }
+  .job li {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 1.5mm;
+    line-height: 1.45;
+    text-align: justify;
+  }
+  .job li::marker { font-size: 7pt; }
+  .job-result {
+    font-size: 10.5pt;
+    color: #333;
+    text-align: justify;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="name">{{NAME}}</div>
+  <div class="contact">{{EMAIL}}<span class="sep">|</span>{{GENDER}}<span class="sep">|</span>{{AGE}} 岁</div>
+  <div class="meta">{{EDUCATION}}<span class="sep">|</span>{{LOCATION}}</div>
+</div>
+
+<div class="section skills">
+  <div class="section-title">{{SKILLS_TITLE}}</div>
+  <hr class="section-line">
+  <ul>
+    {{SKILLS_LIST}}
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-title">工作经历</div>
+  <hr class="section-line">
+  {{EXPERIENCES}}
+</div>
+
+</body>
+</html>

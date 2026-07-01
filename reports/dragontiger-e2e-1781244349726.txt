@@ -1,0 +1,37 @@
+=== Dragon Tiger E2E ===
+health OK
+login OK userId=2065314564689473538
+recharge OK amount=10000
+balance before: available=10000
+dt place OK orderNo=DT1781244314928 dragon=3H tiger=JD winner=TIGER payout=20
+dt result OK winner=TIGER
+dt history OK count=1
+dt order DB: SETTLED	WIN	42	60.0000	20.0000	TIGER	3H	JD
+dt child tables: bet_items=2 result=1
+dt seed repro OK dragon=3H tiger=JD
+dt outbox poll 1: FREEZE=PUBLISHED SETTLE=PUBLISHED
+outboxDt: OK
+wallet mq poll 1 order=DT1781244314928: freezeMq=1 betLedger=1 freezeLedgerId=2065314595802820609
+mqWalletFreeze=OK mqWalletConfirm=OK
+dt game mq poll 1: created=1 settled=1
+mqGameEvents: OK
+ledgerCasino count=1
+wallet delta: expected=-40 actual=-10
+ledger sum=null consistency=FAIL
+
+=== SUMMARY PASS ===
+health: OK
+login: OK
+recharge: OK
+dtPlace: OK
+dtResult: OK
+dtHistory: OK
+dtOrderDb: OK
+dtSeedRepro: OK
+outboxDt: OK
+mqWalletFreeze: OK
+mqWalletConfirm: OK
+mqGameEvents: OK
+ledgerCasino: OK
+walletDelta: FAIL
+ledgerConsistency: FAIL

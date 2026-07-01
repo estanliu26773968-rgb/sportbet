@@ -1,0 +1,119 @@
+{
+  "generatedAt": "2026-06-12T06:29:29.320Z",
+  "apiBase": "http://localhost:8080",
+  "orderNo": "",
+  "userId": "2065320564699955201",
+  "total": 12,
+  "passed": 11,
+  "failed": 1,
+  "results": [
+    {
+      "id": "CORE-00",
+      "platform": "ALL",
+      "step": "健康检查",
+      "path": "GET /api/health",
+      "passed": true,
+      "detail": "http=200",
+      "durationMs": 40
+    },
+    {
+      "id": "WEB-01",
+      "platform": "Web",
+      "step": "用户注册",
+      "path": "POST /api/auth/register",
+      "passed": true,
+      "detail": "user=sm245769009",
+      "durationMs": 99
+    },
+    {
+      "id": "WEB-02",
+      "platform": "Web",
+      "step": "用户登录 JWT",
+      "path": "POST /api/auth/login",
+      "passed": true,
+      "detail": "userId=2065320564699955201",
+      "durationMs": 95
+    },
+    {
+      "id": "APP-01",
+      "platform": "UniApp",
+      "step": "shared login",
+      "path": "POST /api/auth/login",
+      "passed": true,
+      "detail": "",
+      "durationMs": 95
+    },
+    {
+      "id": "WEB-03a",
+      "platform": "Web",
+      "step": "测试充值入账",
+      "path": "POST /api/wallet/recharge",
+      "passed": true,
+      "detail": "",
+      "durationMs": 31
+    },
+    {
+      "id": "WEB-03",
+      "platform": "Web",
+      "step": "钱包余额查询",
+      "path": "POST /api/wallet/balance",
+      "passed": true,
+      "detail": "available=1000",
+      "durationMs": 17
+    },
+    {
+      "id": "APP-02",
+      "platform": "UniApp",
+      "step": "walletStore 等价",
+      "path": "POST /api/wallet/balance",
+      "passed": true,
+      "detail": "",
+      "durationMs": 17
+    },
+    {
+      "id": "WEB-04",
+      "platform": "Web",
+      "step": "赛事列表",
+      "path": "GET /api/sportsbook/match/list",
+      "passed": true,
+      "detail": "",
+      "durationMs": 19
+    },
+    {
+      "id": "APP-03",
+      "platform": "UniApp",
+      "step": "listMatches 等价",
+      "path": "GET /api/sportsbook/match/list",
+      "passed": true,
+      "detail": "",
+      "durationMs": 19
+    },
+    {
+      "id": "WEB-05",
+      "platform": "Web",
+      "step": "赔率列表",
+      "path": "GET /api/sportsbook/odds/50001",
+      "passed": false,
+      "detail": "",
+      "durationMs": 22
+    },
+    {
+      "id": "WEB-06",
+      "platform": "Web",
+      "step": "WS 赔率推送",
+      "path": "WS ws://localhost:8080/ws/odds",
+      "passed": true,
+      "detail": "收到 ODDS/MATCH 帧",
+      "durationMs": 0
+    },
+    {
+      "id": "APP-04",
+      "platform": "UniApp",
+      "step": "wsManager 等价",
+      "path": "WS ws://localhost:8080/ws/odds",
+      "passed": true,
+      "detail": "",
+      "durationMs": 0
+    }
+  ]
+}

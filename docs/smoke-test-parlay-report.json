@@ -1,0 +1,42 @@
+{
+  "generatedAt": "2026-06-12T06:29:23.199Z",
+  "apiBase": "http://localhost:8080",
+  "userId": "2065320529736237057",
+  "orderNo": "PL1781245693042",
+  "summary": {
+    "login": "OK",
+    "placeParlay": "OK",
+    "orderFlow": "OK",
+    "walletUpdate": "OK"
+  },
+  "orderStatuses": [
+    "PENDING",
+    "ACCEPTED"
+  ],
+  "balanceBefore": {
+    "available": 5000,
+    "frozen": 0,
+    "total": 5000
+  },
+  "balanceAfter": {
+    "available": 4900,
+    "frozen": 100,
+    "total": 5000
+  },
+  "details": [
+    "login OK userId=2065320529736237057 user=pl245760678",
+    "recharge OK amount=5000",
+    "balance before: available=5000 frozen=0",
+    "odds legs: 50001@2.15v1, 500020@2.4v1",
+    "placeParlay OK orderNo=PL1781245693042 status=PENDING potentialWin=516",
+    "poll 1: status=PENDING",
+    "poll 2: status=ACCEPTED",
+    "orderFlow OK PENDING -> ACCEPTED",
+    "balance after: available=4900 frozen=100",
+    "balance delta: available=-100.0000 frozen=100.0000",
+    "outbox WALLET_FREEZE status=PUBLISHED",
+    "ledger SPORT_BET count=1",
+    "mq parlay.wallet.confirm success count=2",
+    "parlay list contains order: YES"
+  ]
+}

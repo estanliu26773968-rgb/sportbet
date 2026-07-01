@@ -1,0 +1,28 @@
+{
+  "name": "sportbet",
+  "private": true,
+  "description": "SportBet monorepo — web, admin, uni-app, server",
+  "workspaces": [
+    "packages/*",
+    "sportbet-app",
+    "sportbet-web",
+    "sportbet-admin"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev -w sportbet-web",
+    "dev:admin": "npm run dev -w sportbet-admin",
+    "dev:app": "npm run dev:h5 -w sportbet-app",
+    "dev:frontends": "node scripts/start-frontends.mjs",
+    "dev:server": "node scripts/start-backend.mjs",
+    "sync:static-images": "node scripts/sync-static-images.mjs",
+    "build:app": "npm run build:h5 --workspace=sportbet-app",
+    "build:apk": "powershell -ExecutionPolicy Bypass -File scripts/build-android-apk.ps1",
+    "test:app:smoke": "node scripts/app-smoke-test.mjs",
+    "test:smoke:phase9": "node scripts/smoke-test-phase1-9.mjs",
+    "test:smoke:casino": "node scripts/smoke-test-casino-bj-rl.mjs",
+    "audit:financial": "node scripts/financial-audit.mjs",
+    "audit:mq-idempotency": "node scripts/mq-idempotency-test.mjs",
+    "test:consistency": "node scripts/cross-platform-consistency.mjs",
+    "test:consistency:ci": "node scripts/cross-platform-consistency.mjs"
+  }
+}

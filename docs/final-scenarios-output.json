@@ -1,0 +1,145 @@
+﻿{
+  "rbac_granted": 2066785885692751874,
+  "admin_token_user": "jmuser11",
+  "s3": {
+    "code": 4002,
+    "message": "赛前盘已关闭",
+    "data": null
+  },
+  "s8": {
+    "bet1": {
+      "code": 4002,
+      "message": "赛前盘已关闭",
+      "data": null
+    },
+    "bet2": {
+      "code": 4002,
+      "message": "赛前盘已关闭",
+      "data": null
+    },
+    "risk_logs": []
+  },
+  "p4_admin_rules": {
+    "code": 0,
+    "message": "success",
+    "data": [
+      {
+        "id": "191001",
+        "ruleCode": "IP_MULTI_ACCOUNT",
+        "ruleName": "同IP多账号",
+        "dimension": "IP",
+        "scoreWeight": 25,
+        "conditionJson": "{\"maxAccounts\": 3, \"windowHours\": 24}",
+        "action": "SCORE",
+        "status": 1,
+        "sortOrder": 1,
+        "createTime": "2026-06-12T21:03:04",
+        "updateTime": "2026-06-12T21:03:04"
+      },
+      {
+        "id": "191002",
+        "ruleCode": "DEVICE_SWITCH",
+        "ruleName": "设备频繁切换",
+        "dimension": "DEVICE",
+        "scoreWeight": 20,
+        "conditionJson": "{\"maxDevices\": 5, \"windowHours\": 24}",
+        "action": "SCORE",
+        "status": 1,
+        "sortOrder": 2,
+        "createTime": "2026-06-12T21:03:04",
+        "updateTime": "2026-06-12T21:03:04"
+      },
+      {
+        "id": "191003",
+        "ruleCode": "ARBITRAGE_HEDGE",
+        "ruleName": "对冲套利",
+        "dimension": "ARBITRAGE",
+        "scoreWeight": 40,
+        "conditionJson": "{\"hedgeRatio\": 0.8}",
+        "action": "REVIEW",
+        "status": 1,
+        "sortOrder": 3,
+        "createTime": "2026-06-12T21:03:04",
+        "updateTime": "2026-06-12T21:03:04"
+      },
+      {
+        "id": "191004",
+        "ruleCode": "BET_FREQ_HIGH",
+        "ruleName": "频繁下注",
+        "dimension": "BET_FREQ",
+        "scoreWeight": 15,
+        "conditionJson": "{\"maxBetsPerHour\": 100}",
+        "action": "SCORE",
+        "status": 1,
+        "sortOrder": 4,
+        "createTime": "2026-06-12T21:03:04",
+        "updateTime": "2026-06-12T21:03:04"
+      },
+      {
+        "id": "191005",
+        "ruleCode": "WITHDRAW_LARGE",
+        "ruleName": "大额提现",
+        "dimension": "WITHDRAW",
+        "scoreWeight": 30,
+        "conditionJson": "{\"amountThreshold\": 50000}",
+        "action": "REVIEW",
+        "status": 1,
+        "sortOrder": 5,
+        "createTime": "2026-06-12T21:03:04",
+        "updateTime": "2026-06-12T21:03:04"
+      },
+      {
+        "id": "191006",
+        "ruleCode": "FUND_CYCLE",
+        "ruleName": "资金循环",
+        "dimension": "FUND_CYCLE",
+        "scoreWeight": 35,
+        "conditionJson": "{\"minAmount\": 10000, \"cycleHours\": 2}",
+        "action": "REVIEW",
+        "status": 1,
+        "sortOrder": 6,
+        "createTime": "2026-06-12T21:03:04",
+        "updateTime": "2026-06-12T21:03:04"
+      },
+      {
+        "id": "191007",
+        "ruleCode": "MULTI_ACCOUNT_DEVICE",
+        "ruleName": "同设备多账号",
+        "dimension": "MULTI_ACCOUNT",
+        "scoreWeight": 35,
+        "conditionJson": "{\"windowHours\": 24, \"maxAccountsOnDevice\": 3}",
+        "action": "REVIEW",
+        "status": 1,
+        "sortOrder": 7,
+        "createTime": "2026-06-19T20:40:25",
+        "updateTime": "2026-06-19T20:40:25"
+      },
+      {
+        "id": "191008",
+        "ruleCode": "BONUS_ABUSE_PATTERN",
+        "ruleName": "红利滥用",
+        "dimension": "BONUS_ABUSE",
+        "scoreWeight": 30,
+        "conditionJson": "{\"minDepositRatio\": 0.1, \"maxBonusBetsPerDay\": 20}",
+        "action": "REVIEW",
+        "status": 1,
+        "sortOrder": 8,
+        "createTime": "2026-06-19T20:40:25",
+        "updateTime": "2026-06-19T20:40:25"
+      }
+    ]
+  },
+  "p4_admin_exposure": {
+    "code": 1001,
+    "message": "接口不存在，请确认后端已重新编译并重启",
+    "data": null
+  },
+  "prom_/actuator/prometheus": {
+    "status": 200,
+    "body_head": "{\"code\":1001,\"message\":\"接口不存在，请确认后端已重新编译并重启\",\"data\":null}"
+  },
+  "prom_/actuator/metrics": {
+    "status": 200,
+    "body_head": "{\"code\":1001,\"message\":\"接口不存在，请确认后端已重新编译并重启\",\"data\":null}"
+  }
+}

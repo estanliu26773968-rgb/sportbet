@@ -1,0 +1,55 @@
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${SPORTBET_MYSQL_HOST:localhost}:${SPORTBET_MYSQL_PORT:3306}/sportbet?useUnicode=true&characterEncoding=UTF-8&connectionCollation=utf8mb4_unicode_ci&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${SPORTBET_MYSQL_USER:sportbet}
+    password: ${SPORTBET_MYSQL_PASSWORD:sportbet123}
+    hikari:
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-timeout: 30000
+      pool-name: SportBetHikariCP
+
+  data:
+    redis:
+      host: ${SPORTBET_REDIS_HOST:localhost}
+      port: ${SPORTBET_REDIS_PORT:6379}
+      password: ${SPORTBET_REDIS_PASSWORD:}
+      database: 0
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 16
+          max-idle: 8
+          min-idle: 2
+
+  rabbitmq:
+    host: ${SPORTBET_RABBITMQ_HOST:localhost}
+    port: ${SPORTBET_RABBITMQ_PORT:5672}
+    username: ${SPORTBET_RABBITMQ_USER:admin}
+    password: ${SPORTBET_RABBITMQ_PASSWORD:admin}
+    virtual-host: /
+    listener:
+      simple:
+        acknowledge-mode: manual
+        prefetch: 10
+        retry:
+          enabled: true
+          initial-interval: 1000ms
+          max-attempts: 3
+
+sportbet:
+  minio:
+    enabled: true
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket: sportbet
+
+logging:
+  level:
+    root: INFO
+    com.sportbet: DEBUG
+    com.baomidou.mybatisplus: INFO

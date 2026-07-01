@@ -1,0 +1,87 @@
+# CI-only backend stack — pinned image versions for reproducible SSOT assertions.
+# Usage (from repo root):
+#   docker compose -f deploy/docker/docker-compose.ci.yml up -d --build
+#   docker compose -f deploy/docker/docker-compose.ci.yml down -v
+
+name: sportbet-ci
+
+services:
+  mysql:
+    image: mysql:8.0.36
+    container_name: sportbet-ci-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sportbet
+      MYSQL_USER: sportbet
+      MYSQL_PASSWORD: sportbet123
+    ports:
+      - "3308:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7.2.4-alpine
+    container_name: sportbet-ci-redis
+    ports:
+      - "6530:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: sportbet-ci-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin
+    ports:
+      - "25672:5672"
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 15s
+      timeout: 10s
+      retries: 10
+
+  sportbet-api:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile
+      args:
+        GIT_COMMIT: ${GIT_COMMIT:-ci-local}
+        BUILD_VERSION: ${BUILD_VERSION:-1.0.0-SNAPSHOT}
+    image: sportbet-api:${IMAGE_TAG:-ci}
+    container_name: sportbet-ci-api
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPORTBET_MYSQL_HOST: mysql
+      SPORTBET_MYSQL_PORT: 3306
+      SPORTBET_MYSQL_USER: sportbet
+      SPORTBET_MYSQL_PASSWORD: sportbet123
+      SPORTBET_REDIS_HOST: redis
+      SPORTBET_REDIS_PORT: 6379
+      SPORTBET_RABBITMQ_HOST: rabbitmq
+      SPORTBET_RABBITMQ_PORT: 5672
+      SPORTBET_RABBITMQ_USER: admin
+      SPORTBET_RABBITMQ_PASSWORD: admin
+      GIT_COMMIT: ${GIT_COMMIT:-ci-local}
+      BUILD_VERSION: ${BUILD_VERSION:-1.0.0-SNAPSHOT}
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-sf", "http://localhost:8080/api/snapshot/health"]
+      interval: 15s
+      timeout: 10s
+      start_period: 120s
+      retries: 8

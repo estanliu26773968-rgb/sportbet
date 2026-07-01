@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.casino.baccarat.mapper.BaccaratSettlementRecordMapper">
+
+    <select id="selectByOrderId" resultType="com.sportbet.casino.baccarat.entity.BaccaratSettlementRecord">
+        SELECT * FROM baccarat_settlement_record WHERE order_id = #{orderId}
+    </select>
+
+    <select id="selectByOrderNo" resultType="com.sportbet.casino.baccarat.entity.BaccaratSettlementRecord">
+        SELECT * FROM baccarat_settlement_record WHERE order_no = #{orderNo}
+    </select>
+
+</mapper>

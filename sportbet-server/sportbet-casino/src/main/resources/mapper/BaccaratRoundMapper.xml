@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.casino.baccarat.mapper.BaccaratRoundMapper">
+
+    <select id="selectByIdForUpdate" resultType="com.sportbet.casino.baccarat.entity.BaccaratRound">
+        SELECT * FROM baccarat_round WHERE id = #{id} FOR UPDATE
+    </select>
+
+    <select id="selectActiveRound" resultType="com.sportbet.casino.baccarat.entity.BaccaratRound">
+        SELECT * FROM baccarat_round
+        WHERE table_id = #{tableId}
+          AND status != 'CANCELLED'
+          AND (
+            status != 'COMPLETE'
+            OR (countdown_end_at IS NOT NULL AND countdown_end_at > NOW())
+          )
+        ORDER BY started_at DESC
+        LIMIT 1
+    </select>
+
+    <select id="selectByRoundNo" resultType="com.sportbet.casino.baccarat.entity.BaccaratRound">
+        SELECT * FROM baccarat_round
+        WHERE table_id = #{tableId} AND round_no = #{roundNo}
+        LIMIT 1
+    </select>
+
+    <select id="selectRecentCompleted" resultType="com.sportbet.casino.baccarat.entity.BaccaratRound">
+        SELECT * FROM baccarat_round
+        WHERE table_id = #{tableId} AND status = 'COMPLETE'
+        ORDER BY settled_at DESC
+        LIMIT #{limit}
+    </select>
+
+    <select id="selectByStatus" resultType="com.sportbet.casino.baccarat.entity.BaccaratRound">
+        SELECT * FROM baccarat_round
+        WHERE status = #{status}
+        ORDER BY updated_at ASC
+    </select>
+
+</mapper>

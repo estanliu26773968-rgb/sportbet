@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.payment.mapper.PaymentCallbackLogMapper">
+
+    <select id="selectByCallbackId" resultType="com.sportbet.payment.domain.entity.PaymentCallbackLog">
+        SELECT * FROM payment_callback WHERE callback_id = #{callbackId} LIMIT 1
+    </select>
+
+</mapper>

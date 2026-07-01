@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.lottery.mapper.LotteryIssueMapper">
+
+    <select id="selectByTypeAndIssueNo" resultType="com.sportbet.lottery.domain.entity.LotteryIssue">
+        SELECT * FROM lottery_issue
+        WHERE lottery_type = #{lotteryType} AND issue_no = #{issueNo}
+    </select>
+
+    <select id="selectByTypeAndIssueNoForUpdate" resultType="com.sportbet.lottery.domain.entity.LotteryIssue">
+        SELECT * FROM lottery_issue
+        WHERE lottery_type = #{lotteryType} AND issue_no = #{issueNo}
+        FOR UPDATE
+    </select>
+
+    <select id="selectCurrentOnSale" resultType="com.sportbet.lottery.domain.entity.LotteryIssue">
+        SELECT * FROM lottery_issue
+        WHERE lottery_type = #{lotteryType}
+          AND status = 0
+          AND sale_end &gt; NOW()
+        ORDER BY sale_start ASC
+        LIMIT 1
+    </select>
+
+    <select id="selectNextIssue" resultType="com.sportbet.lottery.domain.entity.LotteryIssue">
+        SELECT * FROM lottery_issue
+        WHERE lottery_type = #{lotteryType}
+          AND issue_no &gt; #{issueNo}
+          AND status = 0
+        ORDER BY issue_no ASC
+        LIMIT 1
+    </select>
+
+    <select id="selectExpiredOnSale" resultType="com.sportbet.lottery.domain.entity.LotteryIssue">
+        SELECT * FROM lottery_issue
+        WHERE status = 0 AND sale_end &lt;= #{now}
+    </select>
+
+    <select id="selectLatestByType" resultType="com.sportbet.lottery.domain.entity.LotteryIssue">
+        SELECT * FROM lottery_issue
+        WHERE lottery_type = #{lotteryType}
+        ORDER BY issue_no DESC
+        LIMIT 1
+    </select>
+
+</mapper>

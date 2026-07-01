@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.report.mapper.ActiveMemberReportMapper">
+
+    <sql id="activeWhere">
+        WHERE user_id = #{userId}
+        <if test="q.startTime != null">
+            AND stat_date &gt;= DATE(#{q.startTime})
+        </if>
+        <if test="q.endTime != null">
+            AND stat_date &lt;= DATE(#{q.endTime})
+        </if>
+    </sql>
+
+    <select id="countByUser" resultType="long">
+        SELECT COUNT(1) FROM active_member_report
+        <include refid="activeWhere"/>
+    </select>
+
+    <select id="selectPageByUser" resultType="com.sportbet.report.domain.vo.ActiveMemberReportVO">
+        SELECT
+            stat_date AS statDate,
+            new_member_count AS newMemberCount,
+            active_member_count AS activeMemberCount,
+            first_deposit_count AS firstDepositCount,
+            bet_member_count AS betMemberCount,
+            deposit_member_count AS depositMemberCount,
+            total_deposit AS totalDeposit,
+            total_withdraw AS totalWithdraw,
+            total_bet_amount AS totalBetAmount,
+            total_win_loss AS totalWinLoss
+        FROM active_member_report
+        <include refid="activeWhere"/>
+        ORDER BY stat_date DESC
+        LIMIT #{q.offset}, #{q.size}
+    </select>
+
+    <select id="summarizeByUser" resultType="com.sportbet.report.domain.vo.ActiveMemberReportSummaryVO">
+        SELECT
+            COALESCE(SUM(new_member_count), 0) AS totalNewMembers,
+            COALESCE(SUM(active_member_count), 0) AS totalActiveMembers,
+            COALESCE(SUM(total_deposit), 0) AS totalDeposit,
+            COALESCE(SUM(total_bet_amount), 0) AS totalBetAmount
+        FROM active_member_report
+        <include refid="activeWhere"/>
+    </select>
+</mapper>

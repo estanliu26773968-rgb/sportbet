@@ -1,0 +1,107 @@
+{
+  "generatedAt": "2026-06-12T06:29:31.813Z",
+  "apiBase": "http://localhost:8080",
+  "userId": "2065320565945663490",
+  "orderNo": "SL1781245693119",
+  "summary": {
+    "login": "OK",
+    "spin": "OK",
+    "resultVerify": "OK",
+    "payoutVerify": "OK",
+    "walletUpdate": "OK",
+    "outbox": "OK",
+    "mq": "OK"
+  },
+  "spinData": {
+    "orderNo": "SL1781245693119",
+    "gameCode": "CLASSIC_3X3",
+    "betAmount": 100,
+    "winAmount": 0,
+    "totalMultiplier": 0,
+    "status": "SETTLED",
+    "statusDesc": "已结算",
+    "settleStatus": "LOSE",
+    "settleStatusDesc": "未中奖",
+    "reelGrid": [
+      [
+        "BELL",
+        "SEVEN",
+        "ORANGE"
+      ],
+      [
+        "LEMON",
+        "ORANGE",
+        "LEMON"
+      ],
+      [
+        "PLUM",
+        "CHERRY",
+        "ORANGE"
+      ]
+    ],
+    "paylineHits": [],
+    "scatterCount": 0,
+    "wildCount": 0,
+    "debugSeed": "12345"
+  },
+  "resultData": {
+    "orderNo": "SL1781245693119",
+    "gameCode": "CLASSIC_3X3",
+    "betAmount": 100,
+    "winAmount": 0,
+    "totalMultiplier": 0,
+    "status": "SETTLED",
+    "statusDesc": "已结算",
+    "settleStatus": "LOSE",
+    "settleStatusDesc": "未中奖",
+    "reelGrid": [
+      [
+        "BELL",
+        "SEVEN",
+        "ORANGE"
+      ],
+      [
+        "LEMON",
+        "ORANGE",
+        "LEMON"
+      ],
+      [
+        "PLUM",
+        "CHERRY",
+        "ORANGE"
+      ]
+    ],
+    "paylineHits": [],
+    "scatterCount": 0,
+    "wildCount": 0,
+    "createdAt": "2026-06-12T14:29:30",
+    "settledAt": "2026-06-12T14:29:30"
+  },
+  "balanceBefore": {
+    "available": 5000,
+    "frozen": 0,
+    "total": 5000
+  },
+  "balanceAfter": {
+    "available": 4900,
+    "frozen": 100,
+    "total": 5000
+  },
+  "details": [
+    "login OK userId=2065320565945663490 user=sl245769308",
+    "recharge OK amount=5000",
+    "balance before: available=5000 frozen=0",
+    "spin OK orderNo=SL1781245693119 status=SETTLED win=0 mult=0",
+    "matrix=[[\"BELL\",\"SEVEN\",\"ORANGE\"],[\"LEMON\",\"ORANGE\",\"LEMON\"],[\"PLUM\",\"CHERRY\",\"ORANGE\"]]",
+    "result OK status=SETTLED matrix matches spin",
+    "payout OK win=0 = bet(100) × mult(0)",
+    "outbox poll 1: FREEZE=PENDING SETTLE=PENDING",
+    "outbox poll 2: FREEZE=PUBLISHED SETTLE=PUBLISHED",
+    "mq poll 1: slot.spin.created success count=1",
+    "wallet poll 1: available=4900 delta=-100 expectedNet=-100",
+    "balance after: available=4900 frozen=100",
+    "balance delta: available=-100.0000",
+    "ledger SLOT_SPIN count=1 SLOT_REWARD count=0",
+    "ledger API records: 1"
+  ]
+}

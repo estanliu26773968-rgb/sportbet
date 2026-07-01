@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.sportsbook.mapper.BetDetailMapper">
+
+    <select id="selectByOrderNo" resultType="com.sportbet.sportsbook.domain.entity.BetDetail">
+        SELECT * FROM bet_detail WHERE order_no = #{orderNo} ORDER BY created_at ASC
+    </select>
+
+    <select id="selectByBetOrderId" resultType="com.sportbet.sportsbook.domain.entity.BetDetail">
+        SELECT * FROM bet_detail WHERE bet_order_id = #{betOrderId} ORDER BY created_at ASC
+    </select>
+
+    <select id="selectUnsettledByMatchId" resultType="com.sportbet.sportsbook.domain.entity.BetDetail">
+        SELECT bd.*
+        FROM bet_detail bd
+        INNER JOIN bet_order bo ON bd.bet_order_id = bo.id
+        WHERE bd.match_id = #{matchId}
+          AND bo.status = 1
+          AND bd.result IS NULL
+        ORDER BY bd.created_at ASC
+    </select>
+
+</mapper>

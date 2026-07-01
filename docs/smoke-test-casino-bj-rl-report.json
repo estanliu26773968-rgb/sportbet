@@ -1,0 +1,95 @@
+{
+  "generatedAt": "2026-06-12T06:29:20.123Z",
+  "apiBase": "http://localhost:8080",
+  "userId": "2065320513995014146",
+  "summary": {
+    "health": "OK",
+    "login": "OK",
+    "bjStart": "OK",
+    "bjAction": "OK",
+    "bjResult": "OK",
+    "bjOrderDb": "OK",
+    "rlPlace": "OK",
+    "rlResult": "OK",
+    "rlOrderDb": "OK",
+    "rlSeedRepro": "OK",
+    "outboxBj": "OK",
+    "outboxRl": "OK",
+    "mqWalletFreeze": "OK",
+    "mqWalletConfirm": "OK",
+    "mqGameEvents": "OK",
+    "ledgerCasino": "OK",
+    "walletDelta": "OK",
+    "ledgerConsistency": "OK"
+  },
+  "orders": {
+    "bj": "BJ1781245692922",
+    "rl": "RL1781245692942",
+    "rl2": "RL1781245692959"
+  },
+  "bjResult": {
+    "orderNo": "BJ1781245692922",
+    "settleStatus": "LOSE",
+    "handOutcome": "LOSE",
+    "betAmount": 100,
+    "effectiveBet": 100,
+    "payoutAmount": 0,
+    "totalMultiplier": 0
+  },
+  "rlData": {
+    "orderNo": "RL1781245692942",
+    "status": "SETTLED",
+    "settleStatus": "WIN",
+    "spinResult": 14,
+    "color": "RED",
+    "parity": "EVEN",
+    "dozen": "DOZEN_2",
+    "totalBet": 50,
+    "totalPayout": 100,
+    "betHits": [
+      {
+        "betType": "RED",
+        "number": null,
+        "betAmount": 50,
+        "hit": true,
+        "multiplier": 2,
+        "payoutAmount": 100
+      }
+    ]
+  },
+  "balanceBefore": {
+    "available": 10000,
+    "frozen": 0,
+    "total": 10000
+  },
+  "balanceAfter": {
+    "available": 10000,
+    "frozen": 0,
+    "total": 10000
+  },
+  "details": [
+    "health OK",
+    "login OK userId=2065320513995014146 clientIp=10.78.5.38",
+    "recharge OK balance={\"available\":10000,\"frozen\":0,\"total\":10000}",
+    "bj start OK orderNo=BJ1781245692922 status=PLAYING",
+    "bj action STAND OK status=SETTLED",
+    "bj result OK outcome=LOSE payout=0",
+    "bj order DB: SETTLED\tLOSE\t42\t100.0000\t0.0000",
+    "rl place OK orderNo=RL1781245692942 spin=14 payout=100",
+    "rl result OK spin=14",
+    "rl order DB: SETTLED\tWIN\t42\t50.0000\t100.0000\t14",
+    "rl seed repro OK spin=14",
+    "BJ outbox poll 1: FREEZE=PENDING SETTLE=PENDING",
+    "BJ outbox poll 2: FREEZE=PUBLISHED SETTLE=PUBLISHED",
+    "RL outbox poll 1: FREEZE=PUBLISHED SETTLE=PUBLISHED",
+    "wallet mq poll 1 order=BJ1781245692922: freezeMq=1 betLedger=1 freezeLedgerId=2065320519103676417",
+    "wallet mq poll 1 order=RL1781245692942: freezeMq=1 betLedger=1 freezeLedgerId=2065320519246282754",
+    "game mq BJ1781245692922: created=true settled=true",
+    "game mq RL1781245692942: created=true settled=true",
+    "wallet poll 1: available=10000 delta=0 expectedNet=0",
+    "ledger BJ1781245692922: CASINO_BET=1 CASINO_SETTLE=1",
+    "ledger RL1781245692942: CASINO_BET=1 CASINO_SETTLE=2",
+    "ledger RL1781245692959: CASINO_BET=1 CASINO_SETTLE=2",
+    "ledger sum=0 wallet delta=0 diff=0"
+  ]
+}

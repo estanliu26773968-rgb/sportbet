@@ -1,0 +1,23 @@
+{
+  "users": [
+    {
+      "account": "jmuser11",
+      "password": "Abc12345",
+      "role": "standard"
+    }
+  ],
+  "sports": {
+    "defaultStake": 10,
+    "prematchMatchId": 50001,
+    "parlayMinLegs": 2
+  },
+  "lottery": {
+    "defaultNumbers": "01,05,12,18,25,33|08",
+    "pricePerBet": 2
+  },
+  "wallet": {
+    "rechargeAmount": 100,
+    "usdtWithdrawAddress": "TXYZabcdefghijklmnopqrstuvwxyz123456",
+    "usdtWithdrawAmount": 10
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": ["-y", "@playwright/mcp@latest"],
+      "env": {
+        "PLAYWRIGHT_BASE_URL": "http://127.0.0.1:3000"
+      }
+    },
+    "sportbet-page-scanner": {
+      "command": "npx",
+      "args": ["tsx", "scripts/scan-pages.ts", "--mcp"],
+      "cwd": "sportbet-ui-automation"
+    }
+  },
+  "scanTargets": {
+    "webAppPath": "../sportbet-web/src",
+    "baseUrl": "http://127.0.0.1:3000",
+    "locatorPriority": ["getByRole", "getByLabel", "getByText", "getByTestId"],
+    "forbiddenLocators": ["xpath"]
+  },
+  "output": {
+    "elementInventory": "mcp/element-inventory.json",
+    "pageList": "mcp/page-list.json",
+    "menuList": "mcp/menu-list.json"
+  }
+}

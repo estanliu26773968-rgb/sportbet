@@ -1,0 +1,194 @@
+{
+  "easycom": {
+    "autoscan": true,
+    "custom": {
+      "^uni-(.*)": "@dcloudio/uni-ui/lib/uni-$1/uni-$1.vue"
+    }
+  },
+  "pages": [
+    {
+      "path": "pages/splash/index",
+      "style": { "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/auth/login",
+      "style": { "navigationBarTitleText": "登录", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/auth/register",
+      "style": { "navigationBarTitleText": "注册", "navigationStyle": "custom" }
+    },
+    {
+      "path": "pages/home/index",
+      "style": { "navigationBarTitleText": "首页", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/lobby/index",
+      "style": { "navigationBarTitleText": "娱乐城", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/sports/index",
+      "style": { "navigationBarTitleText": "体育赛事", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/parlay/index",
+      "style": { "navigationBarTitleText": "体育串关", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/parlay/slip",
+      "style": { "navigationBarTitleText": "串关投注单" }
+    },
+    {
+      "path": "pages/parlay/orders",
+      "style": { "navigationBarTitleText": "串关订单", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/slot/index",
+      "style": { "navigationBarTitleText": "经典老虎机" }
+    },
+    {
+      "path": "pages/slot/result",
+      "style": { "navigationBarTitleText": "老虎机结果" }
+    },
+    {
+      "path": "pages/blackjack/index",
+      "style": { "navigationBarTitleText": "21点" }
+    },
+    {
+      "path": "pages/blackjack/play",
+      "style": { "navigationBarTitleText": "21点桌台" }
+    },
+    {
+      "path": "pages/blackjack/result",
+      "style": { "navigationBarTitleText": "21点结算" }
+    },
+    {
+      "path": "pages/roulette/index",
+      "style": { "navigationBarTitleText": "轮盘" }
+    },
+    {
+      "path": "pages/roulette/play",
+      "style": { "navigationBarTitleText": "轮盘桌台" }
+    },
+    {
+      "path": "pages/roulette/result",
+      "style": { "navigationBarTitleText": "轮盘结算" }
+    },
+    {
+      "path": "pages/dragontiger/index",
+      "style": { "navigationBarTitleText": "龙虎" }
+    },
+    {
+      "path": "pages/dragontiger/play",
+      "style": { "navigationBarTitleText": "龙虎桌台" }
+    },
+    {
+      "path": "pages/dragontiger/result",
+      "style": { "navigationBarTitleText": "龙虎结算" }
+    },
+    {
+      "path": "pages/baccarat/index",
+      "style": { "navigationBarTitleText": "百家乐" }
+    },
+    {
+      "path": "pages/baccarat/play",
+      "style": { "navigationBarTitleText": "百家乐桌台" }
+    },
+    {
+      "path": "pages/baccarat/result",
+      "style": { "navigationBarTitleText": "百家乐结算" }
+    },
+    {
+      "path": "pages/wallet/index",
+      "style": { "navigationBarTitleText": "钱包", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/wallet/deposit",
+      "style": { "navigationBarTitleText": "充值" }
+    },
+    {
+      "path": "pages/wallet/withdraw",
+      "style": { "navigationBarTitleText": "提现" }
+    },
+    {
+      "path": "pages/wallet/ledger",
+      "style": { "navigationBarTitleText": "资金流水" }
+    },
+    {
+      "path": "pages/promotion/index",
+      "style": { "navigationBarTitleText": "推广中心", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/promotion/reward/index",
+      "style": { "navigationBarTitleText": "推荐鼓励金", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/promotion/team/index",
+      "style": { "navigationBarTitleText": "团队报表", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": { "navigationBarTitleText": "我的" }
+    },
+    {
+      "path": "pages/profile/vip/index",
+      "style": { "navigationBarTitleText": "VIP中心", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/profile/messages/index",
+      "style": { "navigationBarTitleText": "消息中心", "enablePullDownRefresh": true }
+    },
+    {
+      "path": "pages/orders/index",
+      "style": { "navigationBarTitleText": "注单中心" }
+    },
+    {
+      "path": "pages/profile/report/index",
+      "style": { "navigationBarTitleText": "个人报表", "enablePullDownRefresh": true }
+    }
+  ],
+  "globalStyle": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "SportBet",
+    "navigationBarBackgroundColor": "#0f1115",
+    "backgroundColor": "#0f1115"
+  },
+  "tabBar": {
+    "color": "#9a9aa8",
+    "selectedColor": "#d4af37",
+    "backgroundColor": "#0f1115",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "static/tab/home.png",
+        "selectedIconPath": "static/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/lobby/index",
+        "text": "娱乐城",
+        "iconPath": "static/tab/sports.png",
+        "selectedIconPath": "static/tab/sports-active.png"
+      },
+      {
+        "pagePath": "pages/wallet/index",
+        "text": "钱包",
+        "iconPath": "static/tab/wallet.png",
+        "selectedIconPath": "static/tab/wallet-active.png"
+      },
+      {
+        "pagePath": "pages/promotion/index",
+        "text": "推广",
+        "iconPath": "static/tab/profile.png",
+        "selectedIconPath": "static/tab/profile-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "static/tab/profile.png",
+        "selectedIconPath": "static/tab/profile-active.png"
+      }
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-06-12T06:28:37.911Z",
+  "e2e": {
+    "pass": true,
+    "exitCode": 0,
+    "durationMs": 5406
+  },
+  "fundChecks": {
+    "DT-FUND-01": "OK",
+    "DT-FUND-02": "OK",
+    "DT-FUND-03": "OK",
+    "DT-FUND-04": "OK",
+    "DT-FUND-05": "OK",
+    "DT-FUND-06": "OK",
+    "DT-FUND-07": "OK",
+    "DT-FUND-08": "OK",
+    "DT-FUND-09": "OK",
+    "DT-FUND-10": "OK"
+  },
+  "regression": {
+    "Baccarat": {
+      "pass": false,
+      "exitCode": 1,
+      "durationMs": 362
+    },
+    "Slot": {
+      "pass": false,
+      "exitCode": 1,
+      "durationMs": 33166
+    },
+    "Blackjack+Roulette": {
+      "pass": true,
+      "exitCode": 0,
+      "durationMs": 3284
+    },
+    "Sportsbook": {
+      "pass": false,
+      "exitCode": 1,
+      "durationMs": 461
+    },
+    "Parlay": {
+      "pass": true,
+      "exitCode": 0,
+      "durationMs": 2612
+    }
+  },
+  "database": {
+    "dragontiger_order_count": 8,
+    "dragontiger_order_indexes": 8,
+    "dragontiger_order_explain_order_no": "1\tSIMPLE\tNULL\tNULL\tNULL\tNULL\tNULL\tNULL\tNULL\tNULL\tNULL\tno matching row in const table",
+    "dragontiger_bet_item_count": 12,
+    "dragontiger_bet_item_indexes": 2,
+    "dragontiger_bet_item_explain_order_no": "1\tSIMPLE\tdragontiger_bet_item\tNULL\tref\tidx_dt_bet_order\tidx_dt_bet_order\t258\tconst\t1\t100.00\tNULL",
+    "dragontiger_result_count": 8,
+    "dragontiger_result_indexes": 4,
+    "dragontiger_result_explain_order_no": "1\tSIMPLE\tdragontiger_result\tNULL\tALL\tNULL\tNULL\tNULL\tNULL\t8\t12.50\tUsing where",
+    "dragontiger_result_explain_history": "1\tSIMPLE\tdragontiger_result\tNULL\tref\tidx_dt_result_table\tidx_dt_result_table\t8\tconst\t8\t100.00\tBackward index scan",
+    "slow_query_risk": "LOW"
+  },
+  "mq": {
+    "exchange": "sportbet.dragontiger (TopicExchange, durable)",
+    "queues": {
+      "dragontiger.round.created": {
+        "success": 8,
+        "failed": 0,
+        "pending": 0,
+        "backlog": "N/A (RabbitMQ management not queried; mq_consume_log used as proxy)"
+      },
+      "dragontiger.round.settled": {
+        "success": 8,
+        "failed": 0,
+        "pending": 0,
+        "backlog": "N/A (RabbitMQ management not queried; mq_consume_log used as proxy)"
+      },
+      "dragontiger.wallet.confirm": {
+        "success": 8,
+        "failed": 0,
+        "pending": 0,
+        "backlog": "N/A (RabbitMQ management not queried; mq_consume_log used as proxy)"
+      }
+    },
+    "deadLetterProxy": 0,
+    "consumers": [
+      "DragonTigerRoundCreatedConsumer @ dragontiger.round.created",
+      "DragonTigerRoundSettledConsumer @ dragontiger.round.settled",
+      "DragonTigerWalletConfirmConsumer @ dragontiger.wallet.confirm"
+    ]
+  },
+  "risks": [
+    "回归测试存在 FAIL，需排查是否 DT 引入"
+  ],
+  "productionGo": "NO"
+}

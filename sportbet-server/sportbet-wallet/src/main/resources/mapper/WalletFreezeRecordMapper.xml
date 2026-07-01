@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.wallet.mapper.WalletFreezeRecordMapper">
+
+    <select id="selectActiveByBizOrder" resultType="com.sportbet.wallet.domain.entity.WalletFreezeRecord">
+        SELECT *
+        FROM wallet_freeze
+        WHERE biz_type = #{bizType}
+          AND biz_order_no = #{bizOrderNo}
+          AND status = 0
+        LIMIT 1
+    </select>
+
+</mapper>

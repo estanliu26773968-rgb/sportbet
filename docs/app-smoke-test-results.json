@@ -1,0 +1,19 @@
+{
+  "runAt": "2026-06-11T08:06:00+08:00",
+  "script": "scripts/app-smoke-test.mjs",
+  "apiBase": "http://localhost:8080/api",
+  "wsUrl": "ws://localhost:8080/ws/odds",
+  "summary": { "total": 10, "passed": 10, "failed": 0 },
+  "results": [
+    { "module": "登录", "check": "能否正常登录", "passed": true },
+    { "module": "首页", "check": "是否显示余额", "passed": true, "detail": "可用余额=100 CNY" },
+    { "module": "体育", "check": "是否拉到赛事", "passed": true, "detail": "total=8" },
+    { "module": "WebSocket", "check": "是否显示已连接", "passed": true, "detail": "status=connected" },
+    { "module": "赔率", "check": "是否实时变化", "passed": true, "detail": "match odds updated via WS" },
+    { "module": "BetSlip", "check": "是否能下注", "passed": true, "detail": "orderNo=BO1781132542413" },
+    { "module": "钱包", "check": "是否刷新余额", "passed": true, "detail": "100 → 90" },
+    { "module": "注单", "check": "是否生成记录", "passed": true, "detail": "找到 BO1781132542413" },
+    { "module": "退出登录", "check": "是否清除 Token", "passed": true },
+    { "module": "退出登录", "check": "登出后 API 拒绝访问", "passed": true, "detail": "401" }
+  ]
+}

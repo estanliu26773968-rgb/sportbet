@@ -1,0 +1,251 @@
+{
+  "timestamp": "2026-06-19T22:50:30.809273",
+  "fixes_applied": [
+    {
+      "fix": "redis_mysql_reconcile",
+      "autoFixed": 0
+    }
+  ],
+  "sections": {
+    "reconciliation": {
+      "issues_before": [
+        {
+          "type": "dup_idempotent",
+          "count": 0,
+          "rows": []
+        },
+        {
+          "type": "wallet_frozen_mismatch",
+          "count": 0
+        },
+        {
+          "type": "exposure_state_misaligned",
+          "count": 0,
+          "rows": []
+        },
+        {
+          "type": "risk_case_orphan",
+          "count": 0
+        }
+      ],
+      "fixes_applied": [
+        {
+          "fix": "redis_mysql_reconcile",
+          "autoFixed": 0
+        }
+      ],
+      "post_check": {
+        "dup_idempotent": 0,
+        "wallet_mismatch": 0,
+        "exp_misaligned": 0
+      },
+      "pass": true,
+      "reconcile_api": {
+        "code": 0,
+        "message": "success",
+        "data": {
+          "autoFixed": 0,
+          "consistency": {
+            "walletMismatchesFixed": 0,
+            "exposureStateFixed": 0,
+            "settledExposureFixed": 0,
+            "redisReconcileFixed": 0,
+            "allConsistent": true
+          }
+        }
+      }
+    },
+    "concurrent": {
+      "c10": {
+        "user": "aud_83da7dd1",
+        "concurrent": 10,
+        "balance": 100,
+        "stake": 20,
+        "success": 1,
+        "max_allowed": 5,
+        "overfreeze": false,
+        "overfreeze_amount": 0.0,
+        "dup_orders": 0,
+        "wallet": {
+          "available_balance": "80.0000",
+          "frozen_balance": "20.0000"
+        },
+        "frozen_order_stake": "20.0000",
+        "codes": {
+          "9999": 9,
+          "0": 1
+        },
+        "pass": true
+      },
+      "c50": {
+        "user": "aud_2d4c05ab",
+        "concurrent": 50,
+        "balance": 100,
+        "stake": 20,
+        "success": 2,
+        "max_allowed": 5,
+        "overfreeze": false,
+        "overfreeze_amount": 0.0,
+        "dup_orders": 0,
+        "wallet": {
+          "available_balance": "60.0000",
+          "frozen_balance": "40.0000"
+        },
+        "frozen_order_stake": "40.0000",
+        "codes": {
+          "9999": 19,
+          "0": 2,
+          "4003": 29
+        },
+        "pass": true
+      },
+      "idem20": {
+        "user": "aud_1a7c2553",
+        "idem_key": "idem-0622b27410",
+        "api_success": 20,
+        "db_orders": 1,
+        "pass": true
+      },
+      "multi_device": {
+        "deviceId": "mdev-49adea3d",
+        "bets": [
+          {
+            "user": "aud_e756ab24",
+            "code": 4003
+          },
+          {
+            "user": "aud_c6d5332f",
+            "code": 4003
+          },
+          {
+            "user": "aud_8cf2acdd",
+            "code": 4003
+          },
+          {
+            "user": "aud_b93bbc12",
+            "code": 4003
+          }
+        ],
+        "risk_cases": 0,
+        "decision_logs": 4,
+        "pass": false
+      }
+    },
+    "penetration": {
+      "balance_overdraft": {
+        "success": 1,
+        "max_allowed": 5,
+        "overfreeze": false,
+        "unfrozen_success_orders": [],
+        "pass": true
+      },
+      "redis_lock_bypass": {
+        "db_orders": 1,
+        "api_success": 15,
+        "pass": true
+      },
+      "duplicate_idempotent": {
+        "db_orders": 1,
+        "api_success": 15,
+        "pass": true
+      },
+      "limit_exceed": {
+        "code": 4003,
+        "pass": true
+      }
+    },
+    "settlement": {
+      "LOSE": {
+        "orderNo": "BO1781880581854",
+        "finish_code": 0,
+        "order": {
+          "status": 1,
+          "settle_result": null
+        },
+        "exp_before": {
+          "state": "COMMITTED"
+        },
+        "exp_after": {
+          "state": "COMMITTED",
+          "release_at": null
+        },
+        "settle_log_found": false,
+        "pass": false
+      },
+      "WIN": {
+        "orderNo": "BO1781880581950",
+        "finish_code": 0,
+        "order": {
+          "status": 1,
+          "settle_result": null
+        },
+        "exp_before": {
+          "state": "COMMITTED"
+        },
+        "exp_after": {
+          "state": "COMMITTED",
+          "release_at": null
+        },
+        "settle_log_found": false,
+        "pass": false
+      },
+      "VOID": {
+        "orderNo": "BO1781880582042",
+        "finish_code": 0,
+        "order": {
+          "status": 1,
+          "settle_result": null
+        },
+        "exp_before": {
+          "state": "COMMITTED"
+        },
+        "exp_after": {
+          "state": "COMMITTED",
+          "release_at": null
+        },
+        "settle_log_found": false,
+        "pass": false
+      }
+    },
+    "prometheus": {
+      "status": 200,
+      "is_json": false,
+      "is_prometheus_text": true,
+      "metrics": {
+        "market_exposure_current": true,
+        "exposure_reserved_total": true,
+        "risk_block_count": true
+      },
+      "pass": true
+    }
+  },
+  "final": {
+    "A_system_state": {
+      "wallet_consistent": true,
+      "exposure_consistent": true,
+      "idempotent_ok": true,
+      "risk_case_traceable": false,
+      "fixes_count": 1
+    },
+    "B_risk_conclusion": {
+      "oversell_risk": "NO",
+      "fund_inconsistency_risk": "NO"
+    },
+    "C_stress_results": {
+      "concurrent_10": {
+        "success": 1,
+        "max": 5,
+        "overfreeze": false,
+        "pass": true
+      },
+      "concurrent_50": {
+        "success": 2,
+        "max": 5,
+        "overfreeze": false,
+        "pass": true
+      },
+      "max_success_observed": 2
+    },
+    "all_pass": false
+  }
+}

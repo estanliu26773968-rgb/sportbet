@@ -1,0 +1,136 @@
+﻿用例ID,模块,场景,前置条件,测试步骤,输入数据,预期结果,优先级
+BC-001,百家乐基础玩法,庄赢-仅庄主注派彩,用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行,"1. GET /api/baccarat/round/{tableId} 获取roundId
+2. POST /api/baccarat/bet 仅投庄
+3. 等待局状态COMPLETE
+4. GET /api/baccarat/orders/{orderNo}
+5. 校验baccarat_round.result与settle_areas_json","tableId=70001; betAreas=[{area:BANKER,amount:100}]; idempotentKey=BC-001-{ts}; 通过Admin/测试桩注入debugSeed使庄7点闲5点庄赢",baccarat_round.result=BANKER; 庄区payout=195.0000(stake×1.95); settleResult=WIN; netAmount=95.0000; baccarat_bet_item(逻辑)/settle_areas_json仅BANKER hit=true; 订单状态PENDING→FROZEN→SETTLED,P0
+BC-002,百家乐基础玩法,闲赢-仅闲主注派彩,同上,"1. 下注仅闲
+2. 等局完成
+3. 查订单与局结果","betAreas=[{area:PLAYER,amount:200}]; debugSeed复现闲8点庄3点",result=PLAYER; 闲区payout=400.0000(200×2.00); settleResult=WIN; netAmount=200.0000,P0
+BC-003,百家乐基础玩法,和局-仅和注全赢,同上,"1. 下注仅和
+2. 等局完成
+3. 校验和注派彩","betAreas=[{area:TIE,amount:50}]; debugSeed复现双方8点和局",result=TIE; 和区payout=450.0000(50×9.00); settleResult=WIN; netAmount=400.0000,P0
+BC-004,百家乐基础玩法,庄赢-庄闲对赌庄赢闲输,同上,"1. 同时投庄+闲各100
+2. 等庄赢局完成
+3. 分区域校验","betAreas=[{area:BANKER,amount:100},{area:PLAYER,amount:100}]; debugSeed庄赢",庄payout=195; 闲payout=0; totalPayout=195; netAmount=-5; settleResult=LOSE(总派彩<总注); 两区域独立结算互不影响,P0
+BC-005,百家乐基础玩法,和局-庄主注退本(PUSH),同上,"1. 仅投庄100
+2. 和局完成
+3. 校验PUSH逻辑","betAreas=[{area:BANKER,amount:100}]; debugSeed和局",庄区payout=100(退本); totalPayout=totalStake; settleResult=PUSH; netAmount=0; Ledger settleType=PUSH仅解冻不退额外盈利,P0
+BC-006,百家乐基础玩法,和局-闲主注退本(PUSH),同上,"1. 仅投闲
+2. 和局
+3. 校验","betAreas=[{area:PLAYER,amount:100}]; debugSeed和局",闲区payout=100; settleResult=PUSH; netAmount=0,P0
+BC-007,百家乐基础玩法,和局-庄闲主注均退本但对子不退,同上,"1. 投庄+闲+庄对
+2. 和局且庄对命中
+3. 校验主注退本对子仍按规则结算","betAreas=[{area:BANKER,amount:100},{area:PLAYER,amount:100},{area:BANKER_PAIR,amount:20}]; debugSeed和局+庄对",庄/闲payout各100; 庄对payout=240(20×12); totalPayout=440; netAmount=220; settleResult=WIN; 和局不影响对子独立判定,P0
+BC-008,百家乐基础玩法,庄对命中-仅庄对边注,同上,"1. 仅投庄对
+2. 庄对出现
+3. 校验","betAreas=[{area:BANKER_PAIR,amount:30}]; debugSeed庄前两张同点数",bankerPair=true; payout=360(30×12); settleResult=WIN,P0
+BC-009,百家乐基础玩法,闲对命中-仅闲对边注,同上,"1. 仅投闲对
+2. 闲对出现","betAreas=[{area:PLAYER_PAIR,amount:30}]; debugSeed闲对",playerPair=true; payout=360; settleResult=WIN,P0
+BC-010,百家乐基础玩法,双对-庄对+闲对同时命中,同上,"1. 投庄对+闲对各50
+2. 双对局完成","betAreas=[{area:BANKER_PAIR,amount:50},{area:PLAYER_PAIR,amount:50}]; debugSeed双对",两区均hit; payout各600; totalPayout=1200; netAmount=1100; settleResult=WIN,P0
+BC-011,百家乐基础玩法,庄对未命中-派彩为0,同上,"1. 投庄对
+2. 无对子局","betAreas=[{area:BANKER_PAIR,amount:100}]; debugSeed无对",payout=0; settleResult=LOSE; netAmount=-100,P1
+BC-012,百家乐基础玩法,闲对未命中,同上,"1. 投闲对
+2. 无闲对","betAreas=[{area:PLAYER_PAIR,amount:100}]",payout=0; settleResult=LOSE,P1
+BC-013,百家乐基础玩法,庄赢+庄对组合-主边注同时命中,同上,"1. 庄100+庄对20
+2. 庄赢且庄对","betAreas=[{area:BANKER,amount:100},{area:BANKER_PAIR,amount:20}]; debugSeed",庄payout=195; 庄对payout=240; totalPayout=435; netAmount=315; settleResult=WIN; settle_areas_json两区hit=true,P0
+BC-014,百家乐基础玩法,debugSeed可复现-连续两局庄赢结果一致,测试环境开启debugSeed；同一用户余额充足,"1. 使用debugSeed=20260612001下注庄
+2. 记录round牌面/点数
+3. 新局再次同seed下注
+4. 对比两局baccarat_card_record与result","debugSeed=20260612001; betAreas=[{area:BANKER,amount:10}]×2局",两局bankerPoint/playerPoint/result/cards_json完全一致；服务端BaccaratRulesEngine结算结果一致；非前端计算,P0
+BC-015,百家乐基础玩法,自然9点庄赢-标准派彩,同上,"1. 投庄
+2. debugSeed庄自然9","betAreas=[{area:BANKER,amount:500}]; debugSeed庄自然9闲无补牌",result=BANKER; payout=975; 无第三张牌或符合补牌规则由引擎判定,P1
+BC-016,百家乐基础玩法,小数注额精度-四位小数结算,同上,"1. 投庄100.1234
+2. 庄赢结算","betAreas=[{area:BANKER,amount:100.1234}]",payout=195.2406(100.1234×1.95四舍五入4位); 全链路金额scale=4,P1
+BC-017,百家乐基础玩法,和注在和局外全输,同上,"1. 投和50
+2. 非和局","betAreas=[{area:TIE,amount:50}]; debugSeed庄/闲分出胜负",和区payout=0; settleResult=LOSE,P1
+BC-018,百家乐基础玩法,闲赢时庄注全输验证,同上,"1. 投庄200
+2. 闲赢","betAreas=[{area:BANKER,amount:200}]; debugSeed闲赢",payout=0; settleResult=LOSE; netAmount=-200,P1
+L6-001,Lucky6边注,2张牌庄6点赢-Lucky6命中12:1(含本13倍),用户余额≥1000；桌台开放LUCKY_6限红10-200,"1. 投LUCKY_6
+2. 等庄2张牌6点赢
+3. 查settle_areas_json与round.lucky_six","betAreas=[{area:LUCKY_6,amount:100}]; debugSeed庄2张合计6点且庄赢",lucky_six=1; bankerCards=2; LUCKY_6 payout=1300.0000(100×13); hit=true; settleResult=WIN,P0
+L6-002,Lucky6边注,3张牌庄6点赢-Lucky6命中20:1(含本21倍),同上,"1. 投LUCKY_6
+2. 庄补第三张后6点赢","betAreas=[{area:LUCKY_6,amount:100}]; debugSeed庄3张6点赢",bankerCards=3; payout=2100.0000(100×21); hit=true; profit_odds_hint=12/20与配置一致,P0
+L6-003,Lucky6边注,庄6点但闲赢-Lucky6未中,同上,"1. 投LUCKY_6
+2. 闲赢局","betAreas=[{area:LUCKY_6,amount:100}]; debugSeed闲赢庄6点",result=PLAYER; LUCKY_6 payout=0; hit=false; settleResult=LOSE,P0
+L6-004,Lucky6边注,庄赢但非6点-Lucky6未中,同上,"1. 投LUCKY_6
+2. 庄7点赢","betAreas=[{area:LUCKY_6,amount:50}]; debugSeed庄7点赢",luckySix=false; payout=0,P1
+L6-005,Lucky6边注,和局-Lucky6未中,同上,"1. 投LUCKY_6
+2. 和局","betAreas=[{area:LUCKY_6,amount:50}]; debugSeed和局",result=TIE; payout=0; Lucky6要求庄赢且庄点=6,P1
+L6-006,Lucky6边注,主注+边注组合-部分区域命中资金净额正确,同上,"1. 庄100+LUCKY_6 50+闲50
+2. 2张牌Lucky6命中","betAreas=[{area:BANKER,amount:100},{area:LUCKY_6,amount:50},{area:PLAYER,amount:50}]; debugSeed2张Lucky6",庄payout=195; LUCKY_6 payout=650; 闲payout=0; totalPayout=845; totalStake=200; netAmount=645; settleResult=WIN; 各baccarat_bet_item独立payout汇总=订单win_amount,P0
+L6-007,Lucky6边注,仅投Lucky6不投主注,同上,"1. 仅LUCKY_6
+2. 命中","betAreas=[{area:LUCKY_6,amount:200}]; debugSeed3张Lucky6",totalStake=200; payout=4200; netAmount=4000; 无主注不影响边注结算,P0
+L6-008,Lucky6边注,同局多用户Lucky6独立结算,用户A/B均已充值；同roundId,"1. A投LUCKY_6 100 B投LUCKY_6 50
+2. 同局Lucky6命中
+3. 分别查单",用户A/B各一订单; 同roundId; debugSeed Lucky6,A payout=1300或2100按牌数; B为一半比例; baccarat_settlement_record各一条; uk_baccarat_user_round不冲突,P1
+L6-009,Lucky6边注,debugSeed复现3张Lucky6牌局,测试环境debugSeed开启,"1. seed=20260612666下注
+2. 记录cards_json
+3. 重复同seed新局对比",debugSeed=20260612666; LUCKY_6 amount=10,两局bankerCards=3、bankerPoint=6、lucky_six=1一致; payout恒为210,P0
+L6-010,Lucky6边注,Lucky6限红下限边界,桌台LUCKY_6 min=10 max=200,"1. 投LUCKY_6=10
+2. 成功冻结
+3. 投LUCKY_6=9应拒绝",min: amount=10通过; amount=9,10: 下单成功Outbox FREEZE; 9: 返回AREA_LIMIT_EXCEEDED订单未创建,P1
+L6-011,Lucky6边注,Lucky6+庄对组合-边注互不干扰,同上,"1. LUCKY_6 50 + BANKER_PAIR 30
+2. 仅Lucky6命中无庄对","betAreas=[{area:LUCKY_6,amount:50},{area:BANKER_PAIR,amount:30}]; debugSeed Lucky6无对",LUCKY_6 hit; BANKER_PAIR payout=0; 总netAmount按区域加总,P1
+L6-012,Lucky6边注,Lucky6上限200大额命中派彩,余额≥50000,"1. LUCKY_6=200
+2. 3张Lucky6",amount=200; debugSeed 3-card Lucky6,payout=4200.0000; wallet可用余额增加netAmount; Ledger CASINO_SETTLE winAmount=4200,P1
+L6-013,Lucky6边注,Lucky6与和局主注共存-和局时Lucky6输主注退本,同上,"1. 庄100+TIE 20+LUCKY_6 30
+2. 和局","betAreas=[{area:BANKER,amount:100},{area:TIE,amount:20},{area:LUCKY_6,amount:30}]; debugSeed和局",庄退本100; 和赢180; LUCKY_6=0; netAmount=150; 边注与主注同单同步SETTLED,P1
+FF-001,资金链路,下注成功-Outbox写入FREEZE事件,用户余额1000；风控放行,"1. POST /api/baccarat/bet
+2. 查outbox_event表
+3. 查fund_audit_trace",totalStake=300; orderNo前缀BB,outbox aggregate_type=BACCARAT_BET_ORDER; event_type=WALLET_FREEZE; payload含operation=FREEZE、idempotentKey=BACCARAT:FREEZE:{orderNo}、bizType=CASINO_BET; trace含BET_PLACED,P0
+FF-002,资金链路,Wallet冻结确认-订单PENDING→FROZEN(PLAYING),订单已创建PENDING；Outbox已投递,"1. 等待wallet消费FREEZE
+2. 查baccarat_bet_order.status
+3. 查wallet_freeze_record",orderNo=BBxxx,MQ baccarat.wallet.confirm消费成功; status=1(FROZEN/PLAYING); freeze_ledger_id非空; 发布baccarat.bet(等同game.created语义),P0
+FF-003,资金链路,庄赢结算-Ledger SETTLE入账正确,订单FROZEN；局COMPLETE,"1. 等结算
+2. 查wallet_ledger
+3. 对比订单netAmount",庄赢 stake=100 payout=195,wallet_ledger存在biz_order_no=orderNo; biz_type=CASINO_SETTLE; 可用余额变化=netAmount; settle_ledger_id回写订单,P0
+FF-004,资金链路,全输结算-仅解冻无额外派彩,订单含仅闲注；闲输,"1. 等结算
+2. 查Ledger",stake=100 全输,settleType=LOSE; 无额外CREDIT; 冻结金额释放; win_amount=0; netAmount=-100,P0
+FF-005,资金链路,PUSH和局退本-资金净变动为0,庄注100和局,1. 结算后查余额,PUSH stake=100,Ledger settleType=PUSH; 可用余额相对冻结前净变动0; settleResult=PUSH,P0
+FF-006,资金链路,Lucky6高额命中-SETTLE派彩入账,订单含LUCKY_6 100且3张命中,"1. 结算
+2. 校验Ledger与余额",LUCKY_6 payout=2100 totalStake含其他,Ledger winAmount=totalPayout; 余额增量=netAmount; Outbox/直连Ledger idempotentKey=BACCARAT:SETTLE:{orderNo}幂等,P0
+FF-007,资金链路,Wallet余额与订单netAmount一致性,下注前后各查一次balance,"1. balanceBefore
+2. 下注冻结
+3. 结算后balanceAfter",任意有效订单,balanceAfter-balanceBefore=netAmount(考虑冻结期中间态); 误差<0.0001,P0
+FF-008,资金链路,Outbox SETTLE记录完整(结算路径),已FROZEN订单完成局结算,"1. 查outbox或Ledger命令
+2. 对账",已结算订单,存在CASINO_SETTLE记录; baccarat_settlement_record.status=1; uk_baccarat_settlement_order唯一,P1
+FF-009,资金链路,MQ baccarat.bet消费-下注确认事件,冻结确认后,"1. 监听队列baccarat.bet
+2. 校验消息体",BET_PLACED事件,消息含userId/tableId/roundId/amount/bizNo; 消费成功无堆积,P1
+FF-010,资金链路,MQ baccarat.settlement-局结算广播,局COMPLETE后,"1. 监听baccarat.settlement
+2. 校验",SETTLEMENT_DONE,含roundId/gameResult/totalBetAmount; 下游可消费(等同game.settled语义),P1
+FF-011,资金链路,多区域部分赢-资金净额与分区加总一致,组合注部分命中,"1. 结算
+2. sum(settle_areas_json.payout)-totalStake",BC-013或L6-006类组合,订单net_amount=sum(payout)-total_stake; win_amount=sum(payout); 各baccarat_bet_item payout与引擎一致,P0
+FF-012,资金链路,fund_audit_trace全链路可追溯,完整下注到结算,1. 按orderNo/traceId查trace表,单笔订单,链路含BET_PLACED→BET_CONFIRMED→(结算阶段审计); traceId与Outbox remark.meta.traceId一致,P1
+FF-013,资金链路,冻结金额=订单total_stake,多区域下注,"1. 下单
+2. 查freeze金额",BANKER 100+PLAYER 50+LUCKY_6 30,wallet冻结300; 与baccarat_order.total_stake一致,P0
+EX-001,异常与风控,风控BLOCK拒绝下注-无订单无资金变动,配置RiskEngine对userId返回BLOCK,"1. POST /api/baccarat/bet
+2. 查订单表与余额",bizType=CASINO_BET; amount=100,返回ACCOUNT_FROZEN/风控消息; 无baccarat_order记录; 无Outbox FREEZE; 余额不变,P0
+EX-002,异常与风控,风控FREEZE决策拒绝下注,风控返回FREEZE,"1. 下注
+2. 校验",同EX-001,同BLOCK; 不创建订单,P0
+EX-003,异常与风控,幂等key重复-返回首次下单结果,已成功下单一次,"1. 相同idempotentKey再次POST /api/baccarat/bet
+2. 对比响应",idempotentKey=BC-IDEM-001 重复,返回相同orderNo/roundNo/totalStake; 无重复订单; uk_baccarat_idem生效,P0
+EX-004,异常与风控,同局重复下注拒绝,本局已有一笔FROZEN/SETTLED订单,1. 同roundId再次下注,同userId+roundId不同idempotentKey,返回DUPLICATE_OPERATION本局已下注; uk_baccarat_user_round,P0
+EX-005,异常与风控,Outbox FREEZE重试幂等-不重复冻结,模拟Outbox投递器重复publish同一FREEZE,"1. 触发重试
+2. 查wallet_ledger与freeze_record",idempotentKey=BACCARAT:FREEZE:{orderNo},Ledger仅一条FREEZE; 可用余额仅扣一次; 订单仍单次FROZEN,P0
+EX-006,异常与风控,Wallet确认MQ重复消费幂等,同一WalletConfirmedMessage投递两次,"1. 重复消费
+2. 查订单状态与MQ消费表",messageId固定,订单保持FROZEN不重复更新; mq_idempotent已消费跳过; 不重复发baccarat.bet,P0
+EX-007,异常与风控,结算Ledger幂等-防双结双付,同一订单结算命令重复执行,"1. 重复BACCARAT:SETTLE
+2. 查ledger与settlement_record",idempotentKey=BACCARAT:SETTLE:{orderNo},仅一条CASINO_SETTLE; uk_baccarat_settlement_order防重复; 余额不双加,P0
+EX-008,异常与风控,余额不足-冻结失败订单取消,可用余额<totalStake,"1. 下注大额
+2. 等wallet确认失败",totalStake=余额+1,订单status=CANCELLED(3); fund_audit_trace BET_CANCELLED; 无FROZEN; 不进入局结算,P0
+EX-009,异常与风控,并发多用户同局下注,10用户余额充足；同round BETTING,"1. JMeter/并发脚本同时下注
+2. 等局结算",10用户各投庄100,10笔订单均PENDING→FROZEN→SETTLED; round.bettor_count=10; 无死锁; 各用户资金独立正确,P0
+EX-010,异常与风控,并发同用户双请求-幂等或互斥其一成功,同用户同局并发2个下注请求,"1. 相同或不同idempotentKey并发
+2. 统计成功数",并发2请求,最终仅1笔有效订单; 另一返回幂等结果或DUPLICATE_OPERATION; 冻结总额不超过一笔,P0
+EX-011,异常与风控,下注截止后拒绝-局状态非BETTING,round.status=CLOSING/DEALING,1. 倒计时结束后POST bet,任意betAreas,返回ORDER_STATUS_ERROR下注已截止; 无新订单,P1
+EX-012,异常与风控,桌台维护中拒绝下注,table.status=0维护,1. POST bet,tableId维护桌,返回TABLE_CLOSED; 无订单,P1
+EX-013,异常与风控,部分成功资金一致性-组合注内部分区域超限整单失败,主注合法Lucky6超max,"1. 庄100+LUCKY_6=201(超max200)
+2. 提交",BANKER 100 + LUCKY_6 201,整单拒绝AREA_LIMIT_EXCEEDED; 无订单无冻结; 余额不变; 不存在仅主注成功的部分资金状态,P0
+EX-014,异常与风控,结算时订单非FROZEN跳过-防异常双结,PENDING或CANCELLED订单存在,"1. 局结算扫描
+2. 观察未冻结单",status=PENDING的订单,settleRoundOrders跳过非FROZEN; 不生成settlement_record; 资金无SETTLE,P1
+EX-015,异常与风控,MQ settlement重复消费不影响资金,重复投递SETTLEMENT_DONE,"1. 重复消费
+2. 查资金",同roundId消息重复,下游幂等; 用户资金无二次变动,P1
+EX-016,异常与风控,取消订单路径-冻结失败后状态机终态,余额不足场景,"1. 下注
+2. wallet失败确认",冻结失败,status=CANCELLED; 不进入SETTLED; MQ baccarat.game.created未发布或仅失败审计,P1

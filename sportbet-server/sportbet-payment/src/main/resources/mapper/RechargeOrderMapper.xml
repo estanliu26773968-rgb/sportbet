@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.payment.mapper.RechargeOrderMapper">
+
+    <select id="selectByOrderNo" resultType="com.sportbet.payment.domain.entity.RechargeOrder">
+        SELECT * FROM recharge_order WHERE order_no = #{orderNo} LIMIT 1
+    </select>
+
+    <select id="selectByOrderNoForUpdate" resultType="com.sportbet.payment.domain.entity.RechargeOrder">
+        SELECT * FROM recharge_order WHERE order_no = #{orderNo} LIMIT 1 FOR UPDATE
+    </select>
+
+    <select id="sumSuccessAmountByChannelAndDate" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(actual_amount), 0)
+        FROM recharge_order
+        WHERE channel_id = #{channelId}
+          AND user_id = #{userId}
+          AND status = 2
+          AND paid_at &gt;= #{startAt}
+          AND paid_at &lt; #{endAt}
+    </select>
+
+    <select id="sumPlatformAmountByChannelAndDate" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(actual_amount), 0)
+        FROM recharge_order
+        WHERE channel_id = #{channelId}
+          AND status = 2
+          AND DATE(paid_at) = #{reconDate}
+    </select>
+
+    <select id="countPlatformByChannelAndDate" resultType="int">
+        SELECT COUNT(1)
+        FROM recharge_order
+        WHERE channel_id = #{channelId}
+          AND status = 2
+          AND DATE(paid_at) = #{reconDate}
+    </select>
+
+    <select id="selectChannelStats" resultType="com.sportbet.payment.domain.vo.PaymentChannelStatsRow">
+        SELECT channel_id AS channelId,
+               COUNT(1) AS orderCount,
+               SUM(CASE WHEN status = 2 THEN 1 ELSE 0 END) AS successCount,
+               SUM(CASE WHEN status = 3 THEN 1 ELSE 0 END) AS failCount,
+               SUM(CASE WHEN status IN (0, 1, 4) THEN 1 ELSE 0 END) AS pendingCount,
+               COALESCE(SUM(amount), 0) AS totalAmount,
+               COALESCE(SUM(CASE WHEN status = 2 THEN COALESCE(actual_amount, amount) ELSE 0 END), 0) AS successAmount,
+               COALESCE(SUM(CASE WHEN status = 2 THEN COALESCE(fee, 0) ELSE 0 END), 0) AS successFee
+        FROM recharge_order
+        <where>
+            <if test="startAt != null">
+                AND created_at &gt;= #{startAt}
+            </if>
+            <if test="endAt != null">
+                AND created_at &lt; #{endAt}
+            </if>
+        </where>
+        GROUP BY channel_id
+    </select>
+
+    <select id="selectDailyReport" resultType="com.sportbet.payment.domain.vo.RechargeDailyReportRow">
+        SELECT DATE(created_at) AS reportDate,
+               COUNT(1) AS orderCount,
+               SUM(CASE WHEN status = 2 THEN 1 ELSE 0 END) AS successCount,
+               COALESCE(SUM(amount), 0) AS orderAmount,
+               COALESCE(SUM(CASE WHEN status = 2 THEN COALESCE(actual_amount, amount) ELSE 0 END), 0) AS successAmount
+        FROM recharge_order
+        WHERE created_at &gt;= #{startAt}
+          AND created_at &lt; #{endAt}
+        GROUP BY DATE(created_at)
+        ORDER BY reportDate DESC
+    </select>
+
+</mapper>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.casino.blackjack.mapper.BlackjackHandMapper">
+
+    <select id="selectByOrderNo" resultType="com.sportbet.casino.blackjack.domain.entity.BlackjackHand">
+        SELECT * FROM blackjack_hand WHERE order_no = #{orderNo} ORDER BY hand_index ASC, role ASC
+    </select>
+
+</mapper>

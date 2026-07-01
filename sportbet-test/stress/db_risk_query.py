@@ -1,0 +1,12 @@
+import pymysql, json
+c = pymysql.connect(host='127.0.0.1', port=3308, user='sportbet', password='sportbet123', database='sportbet', cursorclass=pymysql.cursors.DictCursor)
+cur = c.cursor()
+cur.execute("SELECT decision, hit_rules_json, create_time FROM risk_decision_log ORDER BY create_time DESC LIMIT 8")
+print("recent", json.dumps(cur.fetchall(), default=str))
+cur.execute("SELECT hit_rules_json, decision FROM risk_decision_log WHERE hit_rules_json LIKE '%ARBITRAGE%' LIMIT 5")
+print("arb", json.dumps(cur.fetchall(), default=str))
+cur.execute("SELECT COUNT(*) c FROM risk_reconcile_log")
+print("reconcile", cur.fetchone())
+cur.execute("SELECT COUNT(*) c FROM risk_case")
+print("cases", cur.fetchone())
+c.close()

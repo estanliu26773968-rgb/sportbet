@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.lobby.mapper.LobbyRecommendMapper">
+
+    <select id="selectByType" resultType="com.sportbet.lobby.domain.entity.LobbyRecommend">
+        SELECT id, recommend_type, ref_code, title, subtitle, image_url, route_path, sort_order, status,
+               created_at, updated_at
+        FROM lobby_recommend
+        WHERE status = 1
+        <if test="recommendType != null and recommendType != ''">
+            AND recommend_type = #{recommendType}
+        </if>
+        ORDER BY sort_order ASC, id ASC
+    </select>
+
+</mapper>

@@ -1,0 +1,21 @@
+[
+  {
+    "name": "device_multi_account_review",
+    "deviceId": "dev-test-multi-001",
+    "accounts": ["user_a", "user_b", "user_c", "user_d"],
+    "expectDecision": "REVIEW",
+    "expectHitRule": "MULTI_ACCOUNT_DEVICE"
+  },
+  {
+    "name": "arbitrage_opposite_selection",
+    "matchId": 50001,
+    "selections": ["HOME", "AWAY"],
+    "expectDecision": "REVIEW",
+    "expectHitRule": "ARBITRAGE_HEDGE"
+  },
+  {
+    "name": "bet_freq_high",
+    "betsPerHour": 150,
+    "expectHitRule": "BET_FREQ_HIGH"
+  }
+]

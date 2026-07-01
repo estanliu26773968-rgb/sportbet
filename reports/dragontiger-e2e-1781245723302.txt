@@ -1,0 +1,59 @@
+=== Dragon Tiger E2E ===
+health OK
+login OK userId=2065320350643650561
+recharge OK amount=10000
+balance before: available=10000
+dt place OK orderNo=DT1781245692697 dragon=3H tiger=JD winner=TIGER payout=20
+dt result OK winner=TIGER
+dt history OK count=5
+dt order DB: SETTLED	WIN	42	60.0000	20.0000	TIGER	3H	JD
+dt child tables: bet_items=2 result=1
+dt seed repro OK dragon=3H tiger=JD
+dt outbox poll 1: FREEZE=PENDING SETTLE=PENDING
+dt outbox poll 2: FREEZE=PUBLISHED SETTLE=PUBLISHED
+outboxDt: OK
+wallet mq poll 1 order=DT1781245692697: freezeMq=1 betLedger=1 freezeLedgerId=2065320368180035586
+mqWalletFreeze=OK mqWalletConfirm=OK
+dt game mq poll 1: created=1 settled=1
+mqGameEvents: OK
+dt outbox poll 1: FREEZE=PUBLISHED SETTLE=PUBLISHED
+wallet mq poll 1 order=DT1781245692716: freezeMq=1 betLedger=1 freezeLedgerId=2065320368310059010
+DT-FUND-01 wallet vs last ledger: avail=10010 ledger=10010 => OK
+DT-FUND-02 ledger derived: wallet=10010+0 ledger=10010+0 => OK
+DT-FUND-03 DT1781245692697 CASINO_BET=1
+DT-FUND-03 DT1781245692716 CASINO_BET=1
+DT-FUND-04 DT1781245692697 CASINO_SETTLE=2
+DT-FUND-04 DT1781245692716 CASINO_SETTLE=2
+DT-FUND-05 outbox FREEZE => OK
+DT-FUND-06 outbox SETTLE => OK
+DT-FUND-07 mq wallet freeze => OK
+DT-FUND-08 poll 1: delta=10 expected=10
+DT-FUND-09 ledger sum=10 wallet delta=10 => OK
+DT-FUND-10 frozen_balance=0 => OK
+
+=== SUMMARY PASS ===
+health: OK
+login: OK
+recharge: OK
+dtPlace: OK
+dtResult: OK
+dtHistory: OK
+dtOrderDb: OK
+dtSeedRepro: OK
+outboxDt: OK
+mqWalletFreeze: OK
+mqWalletConfirm: OK
+mqGameEvents: OK
+ledgerCasino: OK
+walletDelta: OK
+ledgerConsistency: OK
+DT-FUND-01: OK
+DT-FUND-02: OK
+DT-FUND-03: OK
+DT-FUND-04: OK
+DT-FUND-05: OK
+DT-FUND-06: OK
+DT-FUND-07: OK
+DT-FUND-08: OK
+DT-FUND-09: OK
+DT-FUND-10: OK

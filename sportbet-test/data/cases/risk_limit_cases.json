@@ -1,0 +1,20 @@
+[
+  {
+    "name": "single_bet_under_vip0_limit",
+    "user": "jmuser11",
+    "stake": 100,
+    "expectCode": 0
+  },
+  {
+    "name": "single_bet_over_vip0_limit",
+    "user": "jmuser11",
+    "stake": 99999,
+    "expectCode": 4003
+  },
+  {
+    "name": "parlay_over_single_parlay_limit",
+    "stake": 5000,
+    "legs": 2,
+    "expectCode": 4003
+  }
+]

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.activity.mapper.ActivityRecordMapper">
+
+    <select id="selectByActivityAndUser" resultType="com.sportbet.activity.domain.entity.ActivityRecord">
+        SELECT * FROM activity_record
+        WHERE activity_id = #{activityId} AND user_id = #{userId}
+        LIMIT 1
+    </select>
+
+    <select id="selectByActivityAndUserForUpdate" resultType="com.sportbet.activity.domain.entity.ActivityRecord">
+        SELECT * FROM activity_record
+        WHERE activity_id = #{activityId} AND user_id = #{userId}
+        LIMIT 1 FOR UPDATE
+    </select>
+
+</mapper>

@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.report.mapper.ThirdPartyGameReportMapper">
+
+    <sql id="tpWhere">
+        WHERE user_id = #{userId}
+        <if test="q.startTime != null">
+            AND game_time &gt;= #{q.startTime}
+        </if>
+        <if test="q.endTime != null">
+            AND game_time &lt;= #{q.endTime}
+        </if>
+        <if test="q.gamePlatform != null and q.gamePlatform != ''">
+            AND game_platform = #{q.gamePlatform}
+        </if>
+        <if test="q.gameCategory != null and q.gameCategory != ''">
+            AND game_category = #{q.gameCategory}
+        </if>
+    </sql>
+
+    <select id="countByUser" resultType="long">
+        SELECT COUNT(1) FROM third_party_game_report
+        <include refid="tpWhere"/>
+    </select>
+
+    <select id="selectPageByUser" resultType="com.sportbet.report.domain.vo.ThirdPartyGameReportVO">
+        SELECT
+            game_platform AS gamePlatform,
+            game_category AS gameCategory,
+            game_name AS gameName,
+            order_no AS orderNo,
+            bet_amount AS betAmount,
+            valid_bet_amount AS validBetAmount,
+            win_loss_amount AS winLossAmount,
+            rebate_amount AS rebateAmount,
+            order_status AS orderStatus,
+            game_time AS gameTime
+        FROM third_party_game_report
+        <include refid="tpWhere"/>
+        ORDER BY game_time DESC
+        LIMIT #{q.offset}, #{q.size}
+    </select>
+
+    <select id="summarizeByUser" resultType="com.sportbet.report.domain.vo.ThirdPartyGameReportSummaryVO">
+        SELECT
+            COALESCE(SUM(bet_amount), 0) AS totalBetAmount,
+            COALESCE(SUM(valid_bet_amount), 0) AS totalValidBet,
+            COALESCE(SUM(win_loss_amount), 0) AS totalWinLoss,
+            COALESCE(SUM(rebate_amount), 0) AS totalRebateAmount
+        FROM third_party_game_report
+        <include refid="tpWhere"/>
+    </select>
+</mapper>

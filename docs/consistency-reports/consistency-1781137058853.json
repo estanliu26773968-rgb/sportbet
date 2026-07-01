@@ -1,0 +1,322 @@
+{
+  "runAt": "2026-06-11T00:17:38.853Z",
+  "account": "cp137056390",
+  "orderNo": "BO1781132542463",
+  "suiteResults": [
+    {
+      "name": "登录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Web/App 快照 parity (aggregate vs safe)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Client aggregate vs Server snapshot",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "Web 下注",
+      "passed": true,
+      "detail": "BO1781132542463"
+    },
+    {
+      "name": "下注后 Web/App 钱包+注单一致",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "钱包扣款",
+      "passed": true,
+      "detail": "100 → 90"
+    },
+    {
+      "name": "注单写入 server snapshot",
+      "passed": true,
+      "detail": "BO1781132542463"
+    },
+    {
+      "name": "WebSocket 已连接",
+      "passed": true,
+      "detail": "connected"
+    },
+    {
+      "name": "WS 赔率变化",
+      "passed": true,
+      "detail": "store updated"
+    },
+    {
+      "name": "WS 重连后对账 (store reconcile vs server)",
+      "passed": false,
+      "detail": ""
+    },
+    {
+      "name": "WS 断线重连",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "重连后 Web aggregate vs Server",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "退出登录 Token 清除",
+      "passed": true,
+      "detail": ""
+    }
+  ],
+  "reports": {
+    "parity1": {
+      "label": "web-aggregate-vs-app-safe",
+      "passed": true,
+      "durationMs": 8,
+      "checkedAt": "2026-06-11T00:17:37.874Z",
+      "results": [
+        {
+          "scope": "wallet",
+          "passed": true,
+          "diffs": [],
+          "report": "Wallet Consistency: no differences",
+          "label": "web-aggregate-vs-app-safe/wallet"
+        },
+        {
+          "scope": "ledger",
+          "passed": true,
+          "diffs": [],
+          "report": "Ledger Consistency: no differences",
+          "label": "web-aggregate-vs-app-safe/ledger"
+        },
+        {
+          "scope": "bets",
+          "passed": true,
+          "diffs": [],
+          "report": "Bet Order Consistency: no differences",
+          "label": "web-aggregate-vs-app-safe/bets"
+        },
+        {
+          "scope": "odds",
+          "passed": true,
+          "diffs": [],
+          "report": "Odds Consistency: no differences",
+          "label": "web-aggregate-vs-app-safe/odds"
+        }
+      ],
+      "logs": []
+    },
+    "parityServer": {
+      "label": "web-aggregate-vs-server-snapshot",
+      "passed": true,
+      "durationMs": 0,
+      "checkedAt": "2026-06-11T00:17:37.874Z",
+      "results": [
+        {
+          "scope": "wallet",
+          "passed": true,
+          "diffs": [],
+          "report": "Wallet Consistency: no differences",
+          "label": "web-aggregate-vs-server-snapshot/wallet"
+        },
+        {
+          "scope": "ledger",
+          "passed": true,
+          "diffs": [],
+          "report": "Ledger Consistency: no differences",
+          "label": "web-aggregate-vs-server-snapshot/ledger"
+        },
+        {
+          "scope": "bets",
+          "passed": true,
+          "diffs": [],
+          "report": "Bet Order Consistency: no differences",
+          "label": "web-aggregate-vs-server-snapshot/bets"
+        },
+        {
+          "scope": "odds",
+          "passed": true,
+          "diffs": [],
+          "report": "Odds Consistency: no differences",
+          "label": "web-aggregate-vs-server-snapshot/odds"
+        }
+      ],
+      "logs": [
+        {
+          "level": "info",
+          "scope": "crossPlatform",
+          "message": "web-aggregate-vs-app-safe PASSED",
+          "meta": {
+            "durationMs": 8
+          },
+          "at": "2026-06-11T00:17:37.874Z"
+        }
+      ]
+    },
+    "postBetParity": {
+      "label": "post-bet-web-vs-app",
+      "passed": true,
+      "durationMs": 0,
+      "checkedAt": "2026-06-11T00:17:37.950Z",
+      "results": [
+        {
+          "scope": "wallet",
+          "passed": true,
+          "diffs": [],
+          "report": "Wallet Consistency: no differences",
+          "label": "post-bet-web-vs-app/wallet"
+        },
+        {
+          "scope": "bets",
+          "passed": true,
+          "diffs": [],
+          "report": "Bet Order Consistency: no differences",
+          "label": "post-bet-web-vs-app/bets"
+        }
+      ],
+      "logs": [
+        {
+          "level": "info",
+          "scope": "crossPlatform",
+          "message": "web-aggregate-vs-app-safe PASSED",
+          "meta": {
+            "durationMs": 8
+          },
+          "at": "2026-06-11T00:17:37.874Z"
+        },
+        {
+          "level": "info",
+          "scope": "crossPlatform",
+          "message": "web-aggregate-vs-server-snapshot PASSED",
+          "meta": {
+            "durationMs": 0
+          },
+          "at": "2026-06-11T00:17:37.874Z"
+        }
+      ]
+    },
+    "wsCheck": {
+      "label": "ws-reconcile-store-vs-server",
+      "passed": false,
+      "results": [
+        {
+          "scope": "odds",
+          "matchId": "50001",
+          "passed": false,
+          "diffs": [
+            {
+              "path": "$.oddsByMatch.50001[oddsId=50003].odds",
+              "left": "3.4400",
+              "right": "3.5000"
+            },
+            {
+              "path": "$.oddsByMatch.50001[oddsId=50003].version",
+              "left": 1781132673850,
+              "right": 1
+            },
+            {
+              "path": "$.oddsByMatch.50001[oddsId=50002].odds",
+              "left": "3.2400",
+              "right": "3.2000"
+            },
+            {
+              "path": "$.oddsByMatch.50001[oddsId=50002].version",
+              "left": 1781133590059,
+              "right": 1
+            },
+            {
+              "path": "$.oddsByMatch.50001[oddsId=50001].odds",
+              "left": "1.8700",
+              "right": "2.1500"
+            },
+            {
+              "path": "$.oddsByMatch.50001[oddsId=50001].version",
+              "left": 1781132665821,
+              "right": 1
+            }
+          ],
+          "report": "Odds Consistency matchId=50001 (6 differences)\n- $.oddsByMatch.50001[oddsId=50003].odds\n    left:  \"3.4400\"\n    right: \"3.5000\"\n- $.oddsByMatch.50001[oddsId=50003].version\n    left:  1781132673850\n    right: 1\n- $.oddsByMatch.50001[oddsId=50002].odds\n    left:  \"3.2400\"\n    right: \"3.2000\"\n- $.oddsByMatch.50001[oddsId=50002].version\n    left:  1781133590059\n    right: 1\n- $.oddsByMatch.50001[oddsId=50001].odds\n    left:  \"1.8700\"\n    right: \"2.1500\"\n- $.oddsByMatch.50001[oddsId=50001].version\n    left:  1781132665821\n    right: 1",
+          "label": "ws-reconcile-store-vs-server/odds/50001"
+        }
+      ],
+      "checkedAt": "2026-06-11T00:17:38.292Z"
+    },
+    "reconnectCheck": {
+      "label": "post-reconnect-web-vs-server",
+      "passed": true,
+      "durationMs": 0,
+      "checkedAt": "2026-06-11T00:17:38.848Z",
+      "results": [
+        {
+          "scope": "wallet",
+          "passed": true,
+          "diffs": [],
+          "report": "Wallet Consistency: no differences",
+          "label": "post-reconnect-web-vs-server/wallet"
+        },
+        {
+          "scope": "bets",
+          "passed": true,
+          "diffs": [],
+          "report": "Bet Order Consistency: no differences",
+          "label": "post-reconnect-web-vs-server/bets"
+        },
+        {
+          "scope": "odds",
+          "passed": true,
+          "diffs": [],
+          "report": "Odds Consistency: no differences",
+          "label": "post-reconnect-web-vs-server/odds"
+        }
+      ],
+      "logs": [
+        {
+          "level": "info",
+          "scope": "crossPlatform",
+          "message": "web-aggregate-vs-app-safe PASSED",
+          "meta": {
+            "durationMs": 8
+          },
+          "at": "2026-06-11T00:17:37.874Z"
+        },
+        {
+          "level": "info",
+          "scope": "crossPlatform",
+          "message": "web-aggregate-vs-server-snapshot PASSED",
+          "meta": {
+            "durationMs": 0
+          },
+          "at": "2026-06-11T00:17:37.874Z"
+        },
+        {
+          "level": "info",
+          "scope": "crossPlatform",
+          "message": "post-bet-web-vs-app PASSED",
+          "meta": {
+            "durationMs": 0
+          },
+          "at": "2026-06-11T00:17:37.950Z"
+        },
+        {
+          "level": "info",
+          "scope": "oddsConsistency",
+          "message": "odds store reconciled from snapshot",
+          "meta": {
+            "matchCount": 1
+          },
+          "at": "2026-06-11T00:17:38.292Z"
+        },
+        {
+          "level": "info",
+          "scope": "oddsConsistency",
+          "message": "odds store reconciled from snapshot",
+          "meta": {
+            "matchCount": 1
+          },
+          "at": "2026-06-11T00:17:38.835Z"
+        }
+      ]
+    }
+  }
+}

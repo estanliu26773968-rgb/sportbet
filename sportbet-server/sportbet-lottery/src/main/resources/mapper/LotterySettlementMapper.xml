@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.lottery.mapper.LotterySettlementMapper">
+
+    <select id="selectByCallbackAndOrder" resultType="com.sportbet.lottery.domain.entity.LotterySettlement">
+        SELECT * FROM lottery_settlement
+        WHERE callback_id = #{callbackId} AND order_no = #{orderNo}
+    </select>
+
+    <select id="selectByOrderNo" resultType="com.sportbet.lottery.domain.entity.LotterySettlement">
+        SELECT * FROM lottery_settlement WHERE order_no = #{orderNo}
+    </select>
+
+</mapper>

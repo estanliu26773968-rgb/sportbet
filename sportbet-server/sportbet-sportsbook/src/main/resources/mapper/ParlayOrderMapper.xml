@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.sportsbook.parlay.mapper.ParlayOrderMapper">
+
+    <select id="selectByOrderNo" resultType="com.sportbet.sportsbook.parlay.domain.entity.ParlayOrder">
+        SELECT * FROM sport_parlay_order WHERE order_no = #{orderNo}
+    </select>
+
+    <select id="selectByOrderNoForUpdate" resultType="com.sportbet.sportsbook.parlay.domain.entity.ParlayOrder">
+        SELECT * FROM sport_parlay_order WHERE order_no = #{orderNo} FOR UPDATE
+    </select>
+
+    <select id="selectByUserAndIdempotent" resultType="com.sportbet.sportsbook.parlay.domain.entity.ParlayOrder">
+        SELECT * FROM sport_parlay_order WHERE user_id = #{userId} AND idempotent_key = #{idempotentKey} LIMIT 1
+    </select>
+
+    <update id="transitionToSettled">
+        UPDATE sport_parlay_order
+        SET status = #{toStatus},
+            settle_status = #{settleStatus},
+            actual_win = #{actualWin},
+            settled_at = NOW(),
+            updated_at = NOW()
+        WHERE order_no = #{orderNo} AND status = #{fromStatus}
+    </update>
+
+</mapper>

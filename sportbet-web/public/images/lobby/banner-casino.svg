@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" role="img" aria-label="Casino banner">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#312e81"/>
+      <stop offset="100%" stop-color="#0f212e"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="320" rx="20" fill="url(#g)"/>
+  <text x="48" y="120" fill="#fff" font-family="Arial,sans-serif" font-size="42" font-weight="700">º1P:</text>
+  <text x="48" y="170" fill="#ddd6fe" font-family="Arial,sans-serif" font-size="24">~¶P · ™N · nØ</text>
+</svg>

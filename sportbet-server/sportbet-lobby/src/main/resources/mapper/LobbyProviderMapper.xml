@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.lobby.mapper.LobbyProviderMapper">
+
+    <select id="selectByCategory" resultType="com.sportbet.lobby.domain.entity.LobbyProvider">
+        SELECT id, category_code, code, name, logo_url, provider_status, online_count, game_count,
+               live_match_count, today_issue_count, hot_label, route_path, sort_order, status,
+               created_at, updated_at
+        FROM lobby_provider
+        WHERE status = 1
+        <if test="categoryCode != null and categoryCode != ''">
+            AND category_code = #{categoryCode}
+        </if>
+        ORDER BY sort_order ASC, id ASC
+    </select>
+
+</mapper>

@@ -1,0 +1,525 @@
+{
+  "generatedAt": "2026-06-11T09:27:28.011Z",
+  "model": "MQ + Outbox + Ledger strong consistency",
+  "config": {
+    "mysql": {
+      "host": "127.0.0.1",
+      "port": 3308,
+      "user": "sportbet",
+      "password": "sportbet123",
+      "database": "sportbet"
+    },
+    "apiBase": "http://localhost:8080",
+    "outboxMaxAgeSec": 60,
+    "betPendingMaxSec": 15,
+    "outboxBacklogThreshold": 1000
+  },
+  "summary": {
+    "totalChecks": 14,
+    "passed": 14,
+    "failed": 0,
+    "usersChecked": 32,
+    "usersMismatch": 0
+  },
+  "goNoGo": {
+    "decision": "GO",
+    "criticalCount": 0,
+    "highCount": 0,
+    "criticalItems": [],
+    "highItems": []
+  },
+  "findings": [
+    {
+      "checkId": "API_HEALTH",
+      "severity": "HIGH",
+      "status": "OK",
+      "detail": "http=200",
+      "at": "2026-06-11T09:27:27.495Z"
+    },
+    {
+      "checkId": "OUTBOX_PENDING_ZERO",
+      "severity": "HIGH",
+      "status": "OK",
+      "detail": "pending=0",
+      "at": "2026-06-11T09:27:27.592Z"
+    },
+    {
+      "checkId": "OUTBOX_FAILED_ZERO",
+      "severity": "CRITICAL",
+      "status": "OK",
+      "detail": "failed=0",
+      "at": "2026-06-11T09:27:27.592Z"
+    },
+    {
+      "checkId": "OUTBOX_STALE_60S",
+      "severity": "CRITICAL",
+      "status": "OK",
+      "detail": "stale>60s count=0",
+      "at": "2026-06-11T09:27:27.592Z"
+    },
+    {
+      "checkId": "OUTBOX_BACKLOG",
+      "severity": "HIGH",
+      "status": "OK",
+      "detail": "backlog=0 threshold=1000",
+      "at": "2026-06-11T09:27:27.592Z"
+    },
+    {
+      "checkId": "LEDGER_IDEMPOTENT_UK",
+      "severity": "CRITICAL",
+      "status": "OK",
+      "detail": "duplicate_groups=0",
+      "samples": [],
+      "at": "2026-06-11T09:27:27.659Z"
+    },
+    {
+      "checkId": "MQ_CONSUME_IDEMPOTENT",
+      "severity": "CRITICAL",
+      "status": "OK",
+      "detail": "duplicate_consume=0",
+      "samples": [],
+      "at": "2026-06-11T09:27:27.659Z"
+    },
+    {
+      "checkId": "MQ_FAILED_1H",
+      "severity": "HIGH",
+      "status": "OK",
+      "detail": "failed_1h=0",
+      "at": "2026-06-11T09:27:27.659Z"
+    },
+    {
+      "checkId": "BET_PENDING_STUCK",
+      "severity": "CRITICAL",
+      "status": "OK",
+      "detail": "stuck_pending>15s count=0",
+      "samples": [],
+      "at": "2026-06-11T09:27:27.727Z"
+    },
+    {
+      "checkId": "BET_FROZEN_HAS_LEDGER",
+      "severity": "CRITICAL",
+      "status": "OK",
+      "detail": "frozen_without_ledger=0",
+      "samples": [],
+      "at": "2026-06-11T09:27:27.727Z"
+    },
+    {
+      "checkId": "BET_NO_SKIP_FROZEN",
+      "severity": "CRITICAL",
+      "status": "OK",
+      "detail": "settled_without_freeze=0",
+      "samples": [],
+      "at": "2026-06-11T09:27:27.727Z"
+    },
+    {
+      "checkId": "WALLET_VS_LAST_LEDGER",
+      "severity": "HIGH",
+      "status": "OK",
+      "detail": "mismatch_accounts=0",
+      "samples": [],
+      "at": "2026-06-11T09:27:27.750Z"
+    },
+    {
+      "checkId": "WALLET_LEDGER_RECON",
+      "severity": "HIGH",
+      "status": "OK",
+      "detail": "users=32 mismatch=0",
+      "at": "2026-06-11T09:27:27.774Z"
+    },
+    {
+      "checkId": "API_IDEMPOTENCY_RECHARGE",
+      "severity": "CRITICAL",
+      "status": "OK",
+      "detail": "ledger_count=1 duplicate_ledger=false",
+      "r1": "2065002967274151937",
+      "r2": "2065002967274151937",
+      "at": "2026-06-11T09:27:28.011Z"
+    }
+  ],
+  "userReconciliation": [
+    {
+      "user_id": 2063864262807384000,
+      "available_balance": 4289.31,
+      "frozen_balance": 0,
+      "ledger_derived_available": 4289.31,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2064181013415723000,
+      "available_balance": 0,
+      "frozen_balance": 0,
+      "ledger_derived_available": 0,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2064861208682475500,
+      "available_balance": 0,
+      "frozen_balance": 0,
+      "ledger_derived_available": 0,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2064861486802579500,
+      "available_balance": 100,
+      "frozen_balance": 0,
+      "ledger_derived_available": 100,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2064861613608972300,
+      "available_balance": 90,
+      "frozen_balance": 10,
+      "ledger_derived_available": 90,
+      "active_bet_frozen": 10,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2064863989292118000,
+      "available_balance": 100,
+      "frozen_balance": 0,
+      "ledger_derived_available": 100,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2064864069004865500,
+      "available_balance": 100,
+      "frozen_balance": 0,
+      "ledger_derived_available": 100,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2064864112491409400,
+      "available_balance": 100,
+      "frozen_balance": 0,
+      "ledger_derived_available": 100,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2064864299754500000,
+      "available_balance": 90,
+      "frozen_balance": 10,
+      "ledger_derived_available": 90,
+      "active_bet_frozen": 10,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2064864492424048600,
+      "available_balance": 90,
+      "frozen_balance": 10,
+      "ledger_derived_available": 90,
+      "active_bet_frozen": 10,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2064864590944055300,
+      "available_balance": 90,
+      "frozen_balance": 10,
+      "ledger_derived_available": 90,
+      "active_bet_frozen": 10,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2064864657725763600,
+      "available_balance": 90,
+      "frozen_balance": 10,
+      "ledger_derived_available": 90,
+      "active_bet_frozen": 10,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2064865779261694000,
+      "available_balance": 0,
+      "frozen_balance": 0,
+      "ledger_derived_available": 0,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065000803059429400,
+      "available_balance": 0,
+      "frozen_balance": 0,
+      "ledger_derived_available": 0,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065000806779777000,
+      "available_balance": 0,
+      "frozen_balance": 0,
+      "ledger_derived_available": 0,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065000808822403000,
+      "available_balance": 0,
+      "frozen_balance": 0,
+      "ledger_derived_available": 0,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065000815499735000,
+      "available_balance": 0,
+      "frozen_balance": 0,
+      "ledger_derived_available": 0,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065000853160390700,
+      "available_balance": 0,
+      "frozen_balance": 0,
+      "ledger_derived_available": 0,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065001002955763700,
+      "available_balance": 0,
+      "frozen_balance": 0,
+      "ledger_derived_available": 0,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065001020248879000,
+      "available_balance": 1000,
+      "frozen_balance": 0,
+      "ledger_derived_available": 1000,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065001064435871700,
+      "available_balance": 1000,
+      "frozen_balance": 0,
+      "ledger_derived_available": 1000,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065001535598882800,
+      "available_balance": 990,
+      "frozen_balance": 0,
+      "ledger_derived_available": 990,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065001868295254000,
+      "available_balance": 990,
+      "frozen_balance": 10,
+      "ledger_derived_available": 990,
+      "active_bet_frozen": 10,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065001878890066000,
+      "available_balance": 100,
+      "frozen_balance": 0,
+      "ledger_derived_available": 100,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065001881381482500,
+      "available_balance": 4990,
+      "frozen_balance": 10,
+      "ledger_derived_available": 4990,
+      "active_bet_frozen": 10,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065002064878088200,
+      "available_balance": 990,
+      "frozen_balance": 10,
+      "ledger_derived_available": 990,
+      "active_bet_frozen": 10,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065002072545276000,
+      "available_balance": 100,
+      "frozen_balance": 0,
+      "ledger_derived_available": 100,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065002205450186800,
+      "available_balance": 990,
+      "frozen_balance": 10,
+      "ledger_derived_available": 990,
+      "active_bet_frozen": 10,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065002215902392300,
+      "available_balance": 100,
+      "frozen_balance": 0,
+      "ledger_derived_available": 100,
+      "active_bet_frozen": 0,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065002218448334800,
+      "available_balance": 4990,
+      "frozen_balance": 10,
+      "ledger_derived_available": 4990,
+      "active_bet_frozen": 10,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065002893190160400,
+      "available_balance": 990,
+      "frozen_balance": 10,
+      "ledger_derived_available": 990,
+      "active_bet_frozen": 10,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    },
+    {
+      "user_id": 2065002935737180200,
+      "available_balance": 990,
+      "frozen_balance": 10,
+      "ledger_derived_available": 990,
+      "active_bet_frozen": 10,
+      "balance_diff": 0,
+      "frozen_diff": 0,
+      "ledger_diff": 0,
+      "bet_diff": 0,
+      "status": "OK"
+    }
+  ]
+}

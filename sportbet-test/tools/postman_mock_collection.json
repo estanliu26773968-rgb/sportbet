@@ -1,0 +1,248 @@
+{
+  "info": {
+    "_postman_id": "sportbet-mock-collection-v2",
+    "name": "SportBet Mock",
+    "description": "SportBet Mock 专用 Collection（已内置 Example）\n\nImport 后：Mock Servers → Create Mock Server → 选本 Collection\n\n切换场景 Header：x-mock-response-name: 余额不足",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "查询赔率",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/sportsbook/odds/50001",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "sportsbook", "odds", "50001"]
+        },
+        "description": "GET /api/sportsbook/odds/50001"
+      },
+      "response": [
+        {
+          "name": "正常赔率",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/sportsbook/odds/50001",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sportsbook", "odds", "50001"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 0,\n  \"message\": \"success\",\n  \"data\": [\n    {\n      \"oddsId\": 50003,\n      \"matchId\": 50001,\n      \"marketType\": \"1X2\",\n      \"marketTypeDesc\": \"胜平负\",\n      \"betType\": \"PRE_MATCH\",\n      \"selection\": \"AWAY\",\n      \"selectionDesc\": \"客胜\",\n      \"handicap\": null,\n      \"odds\": 3.5,\n      \"status\": 0,\n      \"version\": 1\n    }\n  ]\n}"
+        }
+      ]
+    },
+    {
+      "name": "体育下注",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"betType\": \"PRE_MATCH\",\n  \"totalStake\": 10,\n  \"selections\": [\n    {\n      \"oddsId\": 50003,\n      \"oddsValue\": 3.5,\n      \"oddsVersion\": 1\n    }\n  ],\n  \"idempotentKey\": \"MOCK_BET_001\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/sportsbook/bet",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "sportsbook", "bet"]
+        },
+        "description": "POST /api/sportsbook/bet"
+      },
+      "response": [
+        {
+          "name": "下注成功",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"betType\": \"PRE_MATCH\",\n  \"totalStake\": 10,\n  \"selections\": [\n    {\n      \"oddsId\": 50003,\n      \"oddsValue\": 3.5,\n      \"oddsVersion\": 1\n    }\n  ],\n  \"idempotentKey\": \"MOCK_BET_001\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sportsbook/bet",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sportsbook", "bet"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 0,\n  \"message\": \"success\",\n  \"data\": {\n    \"orderNo\": \"BO_MOCK_001\",\n    \"betType\": \"PRE_MATCH\",\n    \"totalStake\": 10,\n    \"totalOdds\": 3.5,\n    \"potentialWin\": 35,\n    \"status\": 1,\n    \"statusDesc\": \"已冻结\"\n  }\n}"
+        },
+        {
+          "name": "余额不足",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/sportsbook/bet",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "sportsbook", "bet"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 3001,\n  \"message\": \"余额不足\",\n  \"data\": null\n}"
+        }
+      ]
+    },
+    {
+      "name": "查询余额",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"userId\": 1,\n  \"accountType\": \"FIAT\",\n  \"currency\": \"CNY\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/wallet/balance",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "wallet", "balance"]
+        },
+        "description": "POST /api/wallet/balance"
+      },
+      "response": [
+        {
+          "name": "余额充足",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"accountType\": \"FIAT\",\n  \"currency\": \"CNY\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/wallet/balance",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "wallet", "balance"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 0,\n  \"message\": \"success\",\n  \"data\": {\n    \"accountId\": 1001,\n    \"userId\": 1,\n    \"accountType\": \"FIAT\",\n    \"currency\": \"CNY\",\n    \"availableBalance\": 9999,\n    \"frozenBalance\": 0,\n    \"totalBalance\": 9999\n  }\n}"
+        }
+      ]
+    },
+    {
+      "name": "登录",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"account\": \"mock_user\",\n  \"password\": \"Abc12345\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "login"]
+        },
+        "description": "POST /api/auth/login"
+      },
+      "response": [
+        {
+          "name": "登录成功",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"account\": \"mock_user\",\n  \"password\": \"Abc12345\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/auth/login",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "auth", "login"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"code\": 0,\n  \"message\": \"success\",\n  \"data\": {\n    \"accessToken\": \"mock_token_for_test_only\",\n    \"refreshToken\": \"mock_refresh_token\",\n    \"expiresIn\": 900,\n    \"userInfo\": {\n      \"userId\": 1,\n      \"username\": \"mock_user\"\n    }\n  }\n}"
+        }
+      ]
+    }
+  ]
+}

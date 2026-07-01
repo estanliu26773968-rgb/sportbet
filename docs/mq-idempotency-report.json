@@ -1,0 +1,47 @@
+{
+  "generatedAt": "2026-06-11T09:24:37.723Z",
+  "results": [
+    {
+      "case": "LEDGER_UK_BIZ_ORDER_NO",
+      "passed": true,
+      "detail": "duplicate_groups=0"
+    },
+    {
+      "case": "MQ_CONSUME_LOG_UK",
+      "passed": true,
+      "detail": "duplicate_consume=0"
+    },
+    {
+      "case": "MQ_WALLET_FREEZE_LOGGED",
+      "passed": true,
+      "detail": "wallet.freeze success=4"
+    },
+    {
+      "case": "MQ_WALLET_CONFIRMED_LOGGED",
+      "passed": true,
+      "detail": "wallet.confirmed success=5"
+    },
+    {
+      "case": "OUTBOX_PUBLISH_WITHIN_60S",
+      "passed": true,
+      "detail": "slow_publish_count=0"
+    },
+    {
+      "case": "BET_IDEMPOTENT_KEY",
+      "passed": true,
+      "detail": "order1=BO1781169777057 order2=BO1781169777057"
+    },
+    {
+      "case": "BET_SINGLE_FREEZE_LEDGER",
+      "passed": true,
+      "detail": "freeze_ledger_count=1"
+    },
+    {
+      "case": "BET_NO_DOUBLE_DEBIT",
+      "passed": true,
+      "detail": "before=4990.0000 after=4990.0000"
+    }
+  ],
+  "passed": 8,
+  "failed": 0
+}

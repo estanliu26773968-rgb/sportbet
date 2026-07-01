@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.activity.mapper.ActivityRechargeMapper">
+
+    <select id="countSuccessRecharge" resultType="int">
+        SELECT COUNT(1) FROM recharge_order
+        WHERE user_id = #{userId} AND status = 2
+    </select>
+
+    <select id="sumSuccessAmountByUserAndDate" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(actual_amount), 0)
+        FROM recharge_order
+        WHERE user_id = #{userId}
+          AND status = 2
+          AND paid_at &gt;= #{startAt}
+          AND paid_at &lt; #{endAt}
+    </select>
+
+</mapper>

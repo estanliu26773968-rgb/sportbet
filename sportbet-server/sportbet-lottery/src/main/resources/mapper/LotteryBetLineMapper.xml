@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.lottery.mapper.LotteryBetLineMapper">
+
+    <select id="selectByOrderNo" resultType="com.sportbet.lottery.domain.entity.LotteryBetLine">
+        SELECT * FROM lottery_bet_line WHERE order_no = #{orderNo} ORDER BY line_no
+    </select>
+
+</mapper>

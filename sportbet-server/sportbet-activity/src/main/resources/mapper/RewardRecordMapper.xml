@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.activity.mapper.RewardRecordMapper">
+
+    <select id="selectByRewardNo" resultType="com.sportbet.activity.domain.entity.RewardRecord">
+        SELECT * FROM reward_record WHERE reward_no = #{rewardNo} LIMIT 1
+    </select>
+
+    <select id="selectByUserActivityAndDate" resultType="com.sportbet.activity.domain.entity.RewardRecord">
+        SELECT * FROM reward_record
+        WHERE user_id = #{userId}
+          AND activity_id = #{activityId}
+          AND claim_date = #{claimDate}
+        LIMIT 1
+    </select>
+
+    <select id="selectLockedRewards" resultType="com.sportbet.activity.domain.entity.RewardRecord">
+        SELECT * FROM reward_record
+        WHERE user_id = #{userId}
+          AND status = 1
+          AND turnover_requirement &gt; turnover_completed
+        ORDER BY created_at DESC
+    </select>
+
+    <select id="sumLockedBonus" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(reward_amount), 0)
+        FROM reward_record
+        WHERE user_id = #{userId}
+          AND status = 1
+          AND turnover_requirement &gt; turnover_completed
+    </select>
+
+    <select id="sumRemainTurnover" resultType="java.math.BigDecimal">
+        SELECT COALESCE(SUM(turnover_requirement - turnover_completed), 0)
+        FROM reward_record
+        WHERE user_id = #{userId}
+          AND status = 1
+          AND turnover_requirement &gt; turnover_completed
+    </select>
+
+</mapper>

@@ -1,0 +1,5 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1781609861937,102,1.登录,200,,业务 1-1,text,true,,1512,277,1,1,http://localhost:8080/api/auth/login,95,0,14
+1781609862062,12,2.充值,200,,业务 1-1,text,true,,583,749,1,1,http://localhost:8080/api/wallet/recharge,8,0,0
+1781609862075,19,3.桌台列表,200,,业务 1-1,text,true,,1648,530,1,1,http://localhost:8080/api/baccarat/tables,15,0,0
+1781609862095,22,4.当前局,200,,业务 1-1,text,true,,583,535,1,1,http://localhost:8080/api/baccarat/round/70001,19,0,0

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.agent.mapper.AgentBetOrderMapper">
+
+    <resultMap id="SettledBetRowMap" type="com.sportbet.agent.domain.model.SettledBetRow">
+        <result column="order_no" property="orderNo"/>
+        <result column="user_id" property="userId"/>
+        <result column="total_stake" property="totalStake"/>
+        <result column="actual_win" property="actualWin"/>
+    </resultMap>
+
+    <select id="selectSettledByMatchId" resultMap="SettledBetRowMap">
+        SELECT DISTINCT bo.order_no, bo.user_id, bo.total_stake, bo.actual_win
+        FROM bet_order bo
+        INNER JOIN bet_detail bd ON bo.id = bd.bet_order_id
+        WHERE bd.match_id = #{matchId}
+          AND bo.status = 2
+        ORDER BY bo.created_at ASC
+    </select>
+
+</mapper>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Arthur — 简历</title>
+<style>
+  @page { size: A4; margin: 14mm 18mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 11pt;
+    color: #1a1a1a;
+    line-height: 1.48;
+    background: #fff;
+  }
+  .header { text-align: left; margin-bottom: 7mm; }
+  .header .name {
+    font-family: "SimSun", "STSong", "Times New Roman", Georgia, serif;
+    font-size: 21pt; font-weight: bold; color: #111;
+    letter-spacing: 1px; margin-bottom: 2mm;
+  }
+  .header .contact, .header .meta {
+    font-family: "SimSun", "STSong", "Times New Roman", Georgia, serif;
+    font-size: 10.5pt; color: #333; margin-bottom: 1mm;
+  }
+  .header .meta { color: #444; }
+  .header .sep { margin: 0 2.5mm; color: #999; }
+  .section { margin-bottom: 5.5mm; }
+  .section.skills { margin-bottom: 10mm; }
+  .section.experience { margin-top: 2mm; }
+  .section-title {
+    font-size: 10.5pt; font-weight: bold; letter-spacing: 2px;
+    color: #111; margin-bottom: 1.5mm;
+  }
+  .section-line { border: none; border-top: 0.6pt solid #111; margin-bottom: 3mm; }
+  .skills ul { padding-left: 5mm; list-style-type: disc; }
+  .skills li {
+    font-size: 11pt; color: #333; margin-bottom: 1.5mm;
+    line-height: 1.48; text-align: justify;
+  }
+  .skills li::marker { font-size: 8pt; }
+  .job { margin-bottom: 4.5mm; }
+  .job-header {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1mm;
+  }
+  .job-header .company { font-weight: bold; font-size: 11pt; color: #111; }
+  .job-header .period {
+    font-size: 10.5pt; color: #333; white-space: nowrap; flex-shrink: 0; margin-left: 4mm;
+  }
+  .job-project { font-size: 11pt; color: #111; margin-bottom: 1.5mm; font-weight: 500; }
+  .job-label { font-weight: bold; font-size: 11pt; color: #111; margin: 1.5mm 0 1mm 0; }
+  .job-intro {
+    font-size: 11pt; color: #333; text-align: justify; line-height: 1.48; margin-bottom: 2mm;
+  }
+  .job ol.duties {
+    padding-left: 5.5mm; list-style-type: decimal; margin: 0;
+  }
+  .job ol.duties li {
+    font-size: 11pt; color: #333; margin-bottom: 1.5mm; line-height: 1.48; text-align: justify;
+    padding-left: 0.5mm;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="name">Arthur</div>
+  <div class="contact">liuarthur66@gmail.com<span class="sep">|</span>男<span class="sep">|</span>34 岁</div>
+  <div class="meta">本科<span class="sep">|</span>中国</div>
+</div>
+
+<div class="section skills">
+  <div class="section-title">个人优势</div>
+  <hr class="section-line">
+  <ul>
+    <li>具备博彩平台、CEX 交易所测试经验，熟悉玩法及业务流程，能独立完成功能测试、接口测试及回归测试工作；熟练使用项目所需工具完成项目任务，可针对项目需求提取测试点、测试用例设计及执行、持续跟进 Bug 跟踪及测试报告输出。</li>
+    <li>熟悉 Fiddler/Charles 进行抓包与请求重放，排查前后端交互异常。</li>
+    <li>熟悉 Postman、JMeter，具备接口及性能压测经验。</li>
+    <li>熟悉 MySQL 查询语句，完成多表关联数据分析、业务逻辑校验及数据准备。</li>
+    <li>熟悉 Linux 指令，具备独立排查服务状态、分析系统日志，维护测试环境。</li>
+    <li>熟悉 Python 语言，熟悉接口、UI 自动化构建框架和常用组件。</li>
+    <li>善用大模型 (LLM) 等 AI 工具优化测试用例生成、代码重构及辅助定位 bug，提升测试效能。</li>
+  </ul>
+</div>
+
+<div class="section experience">
+  <div class="section-title">工作经历</div>
+  <hr class="section-line">
+
+  <div class="job">
+    <div class="job-header">
+      <span class="company">尤科网络技术有限公司</span>
+      <span class="period">2020.09 - 2022.01</span>
+    </div>
+    <div class="job-project">项目名称：综合体育与彩票平台</div>
+    <div class="job-label">项目介绍：</div>
+    <p class="job-intro">项目为 B/S 架构、前后端分离的综合博彩平台，玩法覆盖体育、电竞、真人、棋牌、电子及彩票；平台涉及实时赛事数据、游戏局结果、注单与账变同步，以及用户端与运营后台数据一致性。</p>
+    <div class="job-label">工作内容：</div>
+    <ol class="duties">
+      <li>负责游戏/赛事相关测试，覆盖体育、电竞、真人、棋牌、电子等品类，验证赛果、赔率、局结果、注单状态与平台数据是否一致。</li>
+      <li>负责用户端与运营后台数据一致性核对，包括注单、有效流水、余额及账变流水在前台展示、接口返回、数据库及后台统计之间的一致性验证。</li>
+      <li>负责彩票模块测试，包括开奖、追号、派奖及规则校验。</li>
+      <li>负责钱包充值提现、代理层级、佣金结算、活动流水稽核等资金与规则类场景，核对注单、余额、流水及活动统计数据。</li>
+      <li>使用抓包、接口调试、压测等工具，针对弱网、重复提交、并发登录、三方延迟/中断/异常数据等场景开展测试，协同开发定位并推动缺陷修复，完成版本回归及上线验收。</li>
+    </ol>
+  </div>
+  <div class="job">
+    <div class="job-header">
+      <span class="company">BI科技公司</span>
+      <span class="period">2022.03 - 2025.10</span>
+    </div>
+    <div class="job-project">项目名称：BI数字资产交易平台</div>
+    <div class="job-label">项目介绍：</div>
+    <p class="job-intro">BI 系统基于 B/S 架构的数字资产交易系统，核心提供币币交易、合约交易及法币交易服务。系统支撑 7×24 小时高频业务，保障资金流转的实时性、合规性与资产安全性。</p>
+    <div class="job-label">工作内容：</div>
+    <ol class="duties">
+      <li>负责合约交易（U 本位 / 币本位合约）的功能测试与接口测试设计，覆盖开仓、平仓、市价单、限价单、撤单、杠杆调整及资金费率结算等核心业务场景；重点验证下单、撤单、部分成交等场景下的订单状态变化，以及用户余额、持仓资金流水等数据是否正确，确保资金数据一致性。</li>
+      <li>协同开发及产品定位问题并推进修复；参与版本提测、回归测试及上线验证，保障版本按计划交付。</li>
+      <li>引入大模型等 AI 工具优化测试流程，应用于测试点梳理、用例补充、异常场景设计及缺陷/日志分析，提升用例设计与问题定位效率。</li>
+      <li>参与团队测试任务安排及模块协作，主要负责合约交易模块，同时配合币币交易、账户划转及资金对账等业务测试，保障核心交易链路稳定运行。</li>
+    </ol>
+  </div>
+</div>
+
+</body>
+</html>

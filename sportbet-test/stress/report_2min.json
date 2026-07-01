@@ -1,0 +1,43 @@
+{
+  "duration_s": 120.1,
+  "samples": 23,
+  "memory": {
+    "heap_start_mb": 28.04,
+    "heap_end_mb": 28.04,
+    "heap_growth_mb": 0.0,
+    "heap_max_mb": 28.04,
+    "pass": true
+  },
+  "store": {
+    "odds_map_start": 0,
+    "odds_map_end": 1,
+    "odds_map_growth": 1,
+    "pass": true
+  },
+  "websocket": {
+    "open_events": 29,
+    "close_events": 29,
+    "max_concurrent": 1,
+    "pass": true
+  },
+  "ui": {
+    "long_task_p95_ms": 85,
+    "long_task_max_ms": 85,
+    "pass": true
+  },
+  "betting": {
+    "attempts": 4,
+    "success": 0,
+    "success_rate": 0.0,
+    "failures": [
+      "t=25s ui bet not confirmed",
+      "t=50s ui bet not confirmed",
+      "t=76s ui bet not confirmed",
+      "t=101s ui bet not confirmed"
+    ],
+    "pass": false
+  },
+  "navigation_count": 57,
+  "expected_push_rate": 10,
+  "overall_pass": false
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.crypto.mapper.CryptoAddressMapper">
+
+    <select id="selectByUserAndChain" resultType="com.sportbet.crypto.domain.entity.CryptoAddress">
+        SELECT * FROM usdt_address WHERE user_id = #{userId} AND chain_type = #{chainType} LIMIT 1
+    </select>
+
+    <select id="selectByAddress" resultType="com.sportbet.crypto.domain.entity.CryptoAddress">
+        SELECT * FROM usdt_address WHERE address = #{address} LIMIT 1
+    </select>
+
+</mapper>

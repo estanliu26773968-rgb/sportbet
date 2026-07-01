@@ -1,0 +1,83 @@
+pipeline {
+    agent any
+
+    environment {
+        COMPOSE_PROJECT_NAME = 'sportbet'
+        IMAGE_NAME = 'sportbet-api'
+        IMAGE_TAG = "${env.BUILD_NUMBER}"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+
+        stage('Maven Package') {
+            steps {
+                dir('sportbet-server') {
+                    sh 'mvn -B clean package -DskipTests -pl sportbet-api -am'
+                }
+            }
+        }
+
+        stage('Docker Build') {
+            steps {
+                sh "docker build -f deploy/docker/Dockerfile -t ${IMAGE_NAME}:${IMAGE_TAG} ."
+                sh "docker tag ${IMAGE_NAME}:${IMAGE_TAG} ${IMAGE_NAME}:latest"
+            }
+        }
+
+        stage('Start Infrastructure') {
+            steps {
+                dir('deploy') {
+                    sh 'docker compose up -d mysql redis rabbitmq'
+                }
+                sh '''
+                  for i in $(seq 1 60); do
+                    docker exec sportbet-mysql mysqladmin ping -h 127.0.0.1 -uroot -proot123 --silent && break
+                    sleep 5
+                  done
+                '''
+            }
+        }
+
+        stage('Deploy API') {
+            steps {
+                sh """
+                  docker rm -f sportbet-api-jenkins || true
+                  docker run -d --name sportbet-api-jenkins \
+                    --network sportbet_sportbet-net \
+                    -p 8080:8080 \
+                    -e SPRING_PROFILES_ACTIVE=docker \
+                    ${IMAGE_NAME}:${IMAGE_TAG}
+                """
+            }
+        }
+
+        stage('Health Check') {
+            steps {
+                sh '''
+                  for i in $(seq 1 40); do
+                    if curl -sf http://localhost:8080/api/health; then
+                      exit 0
+                    fi
+                    sleep 5
+                  done
+                  docker logs sportbet-api-jenkins
+                  exit 1
+                '''
+            }
+        }
+    }
+
+    post {
+        always {
+            sh 'docker rm -f sportbet-api-jenkins || true'
+            dir('deploy') {
+                sh 'docker compose down -v || true'
+            }
+        }
+    }
+}

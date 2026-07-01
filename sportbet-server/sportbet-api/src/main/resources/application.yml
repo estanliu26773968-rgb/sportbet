@@ -1,0 +1,154 @@
+spring:
+  application:
+    name: sportbet-server
+  profiles:
+    active: dev
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: Asia/Shanghai
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  endpoint:
+    health:
+      show-details: when_authorized
+  metrics:
+    tags:
+      application: ${spring.application.name}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+mybatis-plus:
+  mapper-locations: classpath*:mapper/**/*.xml
+  type-aliases-package: com.sportbet.**.domain.entity
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      id-type: assign_id
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+sportbet:
+  jwt:
+    secret: sportbet-dev-secret-key-change-in-production-256bits
+    access-token-expire: 900
+    refresh-token-expire: 604800
+    issuer: sportbet
+  auth:
+    multi-login: true
+    max-login-failures: 5
+    lock-minutes: 15
+  minio:
+    enabled: false
+    endpoint: http://localhost:9000
+    access-key: minioadmin
+    secret-key: minioadmin
+    bucket: sportbet
+  crypto:
+    api-key: sportbet-crypto-callback-secret
+    hot-wallet-balance: 1000000.0000
+    trc20-confirmations: 20
+    erc20-confirmations: 12
+    bep20-confirmations: 15
+    withdraw-fee-trc20: 1.0000
+    withdraw-fee-erc20: 5.0000
+    withdraw-fee-bep20: 0.5000
+  sportsbook:
+    api-key: sportbet-sportsbook-result-secret
+    min-stake: 10.0000
+    max-stake: 50000.0000
+    max-parlay-count: 10
+    dev-data-seed-enabled: true
+    simulator-enabled: true
+    scheduler:
+      enable-auto-scheduler: false
+      tick-interval-seconds: 5
+      match-duration-minutes: 2
+  casino:
+    api-key: sportbet-casino-result-secret
+    session-expire-minutes: 120
+  baccarat:
+    enabled: true
+    bet-seconds: 25
+    speed-bet-seconds: 15
+    closing-seconds: 2
+    complete-seconds: 3
+  blackjack:
+    deck-count: 6
+    debug-mode: true
+    min-bet: 10.00
+    max-bet: 5000.00
+    blackjack-payout-ratio: 1.5
+  roulette:
+    debug-mode: true
+    min-bet: 1.00
+    max-bet: 10000.00
+    max-number: 36
+  dragontiger:
+    debug-mode: true
+    deck-count: 8
+    min-bet: 10.00
+    max-bet: 5000.00
+  slot:
+    api-key: sportbet-slot-result-secret
+    session-expire-minutes: 120
+    default-provider-id: 30001
+  lottery:
+    api-key: sportbet-lottery-result-secret
+    dev-data-seed-enabled: true
+    stop-on-win: true
+    price-per-bet: 2.0000
+    max-multiple: 99
+    max-chase-periods: 50
+  agent:
+    default-l1-rate: 0.0500
+    default-l2-rate: 0.0200
+    commission-settle-immediate: true
+  activity:
+    reward-settle-immediate: true
+    turnover-cache-ttl-minutes: 30
+    default-turnover-multiple: 1
+  snapshot:
+    git-commit: ${GIT_COMMIT:local}
+    build-version: ${BUILD_VERSION:}
+  gateway:
+    enabled: true
+    global-rate-limit-qps: 200
+    ip-blacklist-enabled: true
+    access-log-enabled: true
+    api-version-header: X-Api-Version
+    default-api-version: v1
+    tenant-header: X-Tenant-Id
+    tenant-validation-enabled: true
+    api-version-check-enabled: true
+    ip-whitelist-enabled: true
+    waf-enabled: true
+    dynamic-rate-limit-enabled: true
+  payment:
+    mock-pay-base-url: http://127.0.0.1:3000/pay/mock
+
+logging:
+  config: classpath:logback-spring.xml

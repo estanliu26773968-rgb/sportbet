@@ -1,0 +1,1332 @@
+[
+  {
+    "pageName": "Login",
+    "elementName": "账号输入框",
+    "elementType": "textbox",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('账号')"
+  },
+  {
+    "pageName": "Login",
+    "elementName": "密码输入框",
+    "elementType": "textbox",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('密码')"
+  },
+  {
+    "pageName": "Login",
+    "elementName": "登录按钮",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '登录' })"
+  },
+  {
+    "pageName": "Login",
+    "elementName": "注册链接",
+    "elementType": "link",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('link', { name: '立即注册' })"
+  },
+  {
+    "pageName": "Home",
+    "elementName": "欢迎标题",
+    "elementType": "heading",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('heading').filter({ hasText: '欢迎回来' })"
+  },
+  {
+    "pageName": "Home",
+    "elementName": "余额展示",
+    "elementType": "link",
+    "locatorMethod": "locator",
+    "locator": "locator('.wallet-amount')"
+  },
+  {
+    "pageName": "Sports",
+    "elementName": "页面标题",
+    "elementType": "heading",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('heading', { name: '体育赛事' })"
+  },
+  {
+    "pageName": "Sports",
+    "elementName": "赛事列表项",
+    "elementType": "button",
+    "locatorMethod": "locator",
+    "locator": "locator('.sports-match-item')"
+  },
+  {
+    "pageName": "Sports",
+    "elementName": "赔率按钮",
+    "elementType": "button",
+    "locatorMethod": "locator",
+    "locator": "locator('.odd-btn')"
+  },
+  {
+    "pageName": "Sports",
+    "elementName": "单关模式",
+    "elementType": "radio",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('radio', { name: '单关' })"
+  },
+  {
+    "pageName": "Sports",
+    "elementName": "串关模式",
+    "elementType": "radio",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('radio', { name: '串关' })"
+  },
+  {
+    "pageName": "Sports",
+    "elementName": "投注金额",
+    "elementType": "spinbutton",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('投注金额')"
+  },
+  {
+    "pageName": "Sports",
+    "elementName": "确认下注",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '确认下注' })"
+  },
+  {
+    "pageName": "Sports",
+    "elementName": "确认串关",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '确认串关' })"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "普通投注Tab",
+    "elementType": "tab",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('tab', { name: '普通投注' })"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "包号投注Tab",
+    "elementType": "tab",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('tab', { name: '包号投注' })"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "确认投注",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '确认投注' })"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "打开包号导入",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '打开包号粘贴导入' })"
+  },
+  {
+    "pageName": "Wallet",
+    "elementName": "充值Tab",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '充值' })"
+  },
+  {
+    "pageName": "Wallet",
+    "elementName": "提款Tab",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '提款' })"
+  },
+  {
+    "pageName": "Wallet",
+    "elementName": "创建充值订单",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '创建充值订单' })"
+  },
+  {
+    "pageName": "Wallet",
+    "elementName": "提交USDT提款",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '提交 USDT 提款' })"
+  },
+  {
+    "pageName": "Orders",
+    "elementName": "体育注单Tab",
+    "elementType": "tab",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('tab', { name: '体育注单' })"
+  },
+  {
+    "pageName": "Orders",
+    "elementName": "彩票注单Tab",
+    "elementType": "tab",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('tab', { name: '彩票注单' })"
+  },
+  {
+    "pageName": "Profile",
+    "elementName": "退出登录",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '退出登录' })"
+  },
+  {
+    "pageName": "MockPay",
+    "elementName": "模拟支付成功",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '模拟支付成功' })"
+  },
+  {
+    "pageName": "MockPay",
+    "elementName": "模拟支付失败",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '模拟支付失败' })"
+  },
+  {
+    "pageName": "HeaderBar",
+    "elementName": "退出",
+    "elementType": "button",
+    "locatorMethod": "getByRole",
+    "locator": "getByRole('button', { name: '退出' })"
+  },
+  {
+    "pageName": "components_agent_AgentCommissionTab",
+    "elementName": "待结算",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('待结算')"
+  },
+  {
+    "pageName": "components_agent_AgentCommissionTab",
+    "elementName": "已结算",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('已结算')"
+  },
+  {
+    "pageName": "components_agent_AgentCommissionTab",
+    "elementName": "佣金金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('佣金金额')"
+  },
+  {
+    "pageName": "components_agent_AgentCommissionTab",
+    "elementName": "来源用户",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('来源用户')"
+  },
+  {
+    "pageName": "components_agent_AgentCommissionTab",
+    "elementName": "关联订单",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('关联订单')"
+  },
+  {
+    "pageName": "components_agent_AgentCommissionTab",
+    "elementName": "投注额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('投注额')"
+  },
+  {
+    "pageName": "components_agent_AgentCommissionTab",
+    "elementName": "比例",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('比例')"
+  },
+  {
+    "pageName": "components_agent_AgentCommissionTab",
+    "elementName": "创建时间",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('创建时间')"
+  },
+  {
+    "pageName": "components_agent_AgentCommissionTab",
+    "elementName": "状态",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('状态')"
+  },
+  {
+    "pageName": "components_agent_AgentTeamTab",
+    "elementName": "用户名",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('用户名')"
+  },
+  {
+    "pageName": "components_agent_AgentTeamTab",
+    "elementName": "代理层级",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('代理层级')"
+  },
+  {
+    "pageName": "components_agent_AgentTeamTab",
+    "elementName": "绑定时间",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('绑定时间')"
+  },
+  {
+    "pageName": "components_agent_AgentTeamTab",
+    "elementName": "用户 ID",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('用户 ID')"
+  },
+  {
+    "pageName": "components_agent_AgentTeamTab",
+    "elementName": "代理路径",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('代理路径')"
+  },
+  {
+    "pageName": "components_agent_AgentWithdrawTab",
+    "elementName": "提现金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('提现金额')"
+  },
+  {
+    "pageName": "components_BetSlip",
+    "elementName": "投注金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('投注金额')"
+  },
+  {
+    "pageName": "components_casino_SlotPlayDrawer",
+    "elementName": "下注金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('下注金额')"
+  },
+  {
+    "pageName": "components_lottery_LotteryOrderTable",
+    "elementName": "item.label",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('item.label')"
+  },
+  {
+    "pageName": "components_lottery_LotteryOrderTable",
+    "elementName": "订单号",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('订单号')"
+  },
+  {
+    "pageName": "components_lottery_LotteryOrderTable",
+    "elementName": "期号",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('期号')"
+  },
+  {
+    "pageName": "components_lottery_LotteryOrderTable",
+    "elementName": "投注号码",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('投注号码')"
+  },
+  {
+    "pageName": "components_lottery_LotteryOrderTable",
+    "elementName": "注数",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('注数')"
+  },
+  {
+    "pageName": "components_lottery_LotteryOrderTable",
+    "elementName": "倍数",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('倍数')"
+  },
+  {
+    "pageName": "components_lottery_LotteryOrderTable",
+    "elementName": "金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('金额')"
+  },
+  {
+    "pageName": "components_lottery_LotteryOrderTable",
+    "elementName": "追号",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('追号')"
+  },
+  {
+    "pageName": "components_lottery_LotteryOrderTable",
+    "elementName": "状态",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('状态')"
+  },
+  {
+    "pageName": "components_lottery_LotteryOrderTable",
+    "elementName": "奖金",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('奖金')"
+  },
+  {
+    "pageName": "components_lottery_LotteryOrderTable",
+    "elementName": "下单时间",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('下单时间')"
+  },
+  {
+    "pageName": "components_lottery_LotteryOrderTable",
+    "elementName": "操作",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('操作')"
+  },
+  {
+    "pageName": "components_lottery_PackageImportDialog",
+    "elementName": "#",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('#')"
+  },
+  {
+    "pageName": "components_lottery_PackageImportDialog",
+    "elementName": "原始",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('原始')"
+  },
+  {
+    "pageName": "components_lottery_PackageImportDialog",
+    "elementName": "规范化",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('规范化')"
+  },
+  {
+    "pageName": "components_lottery_PackageImportDialog",
+    "elementName": "状态",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('状态')"
+  },
+  {
+    "pageName": "components_lottery_PackageImportDialog",
+    "elementName": "说明",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('说明')"
+  },
+  {
+    "pageName": "components_lottery_PackageImportDialog",
+    "elementName": "倍数",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('倍数')"
+  },
+  {
+    "pageName": "components_lottery_PackageImportDialog",
+    "elementName": "金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('金额')"
+  },
+  {
+    "pageName": "components_orders_CasinoOrderTable",
+    "elementName": "item.label",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('item.label')"
+  },
+  {
+    "pageName": "components_orders_CasinoOrderTable",
+    "elementName": "订单号",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('订单号')"
+  },
+  {
+    "pageName": "components_orders_CasinoOrderTable",
+    "elementName": "下单时间",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('下单时间')"
+  },
+  {
+    "pageName": "components_orders_CasinoOrderTable",
+    "elementName": "桌台",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('桌台')"
+  },
+  {
+    "pageName": "components_orders_CasinoOrderTable",
+    "elementName": "游戏",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('游戏')"
+  },
+  {
+    "pageName": "components_orders_CasinoOrderTable",
+    "elementName": "局号",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('局号')"
+  },
+  {
+    "pageName": "components_orders_CasinoOrderTable",
+    "elementName": "投注额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('投注额')"
+  },
+  {
+    "pageName": "components_orders_CasinoOrderTable",
+    "elementName": "派彩",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('派彩')"
+  },
+  {
+    "pageName": "components_orders_CasinoOrderTable",
+    "elementName": "状态",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('状态')"
+  },
+  {
+    "pageName": "components_orders_CasinoOrderTable",
+    "elementName": "操作",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('操作')"
+  },
+  {
+    "pageName": "components_orders_SportsOrderTable",
+    "elementName": "item.label",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('item.label')"
+  },
+  {
+    "pageName": "components_orders_SportsOrderTable",
+    "elementName": "赛前盘",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('赛前盘')"
+  },
+  {
+    "pageName": "components_orders_SportsOrderTable",
+    "elementName": "滚球",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('滚球')"
+  },
+  {
+    "pageName": "components_orders_SportsOrderTable",
+    "elementName": "订单号",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('订单号')"
+  },
+  {
+    "pageName": "components_orders_SportsOrderTable",
+    "elementName": "下单时间",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('下单时间')"
+  },
+  {
+    "pageName": "components_orders_SportsOrderTable",
+    "elementName": "类型",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('类型')"
+  },
+  {
+    "pageName": "components_orders_SportsOrderTable",
+    "elementName": "投注额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('投注额')"
+  },
+  {
+    "pageName": "components_orders_SportsOrderTable",
+    "elementName": "赔率",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('赔率')"
+  },
+  {
+    "pageName": "components_orders_SportsOrderTable",
+    "elementName": "预计可赢",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('预计可赢')"
+  },
+  {
+    "pageName": "components_orders_SportsOrderTable",
+    "elementName": "实际派彩",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('实际派彩')"
+  },
+  {
+    "pageName": "components_orders_SportsOrderTable",
+    "elementName": "状态",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('状态')"
+  },
+  {
+    "pageName": "components_orders_SportsOrderTable",
+    "elementName": "操作",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('操作')"
+  },
+  {
+    "pageName": "components_profile_AccountActionCard",
+    "elementName": "旧密码",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('旧密码')"
+  },
+  {
+    "pageName": "components_profile_AccountActionCard",
+    "elementName": "新密码",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('新密码')"
+  },
+  {
+    "pageName": "components_profile_AccountActionCard",
+    "elementName": "确认新密码",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('确认新密码')"
+  },
+  {
+    "pageName": "components_sports_MatchListPanel",
+    "elementName": "足球",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('足球')"
+  },
+  {
+    "pageName": "components_sports_MatchListPanel",
+    "elementName": "篮球",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('篮球')"
+  },
+  {
+    "pageName": "components_sports_MatchListPanel",
+    "elementName": "未开始",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('未开始')"
+  },
+  {
+    "pageName": "components_sports_MatchListPanel",
+    "elementName": "进行中",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('进行中')"
+  },
+  {
+    "pageName": "components_sports_MatchListPanel",
+    "elementName": "已结束",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('已结束')"
+  },
+  {
+    "pageName": "components_sports_ParlaySlip",
+    "elementName": "投注金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('投注金额')"
+  },
+  {
+    "pageName": "components_wallet_CryptoRechargePanel",
+    "elementName": "链类型 / 当前网络",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('链类型 / 当前网络')"
+  },
+  {
+    "pageName": "components_wallet_CryptoRechargePanel",
+    "elementName": "item.label",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('item.label')"
+  },
+  {
+    "pageName": "components_wallet_CryptoRechargePanel",
+    "elementName": "单号",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('单号')"
+  },
+  {
+    "pageName": "components_wallet_CryptoRechargePanel",
+    "elementName": "金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('金额')"
+  },
+  {
+    "pageName": "components_wallet_CryptoRechargePanel",
+    "elementName": "状态",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('状态')"
+  },
+  {
+    "pageName": "components_wallet_CryptoRechargePanel",
+    "elementName": "时间",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('时间')"
+  },
+  {
+    "pageName": "components_wallet_CryptoRechargePanel",
+    "elementName": "充值金额 (USDT)",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('充值金额 (USDT)')"
+  },
+  {
+    "pageName": "components_wallet_LedgerTable",
+    "elementName": "item.label",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('item.label')"
+  },
+  {
+    "pageName": "components_wallet_LedgerTable",
+    "elementName": "时间",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('时间')"
+  },
+  {
+    "pageName": "components_wallet_LedgerTable",
+    "elementName": "类型",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('类型')"
+  },
+  {
+    "pageName": "components_wallet_LedgerTable",
+    "elementName": "方向",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('方向')"
+  },
+  {
+    "pageName": "components_wallet_LedgerTable",
+    "elementName": "金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('金额')"
+  },
+  {
+    "pageName": "components_wallet_LedgerTable",
+    "elementName": "可用余额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('可用余额')"
+  },
+  {
+    "pageName": "components_wallet_LedgerTable",
+    "elementName": "业务单号",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('业务单号')"
+  },
+  {
+    "pageName": "components_wallet_LedgerTable",
+    "elementName": "备注",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('备注')"
+  },
+  {
+    "pageName": "components_wallet_RechargePanel",
+    "elementName": "支付渠道",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('支付渠道')"
+  },
+  {
+    "pageName": "components_wallet_RechargePanel",
+    "elementName": "channelLabel(channel)",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('channelLabel(channel)')"
+  },
+  {
+    "pageName": "components_wallet_RechargePanel",
+    "elementName": "充值金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('充值金额')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawHistoryTable",
+    "elementName": "item.label",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('item.label')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawHistoryTable",
+    "elementName": "提款单号",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('提款单号')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawHistoryTable",
+    "elementName": "链",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('链')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawHistoryTable",
+    "elementName": "金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('金额')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawHistoryTable",
+    "elementName": "手续费",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('手续费')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawHistoryTable",
+    "elementName": "实际到账",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('实际到账')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawHistoryTable",
+    "elementName": "状态",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('状态')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawHistoryTable",
+    "elementName": "创建时间",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('创建时间')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawPanel",
+    "elementName": "提款金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('提款金额')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawPanel",
+    "elementName": "银行卡",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('银行卡')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawPanel",
+    "elementName": "链类型",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('链类型')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawPanel",
+    "elementName": "item.label",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('item.label')"
+  },
+  {
+    "pageName": "components_wallet_WithdrawPanel",
+    "elementName": "USDT 地址",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('USDT 地址')"
+  },
+  {
+    "pageName": "views_agent_Agent",
+    "elementName": "Team 团队",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('Team 团队')"
+  },
+  {
+    "pageName": "views_agent_Agent",
+    "elementName": "Commission 佣金",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('Commission 佣金')"
+  },
+  {
+    "pageName": "views_agent_Agent",
+    "elementName": "Withdraw 提现",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('Withdraw 提现')"
+  },
+  {
+    "pageName": "Login",
+    "elementName": "账号",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('账号')"
+  },
+  {
+    "pageName": "Login",
+    "elementName": "密码",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('密码')"
+  },
+  {
+    "pageName": "Register",
+    "elementName": "用户名",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('用户名')"
+  },
+  {
+    "pageName": "Register",
+    "elementName": "密码",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('密码')"
+  },
+  {
+    "pageName": "Register",
+    "elementName": "确认密码",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('确认密码')"
+  },
+  {
+    "pageName": "Register",
+    "elementName": "手机号（选填）",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('手机号（选填）')"
+  },
+  {
+    "pageName": "Register",
+    "elementName": "邀请码（选填）",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('邀请码（选填）')"
+  },
+  {
+    "pageName": "views_casino_BaccaratPlay",
+    "elementName": "投注金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('投注金额')"
+  },
+  {
+    "pageName": "views_casino_BlackjackPlay",
+    "elementName": "下注金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('下注金额')"
+  },
+  {
+    "pageName": "views_casino_DragonTigerPlay",
+    "elementName": "每注金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('每注金额')"
+  },
+  {
+    "pageName": "views_casino_ReelSlot",
+    "elementName": "下注金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('下注金额')"
+  },
+  {
+    "pageName": "views_casino_RoulettePlay",
+    "elementName": "每注金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('每注金额')"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "普通投注",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('普通投注')"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "注数",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('注数')"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "倍数",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('倍数')"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "预计金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('预计金额')"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "包号投注",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('包号投注')"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "追号投注",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('追号投注')"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "追号期数",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('追号期数')"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "中奖停追",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('中奖停追')"
+  },
+  {
+    "pageName": "Lottery",
+    "elementName": "每期金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('每期金额')"
+  },
+  {
+    "pageName": "Orders",
+    "elementName": "体育注单",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('体育注单')"
+  },
+  {
+    "pageName": "Orders",
+    "elementName": "娱乐场注单",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('娱乐场注单')"
+  },
+  {
+    "pageName": "Orders",
+    "elementName": "彩票注单",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('彩票注单')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "返水报表",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('返水报表')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "活跃会员报表",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('活跃会员报表')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "第三方游戏报表",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('第三方游戏报表')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "o.label",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('o.label')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "产品类型",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('产品类型')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "日期",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('日期')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "投注金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('投注金额')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "有效投注",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('有效投注')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "返水比例",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('返水比例')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "应返水",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('应返水')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "已发放",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('已发放')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "待发放",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('待发放')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "新增会员",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('新增会员')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "活跃会员",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('活跃会员')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "首充人数",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('首充人数')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "投注人数",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('投注人数')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "充值人数",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('充值人数')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "总充值",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('总充值')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "总提现",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('总提现')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "总投注",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('总投注')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "总输赢",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('总输赢')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "平台",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('平台')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "分类",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('分类')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "游戏名称",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('游戏名称')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "注单号",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('注单号')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "投注",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('投注')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "输赢",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('输赢')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "返水",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('返水')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "状态",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('状态')"
+  },
+  {
+    "pageName": "views_profile_report_index",
+    "elementName": "游戏时间",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('游戏时间')"
+  },
+  {
+    "pageName": "views_promotions_Promotions",
+    "elementName": "活动",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('活动')"
+  },
+  {
+    "pageName": "views_promotions_Promotions",
+    "elementName": "奖励金额",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('奖励金额')"
+  },
+  {
+    "pageName": "views_promotions_Promotions",
+    "elementName": "状态",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('状态')"
+  },
+  {
+    "pageName": "views_promotions_Promotions",
+    "elementName": "时间",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('时间')"
+  },
+  {
+    "pageName": "views_vip_VipClub",
+    "elementName": "来源",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('来源')"
+  },
+  {
+    "pageName": "views_vip_VipClub",
+    "elementName": "今日",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('今日')"
+  },
+  {
+    "pageName": "views_vip_VipClub",
+    "elementName": "累计",
+    "elementType": "form-label",
+    "locatorMethod": "getByLabel",
+    "locator": "getByLabel('累计')"
+  }
+]

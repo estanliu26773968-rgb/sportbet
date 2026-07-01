@@ -1,0 +1,47 @@
+[
+  {
+    "label": "首页",
+    "path": "/",
+    "type": "side-menu"
+  },
+  {
+    "label": "体育赛事",
+    "path": "/sports",
+    "type": "side-menu"
+  },
+  {
+    "label": "彩票",
+    "path": "/lottery",
+    "type": "side-menu"
+  },
+  {
+    "label": "钱包",
+    "path": "/wallet",
+    "type": "side-menu"
+  },
+  {
+    "label": "注单",
+    "path": "/orders",
+    "type": "side-menu"
+  },
+  {
+    "label": "个人中心",
+    "path": "/profile",
+    "type": "side-menu"
+  },
+  {
+    "label": "体育",
+    "path": "/sports",
+    "type": "header-nav"
+  },
+  {
+    "label": "娱乐场",
+    "path": "/casino",
+    "type": "header-nav"
+  },
+  {
+    "label": "钱包",
+    "path": "/wallet",
+    "type": "header-nav"
+  }
+]

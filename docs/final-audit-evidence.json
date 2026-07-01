@@ -1,0 +1,102 @@
+{
+  "timestamp": "2026-06-19T20:46:49.219494",
+  "features": {},
+  "scenarios": {
+    "s1_concurrent_50": {
+      "pass": false,
+      "error": "'int' object is not subscriptable"
+    },
+    "s2_idempotent_concurrent": {
+      "pass": false,
+      "error": "'int' object is not subscriptable"
+    },
+    "s3_market_limit": {
+      "market_max_exposure": 1000,
+      "api_codes": [
+        4003
+      ],
+      "pass": true,
+      "last_response": 4003
+    },
+    "s4_scheduler_ttl": {
+      "pass": false,
+      "error": "no RESERVED row"
+    }
+  },
+  "compile": {},
+  "db_baseline": {
+    "exposure_reservation": 63,
+    "risk_case": 0,
+    "risk_reconcile_log": 0,
+    "tables_exposure": [
+      "exposure_limit_config",
+      "exposure_reservation",
+      "market_exposure",
+      "parlay_exposure",
+      "risk_exposure_report",
+      "user_exposure"
+    ],
+    "tables_risk": [
+      "risk_blacklist",
+      "risk_case",
+      "risk_decision_log",
+      "risk_exposure_report",
+      "risk_reconcile_log",
+      "risk_rule",
+      "risk_score_record"
+    ]
+  },
+  "prometheus": {
+    "status": 401,
+    "sample": "{\"code\":2001,\"message\":\"未登录或Token过期\",\"data\":null}"
+  },
+  "admin_rules_unauth": {
+    "status": 401,
+    "body": "{\"code\":2001,\"message\":\"未登录或Token过期\",\"data\":null}"
+  },
+  "redis": {
+    "market_exposure": {
+      "market:exposure:1:500022": "hash:{\"reserved\": \"183\", \"current\": \"0\", \"version\": \"0\", \"max\": \"500000.0000\"}",
+      "market:exposure:1:50003": "hash:{\"reserved\": \"4883\", \"current\": \"0\", \"version\": \"0\", \"max\": \"500000.0000\"}"
+    },
+    "exposure_idempotent_count": 97
+  },
+  "db_latest": {
+    "exposure_reservation": [
+      {
+        "reservation_no": "EXP1781873193092",
+        "state": "COMMITTED",
+        "release_reason": null,
+        "total_liability": "25.0000"
+      },
+      {
+        "reservation_no": "EXP1781873192801",
+        "state": "RELEASED",
+        "release_reason": "FREEZE_FAILED",
+        "total_liability": "50.0000"
+      },
+      {
+        "reservation_no": "EXP1781873192789",
+        "state": "RELEASED",
+        "release_reason": "FREEZE_FAILED",
+        "total_liability": "50.0000"
+      }
+    ],
+    "market_exposure": [
+      {
+        "odds_id": 500022,
+        "current_exposure": "0.0000",
+        "reserved_exposure": "183.0000",
+        "max_exposure": "500000.0000"
+      },
+      {
+        "odds_id": 50003,
+        "current_exposure": "0.0000",
+        "reserved_exposure": "4883.0000",
+        "max_exposure": "500000.0000"
+      }
+    ],
+    "risk_case": [],
+    "risk_reconcile_log": []
+  }
+}

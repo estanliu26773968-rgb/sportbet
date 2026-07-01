@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.agent.mapper.CommissionRecordMapper">
+
+    <select id="selectByCommissionNo" resultType="com.sportbet.agent.domain.entity.CommissionRecord">
+        SELECT * FROM commission_record WHERE commission_no = #{commissionNo}
+    </select>
+
+    <select id="selectBySourceAndAgent" resultType="com.sportbet.agent.domain.entity.CommissionRecord">
+        SELECT * FROM commission_record
+        WHERE source_order_no = #{sourceOrderNo} AND agent_id = #{agentId}
+    </select>
+
+</mapper>

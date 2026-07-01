@@ -1,0 +1,67 @@
+api:
+
+  base_url: "http://localhost:8080"
+
+  timeout: 30
+
+  max_retries: 3
+
+  retry_backoff: 0.5
+
+
+
+db:
+
+  host: "localhost"
+
+  port: 3308
+
+  user: "sportbet"
+
+  password: "sportbet123"
+
+  database: "sportbet"
+
+  charset: "utf8mb4"
+
+
+
+secrets:
+
+  merchant_no: "MCH_ALIPAY"
+
+  payment_api_key: "sportbet-alipay-secret-key"
+
+  crypto_api_key: "sportbet-crypto-callback-secret"
+
+  sportsbook_api_key: "sportbet-sportsbook-result-secret"
+
+  casino_api_key: "sportbet-casino-result-secret"
+
+  slot_api_key: "sportbet-slot-result-secret"
+
+  lottery_api_key: "sportbet-lottery-result-secret"
+
+
+
+async_wait:
+
+  default_timeout: 15
+
+  default_interval: 0.5
+
+  settlement_timeout: 45
+
+
+
+paths:
+
+  cases_dir: "data/cases"
+
+  fixtures_dir: "data/fixtures"
+
+  fixtures_defaults: "data/fixtures/test_defaults.yaml"
+
+  seed_sql: "db/seeds/seed-smoke-data.sql"
+
+

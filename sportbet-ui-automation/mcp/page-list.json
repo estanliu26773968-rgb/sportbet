@@ -1,0 +1,56 @@
+[
+  {
+    "route": "/login",
+    "name": "Login",
+    "component": "views/auth/Login.vue",
+    "auth": false
+  },
+  {
+    "route": "/register",
+    "name": "Register",
+    "component": "views/auth/Register.vue",
+    "auth": false
+  },
+  {
+    "route": "/",
+    "name": "Home",
+    "component": "views/Home.vue",
+    "auth": true
+  },
+  {
+    "route": "/sports",
+    "name": "Sports",
+    "component": "views/Sports.vue",
+    "auth": true
+  },
+  {
+    "route": "/lottery",
+    "name": "Lottery",
+    "component": "views/lottery/LotteryCenter.vue",
+    "auth": true
+  },
+  {
+    "route": "/wallet",
+    "name": "Wallet",
+    "component": "views/Wallet.vue",
+    "auth": true
+  },
+  {
+    "route": "/orders",
+    "name": "Orders",
+    "component": "views/Orders.vue",
+    "auth": true
+  },
+  {
+    "route": "/profile",
+    "name": "Profile",
+    "component": "views/profile/Profile.vue",
+    "auth": true
+  },
+  {
+    "route": "/pay/mock",
+    "name": "MockPay",
+    "component": "views/payment/MockPay.vue",
+    "auth": true
+  }
+]

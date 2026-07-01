@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.agent.mapper.AgentReportMapper">
+
+    <select id="selectByAgentAndDate" resultType="com.sportbet.agent.domain.entity.AgentReport">
+        SELECT * FROM agent_report WHERE agent_id = #{agentId} AND report_date = #{reportDate}
+    </select>
+
+    <select id="selectByAgentAndDateForUpdate" resultType="com.sportbet.agent.domain.entity.AgentReport">
+        SELECT * FROM agent_report WHERE agent_id = #{agentId} AND report_date = #{reportDate} FOR UPDATE
+    </select>
+
+</mapper>

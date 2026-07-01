@@ -1,0 +1,45 @@
+{
+  "annotations": {"list": []},
+  "title": "SportBet Exposure Dashboard",
+  "uid": "sportbet-exposure",
+  "panels": [
+    {
+      "type": "stat",
+      "title": "Market Exposure Current",
+      "targets": [{"expr": "market_exposure_current", "refId": "A"}],
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 0}
+    },
+    {
+      "type": "stat",
+      "title": "Market Exposure Reserved",
+      "targets": [{"expr": "market_exposure_reserved", "refId": "A"}],
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 0}
+    },
+    {
+      "type": "gauge",
+      "title": "Market Utilization",
+      "targets": [{"expr": "market_exposure_utilization", "refId": "A"}],
+      "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0}
+    },
+    {
+      "type": "stat",
+      "title": "User Exposure Current",
+      "targets": [{"expr": "user_exposure_current", "refId": "A"}],
+      "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0}
+    },
+    {
+      "type": "stat",
+      "title": "Risk Block Count (today)",
+      "targets": [{"expr": "risk_block_count", "refId": "A"}],
+      "gridPos": {"h": 4, "w": 6, "x": 0, "y": 4}
+    },
+    {
+      "type": "stat",
+      "title": "Risk Review Pending",
+      "targets": [{"expr": "risk_review_count", "refId": "A"}],
+      "gridPos": {"h": 4, "w": 6, "x": 6, "y": 4}
+    }
+  ],
+  "schemaVersion": 39,
+  "version": 1
+}

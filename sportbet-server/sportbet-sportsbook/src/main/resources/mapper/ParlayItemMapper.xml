@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.sportsbook.parlay.mapper.ParlayItemMapper">
+
+    <select id="selectByParlayOrderId" resultType="com.sportbet.sportsbook.parlay.domain.entity.ParlayItem">
+        SELECT * FROM sport_parlay_item
+        WHERE parlay_order_id = #{parlayOrderId}
+        ORDER BY leg_index ASC
+    </select>
+
+    <select id="selectUnsettledByMatchId" resultType="com.sportbet.sportsbook.parlay.domain.entity.ParlayItem">
+        SELECT pi.*
+        FROM sport_parlay_item pi
+        INNER JOIN sport_parlay_order po ON po.id = pi.parlay_order_id
+        WHERE pi.match_id = #{matchId}
+          AND po.status = 'ACCEPTED'
+          AND (pi.result IS NULL OR pi.result = '')
+        ORDER BY pi.created_at ASC
+    </select>
+
+</mapper>

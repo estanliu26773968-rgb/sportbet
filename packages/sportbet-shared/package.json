@@ -1,0 +1,23 @@
+{
+  "name": "@sportbet/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "SportBet shared business layer for web and uni-app",
+  "exports": {
+    ".": "./index.js",
+    "./platform": "./platform/index.js",
+    "./platform/uni": "./platform/uni.js",
+    "./platform/web": "./platform/web.js",
+    "./api/*": "./api/*.js",
+    "./consistency": "./consistency/index.js",
+    "./consistency/*": "./consistency/*.js",
+    "./stores/*": "./stores/*.js",
+    "./utils/*": "./utils/*.js",
+    "./websocket/*": "./websocket/*.js"
+  },
+  "dependencies": {
+    "axios": "^1.7.9",
+    "pinia": "^2.3.0"
+  }
+}

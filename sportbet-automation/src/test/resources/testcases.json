@@ -1,0 +1,832 @@
+{
+  "document": {
+    "title": "百家乐基础玩法 + Lucky6边注 测试用例",
+    "version": "1.0.0",
+    "scope": [
+      "BANKER",
+      "PLAYER",
+      "TIE",
+      "BANKER_PAIR",
+      "PLAYER_PAIR",
+      "LUCKY_6"
+    ],
+    "excluded": [
+      "ANY_PAIR",
+      "PERFECT_PAIR",
+      "SUPER_6",
+      "PANDA_8",
+      "DRAGON_BONUS",
+      "龙虎",
+      "轮盘",
+      "老虎机"
+    ],
+    "oddsReference": {
+      "BANKER": "1.95 (含本)",
+      "PLAYER": "2.00 (含本)",
+      "TIE": "9.00 (含本)",
+      "BANKER_PAIR": "12.00 (含本)",
+      "PLAYER_PAIR": "12.00 (含本)",
+      "LUCKY_6_2_CARD": "13.00 (含本, 利润12:1)",
+      "LUCKY_6_3_CARD": "21.00 (含本, 利润20:1)"
+    },
+    "stateMachine": {
+      "order": "PENDING → FROZEN(PLAYING) → SETTLED | CANCELLED",
+      "fund": "Outbox FREEZE → Wallet → Outbox/Ledger SETTLE"
+    },
+    "columns": [
+      "用例ID",
+      "模块",
+      "场景",
+      "前置条件",
+      "测试步骤",
+      "输入数据",
+      "预期结果",
+      "优先级"
+    ]
+  },
+  "groups": [
+    {
+      "groupId": "G01",
+      "groupName": "百家乐基础玩法测试用例",
+      "minimumCount": 15,
+      "actualCount": 18,
+      "cases": [
+        {
+          "用例ID": "BC-001",
+          "模块": "百家乐基础玩法",
+          "场景": "庄赢-仅庄主注派彩",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. GET /api/baccarat/round/{tableId} 获取roundId 2. POST /api/baccarat/bet 仅投庄 3. 等待局状态COMPLETE 4. GET /api/baccarat/orders/{orderNo} 5. 校验baccarat_round.result与settle_areas_json",
+          "输入数据": "tableId=70001; betAreas=[{area:BANKER,amount:100}]; idempotentKey=BC-001-{ts}; 通过Admin/测试桩注入debugSeed使庄7点闲5点庄赢",
+          "预期结果": "baccarat_round.result=BANKER; 庄区payout=195.0000(stake×1.95); settleResult=WIN; netAmount=95.0000; baccarat_bet_item(逻辑)/settle_areas_json仅BANKER hit=true; 订单状态PENDING→FROZEN→SETTLED",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "BC-002",
+          "模块": "百家乐基础玩法",
+          "场景": "闲赢-仅闲主注派彩",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 下注仅闲 2. 等局完成 3. 查订单与局结果",
+          "输入数据": "betAreas=[{area:PLAYER,amount:200}]; debugSeed复现闲8点庄3点",
+          "预期结果": "result=PLAYER; 闲区payout=400.0000(200×2.00); settleResult=WIN; netAmount=200.0000",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "BC-003",
+          "模块": "百家乐基础玩法",
+          "场景": "和局-仅和注全赢",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 下注仅和 2. 等局完成 3. 校验和注派彩",
+          "输入数据": "betAreas=[{area:TIE,amount:50}]; debugSeed复现双方8点和局",
+          "预期结果": "result=TIE; 和区payout=450.0000(50×9.00); settleResult=WIN; netAmount=400.0000",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "BC-004",
+          "模块": "百家乐基础玩法",
+          "场景": "庄赢-庄闲对赌庄赢闲输",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 同时投庄+闲各100 2. 等庄赢局完成 3. 分区域校验",
+          "输入数据": "betAreas=[{area:BANKER,amount:100},{area:PLAYER,amount:100}]; debugSeed庄赢",
+          "预期结果": "庄payout=195; 闲payout=0; totalPayout=195; netAmount=-5; settleResult=LOSE(总派彩<总注); 两区域独立结算互不影响",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "BC-005",
+          "模块": "百家乐基础玩法",
+          "场景": "和局-庄主注退本(PUSH)",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 仅投庄100 2. 和局完成 3. 校验PUSH逻辑",
+          "输入数据": "betAreas=[{area:BANKER,amount:100}]; debugSeed和局",
+          "预期结果": "庄区payout=100(退本); totalPayout=totalStake; settleResult=PUSH; netAmount=0; Ledger settleType=PUSH仅解冻不退额外盈利",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "BC-006",
+          "模块": "百家乐基础玩法",
+          "场景": "和局-闲主注退本(PUSH)",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 仅投闲 2. 和局 3. 校验",
+          "输入数据": "betAreas=[{area:PLAYER,amount:100}]; debugSeed和局",
+          "预期结果": "闲区payout=100; settleResult=PUSH; netAmount=0",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "BC-007",
+          "模块": "百家乐基础玩法",
+          "场景": "和局-庄闲主注均退本但对子不退",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 投庄+闲+庄对 2. 和局且庄对命中 3. 校验主注退本对子仍按规则结算",
+          "输入数据": "betAreas=[{area:BANKER,amount:100},{area:PLAYER,amount:100},{area:BANKER_PAIR,amount:20}]; debugSeed和局+庄对",
+          "预期结果": "庄/闲payout各100; 庄对payout=240(20×12); totalPayout=440; netAmount=220; settleResult=WIN; 和局不影响对子独立判定",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "BC-008",
+          "模块": "百家乐基础玩法",
+          "场景": "庄对命中-仅庄对边注",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 仅投庄对 2. 庄对出现 3. 校验",
+          "输入数据": "betAreas=[{area:BANKER_PAIR,amount:30}]; debugSeed庄前两张同点数",
+          "预期结果": "bankerPair=true; payout=360(30×12); settleResult=WIN",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "BC-009",
+          "模块": "百家乐基础玩法",
+          "场景": "闲对命中-仅闲对边注",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 仅投闲对 2. 闲对出现",
+          "输入数据": "betAreas=[{area:PLAYER_PAIR,amount:30}]; debugSeed闲对",
+          "预期结果": "playerPair=true; payout=360; settleResult=WIN",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "BC-010",
+          "模块": "百家乐基础玩法",
+          "场景": "双对-庄对+闲对同时命中",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 投庄对+闲对各50 2. 双对局完成",
+          "输入数据": "betAreas=[{area:BANKER_PAIR,amount:50},{area:PLAYER_PAIR,amount:50}]; debugSeed双对",
+          "预期结果": "两区均hit; payout各600; totalPayout=1200; netAmount=1100; settleResult=WIN",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "BC-011",
+          "模块": "百家乐基础玩法",
+          "场景": "庄对未命中-派彩为0",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 投庄对 2. 无对子局",
+          "输入数据": "betAreas=[{area:BANKER_PAIR,amount:100}]; debugSeed无对",
+          "预期结果": "payout=0; settleResult=LOSE; netAmount=-100",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "BC-012",
+          "模块": "百家乐基础玩法",
+          "场景": "闲对未命中",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 投闲对 2. 无闲对",
+          "输入数据": "betAreas=[{area:PLAYER_PAIR,amount:100}]",
+          "预期结果": "payout=0; settleResult=LOSE",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "BC-013",
+          "模块": "百家乐基础玩法",
+          "场景": "庄赢+庄对组合-主边注同时命中",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 庄100+庄对20 2. 庄赢且庄对",
+          "输入数据": "betAreas=[{area:BANKER,amount:100},{area:BANKER_PAIR,amount:20}]; debugSeed",
+          "预期结果": "庄payout=195; 庄对payout=240; totalPayout=435; netAmount=315; settleResult=WIN; settle_areas_json两区hit=true",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "BC-014",
+          "模块": "百家乐基础玩法",
+          "场景": "debugSeed可复现-连续两局庄赢结果一致",
+          "前置条件": "测试环境开启debugSeed；同一用户余额充足",
+          "测试步骤": "1. 使用debugSeed=20260612001下注庄 2. 记录round牌面/点数 3. 新局再次同seed下注 4. 对比两局baccarat_card_record与result",
+          "输入数据": "debugSeed=20260612001; betAreas=[{area:BANKER,amount:10}]×2局",
+          "预期结果": "两局bankerPoint/playerPoint/result/cards_json完全一致；服务端BaccaratRulesEngine结算结果一致；非前端计算",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "BC-015",
+          "模块": "百家乐基础玩法",
+          "场景": "自然9点庄赢-标准派彩",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 投庄 2. debugSeed庄自然9",
+          "输入数据": "betAreas=[{area:BANKER,amount:500}]; debugSeed庄自然9闲无补牌",
+          "预期结果": "result=BANKER; payout=975; 无第三张牌或符合补牌规则由引擎判定",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "BC-016",
+          "模块": "百家乐基础玩法",
+          "场景": "小数注额精度-四位小数结算",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 投庄100.1234 2. 庄赢结算",
+          "输入数据": "betAreas=[{area:BANKER,amount:100.1234}]",
+          "预期结果": "payout=195.2406(100.1234×1.95四舍五入4位); 全链路金额scale=4",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "BC-017",
+          "模块": "百家乐基础玩法",
+          "场景": "和注在和局外全输",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 投和50 2. 非和局",
+          "输入数据": "betAreas=[{area:TIE,amount:50}]; debugSeed庄/闲分出胜负",
+          "预期结果": "和区payout=0; settleResult=LOSE",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "BC-018",
+          "模块": "百家乐基础玩法",
+          "场景": "闲赢时庄注全输验证",
+          "前置条件": "用户已登录；钱包可用余额≥500 CNY；桌台70001处于BETTING；风控CASINO_BET放行",
+          "测试步骤": "1. 投庄200 2. 闲赢",
+          "输入数据": "betAreas=[{area:BANKER,amount:200}]; debugSeed闲赢",
+          "预期结果": "payout=0; settleResult=LOSE; netAmount=-200",
+          "优先级": "P1"
+        }
+      ]
+    },
+    {
+      "groupId": "G02",
+      "groupName": "Lucky6边注测试用例",
+      "minimumCount": 10,
+      "actualCount": 13,
+      "cases": [
+        {
+          "用例ID": "L6-001",
+          "模块": "Lucky6边注",
+          "场景": "2张牌庄6点赢-Lucky6命中12:1(含本13倍)",
+          "前置条件": "用户余额≥1000；桌台开放LUCKY_6限红10-200",
+          "测试步骤": "1. 投LUCKY_6 2. 等庄2张牌6点赢 3. 查settle_areas_json与round.lucky_six",
+          "输入数据": "betAreas=[{area:LUCKY_6,amount:100}]; debugSeed庄2张合计6点且庄赢",
+          "预期结果": "lucky_six=1; bankerCards=2; LUCKY_6 payout=1300.0000(100×13); hit=true; settleResult=WIN",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "L6-002",
+          "模块": "Lucky6边注",
+          "场景": "3张牌庄6点赢-Lucky6命中20:1(含本21倍)",
+          "前置条件": "用户余额≥1000；桌台开放LUCKY_6限红10-200",
+          "测试步骤": "1. 投LUCKY_6 2. 庄补第三张后6点赢",
+          "输入数据": "betAreas=[{area:LUCKY_6,amount:100}]; debugSeed庄3张6点赢",
+          "预期结果": "bankerCards=3; payout=2100.0000(100×21); hit=true; profit_odds_hint=12/20与配置一致",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "L6-003",
+          "模块": "Lucky6边注",
+          "场景": "庄6点但闲赢-Lucky6未中",
+          "前置条件": "用户余额≥1000；桌台开放LUCKY_6限红10-200",
+          "测试步骤": "1. 投LUCKY_6 2. 闲赢局",
+          "输入数据": "betAreas=[{area:LUCKY_6,amount:100}]; debugSeed闲赢庄6点",
+          "预期结果": "result=PLAYER; LUCKY_6 payout=0; hit=false; settleResult=LOSE",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "L6-004",
+          "模块": "Lucky6边注",
+          "场景": "庄赢但非6点-Lucky6未中",
+          "前置条件": "用户余额≥1000；桌台开放LUCKY_6限红10-200",
+          "测试步骤": "1. 投LUCKY_6 2. 庄7点赢",
+          "输入数据": "betAreas=[{area:LUCKY_6,amount:50}]; debugSeed庄7点赢",
+          "预期结果": "luckySix=false; payout=0",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "L6-005",
+          "模块": "Lucky6边注",
+          "场景": "和局-Lucky6未中",
+          "前置条件": "用户余额≥1000；桌台开放LUCKY_6限红10-200",
+          "测试步骤": "1. 投LUCKY_6 2. 和局",
+          "输入数据": "betAreas=[{area:LUCKY_6,amount:50}]; debugSeed和局",
+          "预期结果": "result=TIE; payout=0; Lucky6要求庄赢且庄点=6",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "L6-006",
+          "模块": "Lucky6边注",
+          "场景": "主注+边注组合-部分区域命中资金净额正确",
+          "前置条件": "用户余额≥1000；桌台开放LUCKY_6限红10-200",
+          "测试步骤": "1. 庄100+LUCKY_6 50+闲50 2. 2张牌Lucky6命中",
+          "输入数据": "betAreas=[{area:BANKER,amount:100},{area:LUCKY_6,amount:50},{area:PLAYER,amount:50}]; debugSeed2张Lucky6",
+          "预期结果": "庄payout=195; LUCKY_6 payout=650; 闲payout=0; totalPayout=845; totalStake=200; netAmount=645; settleResult=WIN; 各baccarat_bet_item独立payout汇总=订单win_amount",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "L6-007",
+          "模块": "Lucky6边注",
+          "场景": "仅投Lucky6不投主注",
+          "前置条件": "用户余额≥1000；桌台开放LUCKY_6限红10-200",
+          "测试步骤": "1. 仅LUCKY_6 2. 命中",
+          "输入数据": "betAreas=[{area:LUCKY_6,amount:200}]; debugSeed3张Lucky6",
+          "预期结果": "totalStake=200; payout=4200; netAmount=4000; 无主注不影响边注结算",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "L6-008",
+          "模块": "Lucky6边注",
+          "场景": "同局多用户Lucky6独立结算",
+          "前置条件": "用户A/B均已充值；同roundId",
+          "测试步骤": "1. A投LUCKY_6 100 B投LUCKY_6 50 2. 同局Lucky6命中 3. 分别查单",
+          "输入数据": "用户A/B各一订单; 同roundId; debugSeed Lucky6",
+          "预期结果": "A payout=1300或2100按牌数; B为一半比例; baccarat_settlement_record各一条; uk_baccarat_user_round不冲突",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "L6-009",
+          "模块": "Lucky6边注",
+          "场景": "debugSeed复现3张Lucky6牌局",
+          "前置条件": "测试环境debugSeed开启",
+          "测试步骤": "1. seed=20260612666下注 2. 记录cards_json 3. 重复同seed新局对比",
+          "输入数据": "debugSeed=20260612666; LUCKY_6 amount=10",
+          "预期结果": "两局bankerCards=3、bankerPoint=6、lucky_six=1一致; payout恒为210",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "L6-010",
+          "模块": "Lucky6边注",
+          "场景": "Lucky6限红下限边界",
+          "前置条件": "桌台LUCKY_6 min=10 max=200",
+          "测试步骤": "1. 投LUCKY_6=10 2. 成功冻结 3. 投LUCKY_6=9应拒绝",
+          "输入数据": "min: amount=10通过; amount=9",
+          "预期结果": "10: 下单成功Outbox FREEZE; 9: 返回AREA_LIMIT_EXCEEDED订单未创建",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "L6-011",
+          "模块": "Lucky6边注",
+          "场景": "Lucky6+庄对组合-边注互不干扰",
+          "前置条件": "用户余额≥1000；桌台开放LUCKY_6限红10-200",
+          "测试步骤": "1. LUCKY_6 50 + BANKER_PAIR 30 2. 仅Lucky6命中无庄对",
+          "输入数据": "betAreas=[{area:LUCKY_6,amount:50},{area:BANKER_PAIR,amount:30}]; debugSeed Lucky6无对",
+          "预期结果": "LUCKY_6 hit; BANKER_PAIR payout=0; 总netAmount按区域加总",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "L6-012",
+          "模块": "Lucky6边注",
+          "场景": "Lucky6上限200大额命中派彩",
+          "前置条件": "余额≥50000",
+          "测试步骤": "1. LUCKY_6=200 2. 3张Lucky6",
+          "输入数据": "amount=200; debugSeed 3-card Lucky6",
+          "预期结果": "payout=4200.0000; wallet可用余额增加netAmount; Ledger CASINO_SETTLE winAmount=4200",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "L6-013",
+          "模块": "Lucky6边注",
+          "场景": "Lucky6与和局主注共存-和局时Lucky6输主注退本",
+          "前置条件": "用户余额≥1000；桌台开放LUCKY_6限红10-200",
+          "测试步骤": "1. 庄100+TIE 20+LUCKY_6 30 2. 和局",
+          "输入数据": "betAreas=[{area:BANKER,amount:100},{area:TIE,amount:20},{area:LUCKY_6,amount:30}]; debugSeed和局",
+          "预期结果": "庄退本100; 和赢180; LUCKY_6=0; netAmount=150; 边注与主注同单同步SETTLED",
+          "优先级": "P1"
+        }
+      ]
+    },
+    {
+      "groupId": "G03",
+      "groupName": "资金链路测试用例",
+      "minimumCount": 10,
+      "actualCount": 13,
+      "cases": [
+        {
+          "用例ID": "FF-001",
+          "模块": "资金链路",
+          "场景": "下注成功-Outbox写入FREEZE事件",
+          "前置条件": "用户余额1000；风控放行",
+          "测试步骤": "1. POST /api/baccarat/bet 2. 查outbox_event表 3. 查fund_audit_trace",
+          "输入数据": "totalStake=300; orderNo前缀BB",
+          "预期结果": "outbox aggregate_type=BACCARAT_BET_ORDER; event_type=WALLET_FREEZE; payload含operation=FREEZE、idempotentKey=BACCARAT:FREEZE:{orderNo}、bizType=CASINO_BET; trace含BET_PLACED",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "FF-002",
+          "模块": "资金链路",
+          "场景": "Wallet冻结确认-订单PENDING→FROZEN(PLAYING)",
+          "前置条件": "订单已创建PENDING；Outbox已投递",
+          "测试步骤": "1. 等待wallet消费FREEZE 2. 查baccarat_bet_order.status 3. 查wallet_freeze_record",
+          "输入数据": "orderNo=BBxxx",
+          "预期结果": "MQ baccarat.wallet.confirm消费成功; status=1(FROZEN/PLAYING); freeze_ledger_id非空; 发布baccarat.bet(等同game.created语义)",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "FF-003",
+          "模块": "资金链路",
+          "场景": "庄赢结算-Ledger SETTLE入账正确",
+          "前置条件": "订单FROZEN；局COMPLETE",
+          "测试步骤": "1. 等结算 2. 查wallet_ledger 3. 对比订单netAmount",
+          "输入数据": "庄赢 stake=100 payout=195",
+          "预期结果": "wallet_ledger存在biz_order_no=orderNo; biz_type=CASINO_SETTLE; 可用余额变化=netAmount; settle_ledger_id回写订单",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "FF-004",
+          "模块": "资金链路",
+          "场景": "全输结算-仅解冻无额外派彩",
+          "前置条件": "订单含仅闲注；闲输",
+          "测试步骤": "1. 等结算 2. 查Ledger",
+          "输入数据": "stake=100 全输",
+          "预期结果": "settleType=LOSE; 无额外CREDIT; 冻结金额释放; win_amount=0; netAmount=-100",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "FF-005",
+          "模块": "资金链路",
+          "场景": "PUSH和局退本-资金净变动为0",
+          "前置条件": "庄注100和局",
+          "测试步骤": "1. 结算后查余额",
+          "输入数据": "PUSH stake=100",
+          "预期结果": "Ledger settleType=PUSH; 可用余额相对冻结前净变动0; settleResult=PUSH",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "FF-006",
+          "模块": "资金链路",
+          "场景": "Lucky6高额命中-SETTLE派彩入账",
+          "前置条件": "订单含LUCKY_6 100且3张命中",
+          "测试步骤": "1. 结算 2. 校验Ledger与余额",
+          "输入数据": "LUCKY_6 payout=2100 totalStake含其他",
+          "预期结果": "Ledger winAmount=totalPayout; 余额增量=netAmount; Outbox/直连Ledger idempotentKey=BACCARAT:SETTLE:{orderNo}幂等",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "FF-007",
+          "模块": "资金链路",
+          "场景": "Wallet余额与订单netAmount一致性",
+          "前置条件": "下注前后各查一次balance",
+          "测试步骤": "1. balanceBefore 2. 下注冻结 3. 结算后balanceAfter",
+          "输入数据": "任意有效订单",
+          "预期结果": "balanceAfter-balanceBefore=netAmount(考虑冻结期中间态); 误差<0.0001",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "FF-008",
+          "模块": "资金链路",
+          "场景": "Outbox SETTLE记录完整(结算路径)",
+          "前置条件": "已FROZEN订单完成局结算",
+          "测试步骤": "1. 查outbox或Ledger命令 2. 对账",
+          "输入数据": "已结算订单",
+          "预期结果": "存在CASINO_SETTLE记录; baccarat_settlement_record.status=1; uk_baccarat_settlement_order唯一",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "FF-009",
+          "模块": "资金链路",
+          "场景": "MQ baccarat.bet消费-下注确认事件",
+          "前置条件": "冻结确认后",
+          "测试步骤": "1. 监听队列baccarat.bet 2. 校验消息体",
+          "输入数据": "BET_PLACED事件",
+          "预期结果": "消息含userId/tableId/roundId/amount/bizNo; 消费成功无堆积",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "FF-010",
+          "模块": "资金链路",
+          "场景": "MQ baccarat.settlement-局结算广播",
+          "前置条件": "局COMPLETE后",
+          "测试步骤": "1. 监听baccarat.settlement 2. 校验",
+          "输入数据": "SETTLEMENT_DONE",
+          "预期结果": "含roundId/gameResult/totalBetAmount; 下游可消费(等同game.settled语义)",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "FF-011",
+          "模块": "资金链路",
+          "场景": "多区域部分赢-资金净额与分区加总一致",
+          "前置条件": "组合注部分命中",
+          "测试步骤": "1. 结算 2. sum(settle_areas_json.payout)-totalStake",
+          "输入数据": "BC-013或L6-006类组合",
+          "预期结果": "订单net_amount=sum(payout)-total_stake; win_amount=sum(payout); 各baccarat_bet_item payout与引擎一致",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "FF-012",
+          "模块": "资金链路",
+          "场景": "fund_audit_trace全链路可追溯",
+          "前置条件": "完整下注到结算",
+          "测试步骤": "1. 按orderNo/traceId查trace表",
+          "输入数据": "单笔订单",
+          "预期结果": "链路含BET_PLACED→BET_CONFIRMED→(结算阶段审计); traceId与Outbox remark.meta.traceId一致",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "FF-013",
+          "模块": "资金链路",
+          "场景": "冻结金额=订单total_stake",
+          "前置条件": "多区域下注",
+          "测试步骤": "1. 下单 2. 查freeze金额",
+          "输入数据": "BANKER 100+PLAYER 50+LUCKY_6 30",
+          "预期结果": "wallet冻结300; 与baccarat_order.total_stake一致",
+          "优先级": "P0"
+        }
+      ]
+    },
+    {
+      "groupId": "G04",
+      "groupName": "异常与风控测试用例",
+      "minimumCount": 10,
+      "actualCount": 16,
+      "cases": [
+        {
+          "用例ID": "EX-001",
+          "模块": "异常与风控",
+          "场景": "风控BLOCK拒绝下注-无订单无资金变动",
+          "前置条件": "配置RiskEngine对userId返回BLOCK",
+          "测试步骤": "1. POST /api/baccarat/bet 2. 查订单表与余额",
+          "输入数据": "bizType=CASINO_BET; amount=100",
+          "预期结果": "返回ACCOUNT_FROZEN/风控消息; 无baccarat_order记录; 无Outbox FREEZE; 余额不变",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "EX-002",
+          "模块": "异常与风控",
+          "场景": "风控FREEZE决策拒绝下注",
+          "前置条件": "风控返回FREEZE",
+          "测试步骤": "1. 下注 2. 校验",
+          "输入数据": "同EX-001",
+          "预期结果": "同BLOCK; 不创建订单",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "EX-003",
+          "模块": "异常与风控",
+          "场景": "幂等key重复-返回首次下单结果",
+          "前置条件": "已成功下单一次",
+          "测试步骤": "1. 相同idempotentKey再次POST /api/baccarat/bet 2. 对比响应",
+          "输入数据": "idempotentKey=BC-IDEM-001 重复",
+          "预期结果": "返回相同orderNo/roundNo/totalStake; 无重复订单; uk_baccarat_idem生效",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "EX-004",
+          "模块": "异常与风控",
+          "场景": "同局重复下注拒绝",
+          "前置条件": "本局已有一笔FROZEN/SETTLED订单",
+          "测试步骤": "1. 同roundId再次下注",
+          "输入数据": "同userId+roundId不同idempotentKey",
+          "预期结果": "返回DUPLICATE_OPERATION本局已下注; uk_baccarat_user_round",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "EX-005",
+          "模块": "异常与风控",
+          "场景": "Outbox FREEZE重试幂等-不重复冻结",
+          "前置条件": "模拟Outbox投递器重复publish同一FREEZE",
+          "测试步骤": "1. 触发重试 2. 查wallet_ledger与freeze_record",
+          "输入数据": "idempotentKey=BACCARAT:FREEZE:{orderNo}",
+          "预期结果": "Ledger仅一条FREEZE; 可用余额仅扣一次; 订单仍单次FROZEN",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "EX-006",
+          "模块": "异常与风控",
+          "场景": "Wallet确认MQ重复消费幂等",
+          "前置条件": "同一WalletConfirmedMessage投递两次",
+          "测试步骤": "1. 重复消费 2. 查订单状态与MQ消费表",
+          "输入数据": "messageId固定",
+          "预期结果": "订单保持FROZEN不重复更新; mq_idempotent已消费跳过; 不重复发baccarat.bet",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "EX-007",
+          "模块": "异常与风控",
+          "场景": "结算Ledger幂等-防双结双付",
+          "前置条件": "同一订单结算命令重复执行",
+          "测试步骤": "1. 重复BACCARAT:SETTLE 2. 查ledger与settlement_record",
+          "输入数据": "idempotentKey=BACCARAT:SETTLE:{orderNo}",
+          "预期结果": "仅一条CASINO_SETTLE; uk_baccarat_settlement_order防重复; 余额不双加",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "EX-008",
+          "模块": "异常与风控",
+          "场景": "余额不足-冻结失败订单取消",
+          "前置条件": "可用余额<totalStake",
+          "测试步骤": "1. 下注大额 2. 等wallet确认失败",
+          "输入数据": "totalStake=余额+1",
+          "预期结果": "订单status=CANCELLED(3); fund_audit_trace BET_CANCELLED; 无FROZEN; 不进入局结算",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "EX-009",
+          "模块": "异常与风控",
+          "场景": "并发多用户同局下注",
+          "前置条件": "10用户余额充足；同round BETTING",
+          "测试步骤": "1. JMeter/并发脚本同时下注 2. 等局结算",
+          "输入数据": "10用户各投庄100",
+          "预期结果": "10笔订单均PENDING→FROZEN→SETTLED; round.bettor_count=10; 无死锁; 各用户资金独立正确",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "EX-010",
+          "模块": "异常与风控",
+          "场景": "并发同用户双请求-幂等或互斥其一成功",
+          "前置条件": "同用户同局并发2个下注请求",
+          "测试步骤": "1. 相同或不同idempotentKey并发 2. 统计成功数",
+          "输入数据": "并发2请求",
+          "预期结果": "最终仅1笔有效订单; 另一返回幂等结果或DUPLICATE_OPERATION; 冻结总额不超过一笔",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "EX-011",
+          "模块": "异常与风控",
+          "场景": "下注截止后拒绝-局状态非BETTING",
+          "前置条件": "round.status=CLOSING/DEALING",
+          "测试步骤": "1. 倒计时结束后POST bet",
+          "输入数据": "任意betAreas",
+          "预期结果": "返回ORDER_STATUS_ERROR下注已截止; 无新订单",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "EX-012",
+          "模块": "异常与风控",
+          "场景": "桌台维护中拒绝下注",
+          "前置条件": "table.status=0维护",
+          "测试步骤": "1. POST bet",
+          "输入数据": "tableId维护桌",
+          "预期结果": "返回TABLE_CLOSED; 无订单",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "EX-013",
+          "模块": "异常与风控",
+          "场景": "部分成功资金一致性-组合注内部分区域超限整单失败",
+          "前置条件": "主注合法Lucky6超max",
+          "测试步骤": "1. 庄100+LUCKY_6=201(超max200) 2. 提交",
+          "输入数据": "BANKER 100 + LUCKY_6 201",
+          "预期结果": "整单拒绝AREA_LIMIT_EXCEEDED; 无订单无冻结; 余额不变; 不存在仅主注成功的部分资金状态",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "EX-014",
+          "模块": "异常与风控",
+          "场景": "结算时订单非FROZEN跳过-防异常双结",
+          "前置条件": "PENDING或CANCELLED订单存在",
+          "测试步骤": "1. 局结算扫描 2. 观察未冻结单",
+          "输入数据": "status=PENDING的订单",
+          "预期结果": "settleRoundOrders跳过非FROZEN; 不生成settlement_record; 资金无SETTLE",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "EX-015",
+          "模块": "异常与风控",
+          "场景": "MQ settlement重复消费不影响资金",
+          "前置条件": "重复投递SETTLEMENT_DONE",
+          "测试步骤": "1. 重复消费 2. 查资金",
+          "输入数据": "同roundId消息重复",
+          "预期结果": "下游幂等; 用户资金无二次变动",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "EX-016",
+          "模块": "异常与风控",
+          "场景": "取消订单路径-冻结失败后状态机终态",
+          "前置条件": "余额不足场景",
+          "测试步骤": "1. 下注 2. wallet失败确认",
+          "输入数据": "冻结失败",
+          "预期结果": "status=CANCELLED; 不进入SETTLED; MQ baccarat.game.created未发布或仅失败审计",
+          "优先级": "P1"
+        }
+      ]
+    },
+    {
+      "groupId": "G05",
+      "groupName": "充值提现支付链路",
+      "minimumCount": 6,
+      "actualCount": 6,
+      "cases": [
+        {
+          "用例ID": "PAY-001",
+          "模块": "支付",
+          "场景": "充值成功",
+          "前置条件": "用户已登录；余额为0",
+          "测试步骤": "1. POST /api/payment/deposit 2. 校验余额与ledger",
+          "输入数据": "amount=1000; currency=CNY; channel=BANK",
+          "预期结果": "status=SUCCESS; 余额=1000; recharge_order存在; wallet_ledger RECHARGE; event_outbox PAYMENT_SUCCESS",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "PAY-002",
+          "模块": "支付",
+          "场景": "提现成功",
+          "前置条件": "用户已登录；余额≥1000",
+          "测试步骤": "1. POST /api/payment/withdraw 2. 校验余额",
+          "输入数据": "amount=200",
+          "预期结果": "status=SUCCESS; 余额=800; withdraw_order存在",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "PAY-003",
+          "模块": "支付",
+          "场景": "余额不足提现失败",
+          "前置条件": "用户已登录；余额=100",
+          "测试步骤": "1. POST /api/payment/withdraw amount=500",
+          "输入数据": "amount=500",
+          "预期结果": "返回余额不足; 余额不变",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "PAY-004",
+          "模块": "支付",
+          "场景": "充值记录查询",
+          "前置条件": "用户已充值",
+          "测试步骤": "1. GET /api/payment/deposit/history",
+          "输入数据": "pageNum=1; pageSize=10",
+          "预期结果": "分页返回orderNo/amount/channel/status/createdAt",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "PAY-005",
+          "模块": "支付",
+          "场景": "提现记录查询",
+          "前置条件": "用户已提现",
+          "测试步骤": "1. GET /api/payment/withdraw/history",
+          "输入数据": "pageNum=1; pageSize=10",
+          "预期结果": "分页返回orderNo/amount/status/createdAt",
+          "优先级": "P1"
+        },
+        {
+          "用例ID": "PAY-006",
+          "模块": "支付",
+          "场景": "资金流水查询",
+          "前置条件": "用户已有充值流水",
+          "测试步骤": "1. GET /api/wallet/ledger/history",
+          "输入数据": "page=1; size=20",
+          "预期结果": "返回RECHARGE/WITHDRAW/CASINO_BET/CASINO_SETTLE类型流水",
+          "优先级": "P1"
+        }
+      ]
+    },
+    {
+      "groupId": "G06",
+      "groupName": "彩票生产链路",
+      "minimumCount": 6,
+      "actualCount": 6,
+      "cases": [
+        {
+          "用例ID": "LOT-001",
+          "模块": "彩票",
+          "场景": "单式下注异步冻结成功",
+          "前置条件": "用户已登录；余额≥100；有可售期号",
+          "测试步骤": "1. POST /api/lottery/bet 2. 等待冻结确认",
+          "输入数据": "SSQ单式1注",
+          "预期结果": "orderNo返回; status=FROZEN; wallet_ledger LOTTERY_BET; event_outbox WALLET_FREEZE",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "LOT-002",
+          "模块": "彩票",
+          "场景": "复式注数展开",
+          "前置条件": "用户余额≥200",
+          "测试步骤": "1. 红7+蓝1复式下注",
+          "输入数据": "betMode=2; betCount=7",
+          "预期结果": "lottery_bet_line=7; amount=14",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "LOT-003",
+          "模块": "彩票",
+          "场景": "停售后拒绝下注",
+          "前置条件": "期号已截止",
+          "测试步骤": "1. 对已截止期号下注",
+          "输入数据": "closed issue",
+          "预期结果": "返回错误; 无订单",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "LOT-004",
+          "模块": "彩票",
+          "场景": "余额不足",
+          "前置条件": "余额=1",
+          "测试步骤": "1. 下注2元",
+          "输入数据": "amount=2",
+          "预期结果": "余额不变",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "LOT-005",
+          "模块": "彩票",
+          "场景": "幂等重复提交",
+          "前置条件": "相同idempotentKey",
+          "测试步骤": "1. 连续提交2次",
+          "输入数据": "相同幂等键",
+          "预期结果": "仅1条订单",
+          "优先级": "P0"
+        },
+        {
+          "用例ID": "LOT-006",
+          "模块": "彩票",
+          "场景": "开奖回调并派奖",
+          "前置条件": "已下注并冻结",
+          "测试步骤": "1. POST /third/lottery/result 2. 等待结算",
+          "输入数据": "必中号码",
+          "预期结果": "lottery_settlement存在; 余额增加",
+          "优先级": "P0"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "totalCases": 72,
+    "byGroup": {
+      "百家乐基础玩法": 18,
+      "Lucky6边注": 13,
+      "资金链路": 13,
+      "异常与风控": 16,
+      "充值提现支付链路": 6,
+      "彩票生产链路": 6
+    },
+    "byPriority": {
+      "P0": 38,
+      "P1": 22
+    }
+  }
+}

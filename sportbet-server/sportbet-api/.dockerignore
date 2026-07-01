@@ -1,0 +1,9 @@
+src/
+target/**
+!target/sportbet-api-*.jar
+pom.xml
+.idea/
+*.iml
+.git/
+*.log
+logs/

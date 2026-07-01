@@ -1,0 +1,11 @@
+password: "Abc12345"
+recharge_amount: 100.0
+bet_stake: 10.0
+match_id: 50001
+odds_id: 50001
+odds_value: 2.15
+odds_version: 1
+table_id: 60001
+game_id: 70001
+lottery_issue: "2026001"
+lottery_numbers: "01,05,12,18,25,33|08"

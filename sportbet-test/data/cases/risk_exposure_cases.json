@@ -1,0 +1,19 @@
+[
+  {
+    "name": "exposure_reserve_and_commit",
+    "stake": 20,
+    "expectReservation": true,
+    "expectState": "COMMITTED"
+  },
+  {
+    "name": "exposure_ttl_release",
+    "simulate": "RESERVED_OVER_5MIN",
+    "expectState": "RELEASED",
+    "releaseReason": "TTL_EXPIRED"
+  },
+  {
+    "name": "settlement_release_exposure",
+    "settleResult": "WIN",
+    "expectCurrentExposureDecrease": true
+  }
+]

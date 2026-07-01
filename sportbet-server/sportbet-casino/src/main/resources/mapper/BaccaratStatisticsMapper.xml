@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.casino.baccarat.mapper.BaccaratStatisticsMapper">
+
+    <select id="selectByDateAndTable" resultType="com.sportbet.casino.baccarat.entity.BaccaratStatistics">
+        SELECT * FROM baccarat_statistics
+        WHERE tenant_id = #{tenantId}
+          AND stat_date = #{statDate}
+          AND ((#{tableId} IS NULL AND table_id IS NULL) OR table_id = #{tableId})
+        LIMIT 1
+    </select>
+
+    <select id="selectByDateRange" resultType="com.sportbet.casino.baccarat.entity.BaccaratStatistics">
+        SELECT * FROM baccarat_statistics
+        WHERE tenant_id = #{tenantId}
+          AND stat_date &gt;= #{startDate}
+          AND stat_date &lt;= #{endDate}
+        ORDER BY stat_date DESC, table_id ASC
+    </select>
+
+</mapper>

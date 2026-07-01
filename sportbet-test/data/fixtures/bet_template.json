@@ -1,0 +1,11 @@
+{
+  "betType": "PRE_MATCH",
+  "totalStake": 10.0,
+  "selections": [
+    {
+      "oddsId": 50001,
+      "oddsValue": 2.15,
+      "oddsVersion": 1
+    }
+  ]
+}

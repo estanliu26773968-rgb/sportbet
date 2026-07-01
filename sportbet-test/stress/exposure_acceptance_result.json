@@ -1,0 +1,92 @@
+{
+  "passed": [
+    "concurrent_10_stake_20",
+    "concurrent_50_stake_20"
+  ],
+  "violations": [
+    "idempotent: expected 1 reservation, got 0",
+    "idempotent_concurrent: expected 1, got 0"
+  ],
+  "warnings": [
+    "parlay: no exposure_reservation — 服务可能未部署 Exposure P1 代码"
+  ],
+  "sections": {
+    "env": {
+      "exposure_ddl": true,
+      "base_url": "http://localhost:8080",
+      "user_id": 2067952297115123713,
+      "username": "exp_d03272f9"
+    },
+    "pre_reconcile": {
+      "market_over_max": 0,
+      "user_over_max": 0,
+      "dup_idempotent": 0,
+      "stale_reserved": 0,
+      "cancelled_not_released": 0
+    },
+    "concurrent_10_stake_20": {
+      "requests": 10,
+      "api_success": 0,
+      "api_limit_rejected": 10,
+      "db_accepted_frozen": 0,
+      "wallet_balance": 100.0,
+      "reconcile": {
+        "market_over_max": 0,
+        "user_over_max": 0,
+        "dup_idempotent": 0,
+        "stale_reserved": 0,
+        "cancelled_not_released": 0
+      }
+    },
+    "concurrent_50_stake_20": {
+      "requests": 50,
+      "api_success": 0,
+      "api_limit_rejected": 50,
+      "db_accepted_frozen": 0,
+      "wallet_balance": 100.0,
+      "reconcile": {
+        "market_over_max": 0,
+        "user_over_max": 0,
+        "dup_idempotent": 0,
+        "stale_reserved": 0,
+        "cancelled_not_released": 0
+      }
+    },
+    "idempotent_sequential": {
+      "reservation_rows": 0,
+      "api_codes": [
+        4003,
+        4003,
+        4003,
+        4003,
+        4003,
+        4003,
+        4003,
+        4003,
+        4003,
+        4003
+      ]
+    },
+    "idempotent_concurrent": {
+      "reservation_rows": 0
+    },
+    "exposure_user_cap": {
+      "liability_per_bet": 50.0,
+      "bet1_code": 4003,
+      "bet2_code": 4003
+    },
+    "parlay_liability": {
+      "api_code": 4003,
+      "expected_liability": 183.0,
+      "db_liability": null,
+      "exposure_integrated": false
+    },
+    "post_reconcile": {
+      "market_over_max": 0,
+      "user_over_max": 0,
+      "dup_idempotent": 0,
+      "stale_reserved": 0,
+      "cancelled_not_released": 0
+    }
+  }
+}

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Arthur — 简历</title>
+<style>
+  @page { size: A4; margin: 16mm 20mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    font-size: 10.5pt;
+    color: #1a1a1a;
+    line-height: 1.45;
+    background: #fff;
+  }
+
+  /* 页眉：左对齐宋体层级（与 简历.pdf 一致） */
+  .header {
+    text-align: left;
+    margin-bottom: 9mm;
+  }
+  .header .name {
+    font-family: "SimSun", "STSong", "Times New Roman", Georgia, serif;
+    font-size: 20pt;
+    font-weight: bold;
+    color: #111;
+    letter-spacing: 1px;
+    margin-bottom: 2.5mm;
+  }
+  .header .contact {
+    font-family: "SimSun", "STSong", "Times New Roman", Georgia, serif;
+    font-size: 10pt;
+    color: #333;
+    margin-bottom: 1.5mm;
+  }
+  .header .meta {
+    font-family: "SimSun", "STSong", "Times New Roman", Georgia, serif;
+    font-size: 10pt;
+    color: #444;
+  }
+  .header .sep { margin: 0 3mm; color: #999; }
+
+  /* 章节标题 + 分隔线 */
+  .section { margin-bottom: 7mm; }
+  .section-title {
+    font-size: 9.5pt;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #111;
+    margin-bottom: 2mm;
+  }
+  .section-line {
+    border: none;
+    border-top: 0.6pt solid #111;
+    margin-bottom: 4mm;
+  }
+
+  /* 个人优势/能力 */
+  .skills ul {
+    padding-left: 4.5mm;
+    list-style-type: disc;
+  }
+  .skills li {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 1.5mm;
+    line-height: 1.45;
+    text-align: justify;
+  }
+  .skills li::marker { font-size: 7pt; }
+
+  /* 工作经历 */
+  .job { margin-bottom: 6mm; }
+  .job-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 1mm;
+  }
+  .job-header .company {
+    font-weight: bold;
+    font-size: 10.5pt;
+    color: #111;
+  }
+  .job-header .period {
+    font-size: 10pt;
+    color: #333;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-left: 4mm;
+  }
+  .job-role {
+    font-style: italic;
+    font-size: 10pt;
+    color: #444;
+    margin-bottom: 2.5mm;
+  }
+  .job-intro {
+    font-size: 10.5pt;
+    color: #333;
+    text-align: justify;
+    line-height: 1.45;
+    margin-bottom: 2.5mm;
+  }
+  .job-label {
+    font-weight: bold;
+    font-size: 10pt;
+    color: #111;
+    margin: 2mm 0 1.5mm 0;
+  }
+  .job ul {
+    padding-left: 4.5mm;
+    list-style-type: disc;
+  }
+  .job li {
+    font-size: 10.5pt;
+    color: #333;
+    margin-bottom: 1.5mm;
+    line-height: 1.45;
+    text-align: justify;
+  }
+  .job li::marker { font-size: 7pt; }
+  .job-result {
+    font-size: 10.5pt;
+    color: #333;
+    text-align: justify;
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="name">Arthur</div>
+  <div class="contact">liuarthur66@gmail.com<span class="sep">|</span>男<span class="sep">|</span>34 岁</div>
+  <div class="meta">本科<span class="sep">|</span>中国</div>
+</div>
+
+<div class="section skills">
+  <div class="section-title">个人优势</div>
+  <hr class="section-line">
+  <ul>
+        <li>具备博彩平台、CEX 交易所测试经验，熟悉玩法及业务流程；能独立完成功能测试、接口测试及回归测试，可针对项目需求提取测试点、设计用例并执行，持续跟进 Bug 跟踪及测试报告输出。</li>
+    <li>熟悉 Fiddler/Charles 抓包工具。</li>
+    <li>熟悉 Postman、JMeter 等工具进行接口及性能测试。</li>
+    <li>熟悉 SQL 常用语句，进行数据查询与校验。</li>
+    <li>熟悉 Linux 常用命令及操作，能进行日志查看、服务状态排查及环境部署。</li>
+    <li>熟悉 Python 语言，熟悉接口/UI 自动化框架与常用组件；熟悉 Git 及 Jenkins 代码合并与 CI 集成。</li>
+    <li>熟悉 AI 工具，可运用 AI 提升测试业务效率。</li>
+  </ul>
+</div>
+
+<div class="section">
+  <div class="section-title">工作经历</div>
+  <hr class="section-line">
+    <div class="job">
+    <div class="job-header">
+      <span class="company">尤科网络技术有限公司</span>
+      <span class="period">2020.09 – 2022.01</span>
+    </div>
+    <div class="job-role">软件测试工程师 · 综合体育与彩票平台</div>
+    <div class="job-label">项目介绍</div>
+    <p class="job-intro">项目为博彩综合平台，包含足球、篮球等体育赛事投注，以及彩票、追号、派奖等业务功能。涉及实时赔率展示、滚球盘口刷新、注单结算、钱包充值提现等。</p>
+    <div class="job-label">工作职责</div>
+    <ul>
+      <li>负责体育赛事投注（赛前/滚球）、彩票（开奖/派奖/追号）及资金管理等业务模块测试，参与需求评审、测试用例设计、功能测试及版本回归工作。</li>
+      <li>负责用户角色及代理层级相关业务测试，验证不同角色在投注、数据查看、佣金结算及权限控制等场景下的业务逻辑正确性，确保各层级账户的数据统计及收益结算准确。</li>
+      <li>负责活动板块相关功能测试，含活动达标判定、奖励领取与发放、流水稽核及提款审核等；针对不同活动规则，重点验证指定游戏类型、有效投注额统计及流水累计逻辑，确保活动奖励与提款条件计算准确。</li>
+      <li>使用 Fiddler、Postman、JMeter 等工具进行抓包与接口调试，针对异常数据、弱网、重复提交、多端并发登录、第三方数据等场景开展测试，验证赔率展示、赛事数据同步、注单结算等业务逻辑及系统稳定性。</li>
+      <li>使用禅道/Jira 跟踪缺陷，协同开发及产品定位问题，完成版本回归及上线验收。</li>
+    </ul>
+  </div>
+
+  <div class="job">
+    <div class="job-header">
+      <span class="company">BI科技有限公司</span>
+      <span class="period">2022.03 – 2025.10</span>
+    </div>
+    <div class="job-role">软件测试工程师 · ADX 数字资产交易平台</div>
+    <div class="job-label">项目介绍</div>
+    <p class="job-intro">ADX 系统基于 B/S 架构的高并发数字资产交易系统，核心提供币币交易、合约交易及法币交易服务。系统支撑 7×24 小时高频业务，保障资金流转的实时性、合规性与资产安全性。</p>
+    <div class="job-label">工作职责</div>
+    <ul>
+      <li>负责合约交易（U 本位/币本位）功能与接口测试，覆盖开仓、平仓、市价/限价单、撤单、杠杆调整及资金费率结算；重点验证下单、撤单、部分成交等场景下订单状态及余额、持仓、流水数据，确保资金一致性。</li>
+      <li>协同开发及产品定位问题并推进修复；参与版本提测、回归测试及上线验证，保障版本按计划交付。</li>
+      <li>参与团队测试任务及模块协作，主要负责合约交易模块，同时配合币币交易、账户划转及资金对账等业务测试，保障核心交易链路稳定运行。</li>
+    </ul>
+  </div>
+</div>
+
+</body>
+</html>

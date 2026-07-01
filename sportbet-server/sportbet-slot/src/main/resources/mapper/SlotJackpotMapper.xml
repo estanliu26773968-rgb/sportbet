@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.slot.mapper.SlotJackpotMapper">
+
+    <select id="selectBySpinId" resultType="com.sportbet.slot.domain.entity.SlotJackpot">
+        SELECT * FROM jackpot_record WHERE spin_id = #{spinId}
+    </select>
+
+</mapper>

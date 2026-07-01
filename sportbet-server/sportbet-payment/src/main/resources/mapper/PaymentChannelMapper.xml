@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.payment.mapper.PaymentChannelMapper">
+
+    <select id="selectByChannelCode" resultType="com.sportbet.payment.domain.entity.PaymentChannel">
+        SELECT * FROM payment_channel WHERE channel_code = #{channelCode} LIMIT 1
+    </select>
+
+    <select id="selectByMerchantId" resultType="com.sportbet.payment.domain.entity.PaymentChannel">
+        SELECT * FROM payment_channel WHERE merchant_id = #{merchantId} LIMIT 1
+    </select>
+
+    <select id="selectEnabledInboundChannels" resultType="com.sportbet.payment.domain.entity.PaymentChannel">
+        SELECT * FROM payment_channel
+        WHERE status = 1
+          AND direction IN ('IN', 'BOTH')
+        ORDER BY channel_code
+    </select>
+
+</mapper>

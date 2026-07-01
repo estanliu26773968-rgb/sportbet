@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.operation.mapper.ThirdGameBetOrderMapper">
+
+    <select id="summarize" resultType="com.sportbet.operation.domain.vo.ThirdGameBetSummaryVO">
+        SELECT
+            COALESCE(SUM(bet_amount), 0) AS totalBetAmount,
+            COALESCE(SUM(valid_bet_amount), 0) AS totalValidBet,
+            COALESCE(SUM(win_loss_amount), 0) AS totalWinLoss,
+            COALESCE(SUM(rebate_amount), 0) AS totalRebate,
+            COUNT(DISTINCT user_id) AS totalUsers
+        FROM third_game_bet_order
+        WHERE 1 = 1
+        <if test="q.userId != null">AND user_id = #{q.userId}</if>
+        <if test="q.username != null and q.username != ''">AND username LIKE CONCAT('%', #{q.username}, '%')</if>
+        <if test="q.orderNo != null and q.orderNo != ''">AND order_no = #{q.orderNo}</if>
+        <if test="q.gamePlatform != null and q.gamePlatform != ''">AND game_platform = #{q.gamePlatform}</if>
+        <if test="q.orderStatus != null and q.orderStatus != ''">AND order_status = #{q.orderStatus}</if>
+        <if test="q.startTime != null and q.startTime != ''">AND bet_time &gt;= #{q.startTime}</if>
+        <if test="q.endTime != null and q.endTime != ''">AND bet_time &lt;= #{q.endTime}</if>
+    </select>
+
+</mapper>

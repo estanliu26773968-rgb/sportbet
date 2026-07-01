@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.casino.mapper.CasinoBetOrderMapper">
+
+    <select id="selectByOrderNo" resultType="com.sportbet.casino.domain.entity.CasinoBetOrder">
+        SELECT * FROM casino_bet_order WHERE order_no = #{orderNo}
+    </select>
+
+    <select id="selectByOrderNoForUpdate" resultType="com.sportbet.casino.domain.entity.CasinoBetOrder">
+        SELECT * FROM casino_bet_order WHERE order_no = #{orderNo} FOR UPDATE
+    </select>
+
+    <select id="selectUnsettledByTableAndRound" resultType="com.sportbet.casino.domain.entity.CasinoBetOrder">
+        SELECT * FROM casino_bet_order
+        WHERE table_id = #{tableId} AND round_no = #{roundNo} AND status = 1
+        ORDER BY created_at ASC
+    </select>
+
+    <select id="selectByUserTableRound" resultType="com.sportbet.casino.domain.entity.CasinoBetOrder">
+        SELECT * FROM casino_bet_order
+        WHERE user_id = #{userId} AND table_id = #{tableId} AND round_no = #{roundNo}
+        LIMIT 1
+    </select>
+
+</mapper>

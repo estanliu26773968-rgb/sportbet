@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.slot.mapper.SlotSpinRecordMapper">
+
+    <select id="selectBySpinNo" resultType="com.sportbet.slot.domain.entity.SlotSpinRecord">
+        SELECT * FROM slot_spin_record WHERE spin_no = #{spinNo}
+    </select>
+
+    <select id="selectBySpinNoForUpdate" resultType="com.sportbet.slot.domain.entity.SlotSpinRecord">
+        SELECT * FROM slot_spin_record WHERE spin_no = #{spinNo} FOR UPDATE
+    </select>
+
+    <select id="selectByProviderTxId" resultType="com.sportbet.slot.domain.entity.SlotSpinRecord">
+        SELECT * FROM slot_spin_record WHERE provider_transaction_id = #{providerTransactionId}
+    </select>
+
+</mapper>

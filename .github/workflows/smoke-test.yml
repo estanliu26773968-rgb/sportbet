@@ -1,0 +1,134 @@
+name: Smoke Test (Phase 1-9)
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * *'
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Maven package
+        working-directory: sportbet-server
+        run: mvn -B clean package -DskipTests -pl sportbet-api -am
+
+      - name: Build API image
+        run: docker build -f deploy/docker/Dockerfile -t sportbet-api:smoke .
+
+      - name: Start infrastructure
+        working-directory: deploy
+        run: docker compose up -d mysql redis rabbitmq
+
+      - name: Wait for MySQL
+        run: |
+          for i in $(seq 1 60); do
+            docker exec sportbet-mysql mysqladmin ping -h 127.0.0.1 -uroot -proot123 --silent && exit 0
+            sleep 5
+          done
+          echo "MySQL not ready" && exit 1
+
+      - name: Seed smoke sports data
+        run: |
+          docker exec -i sportbet-mysql mysql -usportbet -psportbet123 sportbet \
+            < sportbet-test/db/seeds/seed-smoke-data.sql
+
+      - name: Run API container
+        run: |
+          docker run -d --name sportbet-api-smoke \
+            --network sportbet_sportbet-net \
+            -p 8080:8080 \
+            -e SPRING_PROFILES_ACTIVE=docker \
+            sportbet-api:smoke
+
+      - name: Wait for API health
+        run: |
+          for i in $(seq 1 40); do
+            if curl -sf http://localhost:8080/api/health; then
+              echo "Health OK"
+              exit 0
+            fi
+            sleep 5
+          done
+          docker logs sportbet-api-smoke
+          exit 1
+
+      - name: Install mysql client
+        run: sudo apt-get update && sudo apt-get install -y mysql-client
+
+      - name: Run financial audit
+        if: success()
+        env:
+          API_BASE_URL: http://localhost:8080
+          MYSQL_HOST: 127.0.0.1
+          MYSQL_PORT: 3308
+          MYSQL_USER: sportbet
+          MYSQL_PASSWORD: sportbet123
+          MYSQL_DATABASE: sportbet
+        run: node scripts/financial-audit.mjs
+
+      - name: Run MQ idempotency test
+        if: success()
+        env:
+          API_BASE_URL: http://localhost:8080
+          MYSQL_HOST: 127.0.0.1
+          MYSQL_PORT: 3308
+        run: node scripts/mq-idempotency-test.mjs
+
+      - name: Run Phase 1-9 smoke test
+        env:
+          API_BASE_URL: http://localhost:8080
+          MYSQL_HOST: 127.0.0.1
+          MYSQL_PORT: 3308
+          MYSQL_USER: sportbet
+          MYSQL_PASSWORD: sportbet123
+          MYSQL_DATABASE: sportbet
+          SMOKE_POLL_TIMEOUT_MS: 20000
+        run: node scripts/smoke-test-phase1-9.mjs
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: audit-reports
+          path: |
+            docs/smoke-test-report.json
+            docs/reconciliation_report.json
+            docs/mq-idempotency-report.json
+
+      - name: Dump logs on failure
+        if: failure()
+        run: |
+          docker logs sportbet-api-smoke || true
+          docker exec sportbet-mysql mysql -usportbet -psportbet123 sportbet \
+            -e "SELECT status,COUNT(1) cnt FROM event_outbox GROUP BY status;" || true
+          docker exec sportbet-mysql mysql -usportbet -psportbet123 sportbet \
+            -e "SELECT queue_name,status,COUNT(1) cnt FROM mq_consume_log GROUP BY queue_name,status LIMIT 20;" || true
+
+      - name: Cleanup
+        if: always()
+        run: |
+          docker rm -f sportbet-api-smoke || true
+          docker compose -f deploy/docker-compose.yml down -v || true

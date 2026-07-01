@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.lottery.mapper.LotteryDrawResultMapper">
+
+    <select id="selectByCallbackId" resultType="com.sportbet.lottery.domain.entity.LotteryDrawResult">
+        SELECT * FROM lottery_result WHERE callback_id = #{callbackId} LIMIT 1
+    </select>
+
+</mapper>

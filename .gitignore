@@ -1,0 +1,47 @@
+# IDE
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# Build
+target/
+build/
+out/
+*.class
+*.jar
+*.war
+!**/src/main/**
+!**/src/test/**
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
+*.local.yml
+
+# Maven
+pom.xml.tag
+pom.xml.releaseBackup
+release.properties
+
+# Node
+node_modules/
+dist/
+.npm/
+# Python / 测试
+__pycache__/
+.pytest_cache/
+.venv/
+# 可选：大文件/本地文档（按需）
+# *.png
+# *.docx
+# reports/

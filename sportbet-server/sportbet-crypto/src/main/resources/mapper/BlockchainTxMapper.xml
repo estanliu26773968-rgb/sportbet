@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.crypto.mapper.BlockchainTxMapper">
+
+    <select id="selectByTxHash" resultType="com.sportbet.crypto.domain.entity.BlockchainTx">
+        SELECT * FROM blockchain_tx WHERE tx_hash = #{txHash} LIMIT 1
+    </select>
+
+</mapper>

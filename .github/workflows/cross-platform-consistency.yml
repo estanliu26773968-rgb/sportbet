@@ -1,0 +1,163 @@
+name: Cross-Platform Consistency
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+  workflow_dispatch:
+
+env:
+  GIT_COMMIT: ${{ github.sha }}
+  BUILD_VERSION: 1.0.0-SNAPSHOT
+  CONSISTENCY_SSOT_MODE: strict
+  CI: true
+
+jobs:
+  consistency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    services:
+      mysql:
+        image: mysql:8.0.36
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: sportbet
+          MYSQL_USER: sportbet
+          MYSQL_PASSWORD: sportbet123
+        ports:
+          - 3308:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+      redis:
+        image: redis:7.2.4-alpine
+        ports:
+          - 6530:6379
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: npm
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Install frontend deps
+        run: npm install --workspace=@sportbet/shared --workspace=sportbet-app
+
+      - name: Build backend (Maven lock)
+        working-directory: sportbet-server
+        run: |
+          mvn -B -pl sportbet-api -am package -DskipTests \
+            -Dgit.commit.id=${{ github.sha }} \
+            -Dsportbet.snapshot.build-version=${{ env.BUILD_VERSION }}+${{ github.run_number }}
+
+      - name: Start backend
+        working-directory: sportbet-server
+        env:
+          SPRING_PROFILES_ACTIVE: docker
+          SPORTBET_MYSQL_PORT: 3308
+          SPORTBET_REDIS_PORT: 6530
+          GIT_COMMIT: ${{ github.sha }}
+          BUILD_VERSION: ${{ env.BUILD_VERSION }}+${{ github.run_number }}
+        run: |
+          java -jar sportbet-api/target/sportbet-api-*.jar &
+          echo $! > backend.pid
+          echo "Waiting for SSOT health gate..."
+          for i in $(seq 1 60); do
+            HEALTH=$(curl -sf http://localhost:8080/api/snapshot/health || true)
+            if echo "$HEALTH" | grep -q '"ssotReady":true'; then
+              echo "$HEALTH"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Snapshot health gate timeout"
+          exit 1
+
+      - name: Verify snapshot build lock
+        run: |
+          HEALTH=$(curl -sf http://localhost:8080/api/snapshot/health)
+          echo "$HEALTH"
+          echo "$HEALTH" | grep -q '"schemaVersion":"1.1"'
+          echo "$HEALTH" | grep -q '"gitCommit":"${{ github.sha }}"'
+
+      - name: APP smoke test
+        run: npm run test:app:smoke
+
+      - name: Cross-platform consistency (SSOT strict)
+        run: npm run test:consistency:ci
+        env:
+          GIT_COMMIT: ${{ github.sha }}
+
+      - name: Publish failure summary
+        if: failure()
+        run: |
+          LATEST=$(ls -t docs/consistency-reports/consistency-*.json 2>/dev/null | head -1)
+          if [ -n "$LATEST" ]; then
+            echo "## Consistency CI Failed" >> $GITHUB_STEP_SUMMARY
+            node -e "
+              const fs=require('fs');
+              const r=JSON.parse(fs.readFileSync('$LATEST','utf8'));
+              const lines=(r.failureSummary||'See artifact').split('\n');
+              fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.map(l=>'- '+l).join('\n'));
+            "
+          fi
+
+      - name: Upload consistency reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: consistency-reports
+          path: |
+            docs/consistency-reports/*.json
+            docs/consistency-reports/*.html
+          if-no-files-found: ignore
+
+      - name: Stop backend
+        if: always()
+        working-directory: sportbet-server
+        run: |
+          if [ -f backend.pid ]; then kill $(cat backend.pid) || true; fi
+
+  docker-ssot:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'workflow_dispatch'
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build version-locked Docker image
+        run: |
+          docker build -f deploy/docker/Dockerfile \
+            --build-arg GIT_COMMIT=${{ github.sha }} \
+            --build-arg BUILD_VERSION=${{ env.BUILD_VERSION }}+${{ github.run_number }} \
+            -t sportbet-api:${{ github.sha }} .
+
+      - name: Start CI stack
+        run: |
+          IMAGE_TAG=${{ github.sha }} GIT_COMMIT=${{ github.sha }} \
+            docker compose -f deploy/docker/docker-compose.ci.yml up -d --build
+          for i in $(seq 1 40); do
+            curl -sf http://localhost:8080/api/snapshot/health && exit 0
+            sleep 5
+          done
+          exit 1
+
+      - name: Teardown
+        if: always()
+        run: docker compose -f deploy/docker/docker-compose.ci.yml down -v

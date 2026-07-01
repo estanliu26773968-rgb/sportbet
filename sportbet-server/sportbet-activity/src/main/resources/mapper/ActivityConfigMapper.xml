@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.sportbet.activity.mapper.ActivityConfigMapper">
+
+    <select id="selectByCode" resultType="com.sportbet.activity.domain.entity.ActivityConfig">
+        SELECT * FROM activity WHERE activity_code = #{activityCode} LIMIT 1
+    </select>
+
+    <select id="selectByIdForUpdate" resultType="com.sportbet.activity.domain.entity.ActivityConfig">
+        SELECT * FROM activity WHERE id = #{id} LIMIT 1 FOR UPDATE
+    </select>
+
+    <select id="selectActiveActivities" resultType="com.sportbet.activity.domain.entity.ActivityConfig">
+        SELECT * FROM activity WHERE status = 1 ORDER BY created_at DESC
+    </select>
+
+</mapper>

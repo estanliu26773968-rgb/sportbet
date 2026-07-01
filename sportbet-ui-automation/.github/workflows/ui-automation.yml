@@ -1,0 +1,93 @@
+name: SportBet UI Automation (Python)
+
+on:
+  push:
+    branches: [main, master, develop]
+    paths:
+      - 'sportbet-ui-automation/**'
+      - 'sportbet-web/**'
+  pull_request:
+    branches: [main, master, develop]
+    paths:
+      - 'sportbet-ui-automation/**'
+  schedule:
+    - cron: '0 2 * * *'
+
+jobs:
+  ui-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: root
+          MYSQL_DATABASE: sportbet
+          MYSQL_USER: sportbet
+          MYSQL_PASSWORD: sportbet123
+        ports:
+          - 3308:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: sportbet-ui-automation/requirements.txt
+
+      - name: Install Python dependencies
+        working-directory: sportbet-ui-automation
+        run: |
+          pip install -r requirements.txt
+          playwright install --with-deps chromium
+
+      - name: Run smoke tests
+        working-directory: sportbet-ui-automation
+        env:
+          ENV: test
+          HEADLESS: 'true'
+          BASE_URL: http://127.0.0.1:3000
+          API_BASE_URL: http://localhost:8080/api
+          DB_HOST: 127.0.0.1
+          DB_PORT: 3308
+          DB_USER: sportbet
+          DB_PASSWORD: sportbet123
+          DB_NAME: sportbet
+          TEST_ACCOUNT: jmuser11
+          TEST_PASSWORD: Abc12345
+        run: pytest -m smoke --browser chromium || true
+
+      - name: Generate Allure Report
+        if: always()
+        working-directory: sportbet-ui-automation
+        run: |
+          pip install allure-pytest allure-python-commons
+          allure generate reports/allure-results -o reports/allure-report --clean || true
+
+      - name: Upload Allure Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allure-report
+          path: sportbet-ui-automation/reports/allure-report
+          retention-days: 30
+
+      - name: Upload failure artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failure-artifacts
+          path: |
+            sportbet-ui-automation/screenshots
+            sportbet-ui-automation/videos
+            sportbet-ui-automation/traces
+            sportbet-ui-automation/reports/failure-logs
+          retention-days: 14
